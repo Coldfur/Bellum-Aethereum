@@ -81,6 +81,11 @@ namespace Eldoria.Units
         public Keyword targetMustHave;
         [Tooltip("Health restored to the target (not above their starting health).")]
         [Min(0)] public int heal;
+        [Tooltip("Active, on a soldier or a unit: each soldier affected gains this much temporary health, on top of its health " +
+                 "(damage takes it first; it doesn't stack: a soldier keeps the larger amount). 0: none.")]
+        [Min(0)] public int temporaryHealth;
+        [Tooltip("Temporary health wears off at the start of the user's next turn. Off: it lasts until used up.")]
+        public bool temporaryHealthUntilNextTurn;
         [Tooltip("Keyword given to the target soldier, or every soldier of the target unit.")]
         public Keyword grantsKeyword;
         [Tooltip("The granted keyword wears off at the start of the next turn (otherwise it lasts until removed).")]

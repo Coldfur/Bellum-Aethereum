@@ -588,7 +588,7 @@ Keywords are properties on weapons and soldiers that **interact with each other*
 
 > **If** the *attacker / weapon / target* **has / lacks** keyword *X* → *effect*
 
-Effects: **no effect** (the attack does nothing — no damage, no bonus effects), **damage bonus/penalty**, **accuracy bonus/penalty**, **always hits**, **always misses**, **can't be targeted**, **ignores line of sight**, **ignores accuracy modifiers**, **armor bonus/penalty**, **penetration bonus** (adds to the weapon's Penetration for the attack; a weapon with no penetration value is unchanged).
+Effects: **no effect** (the attack does nothing — no damage, no bonus effects), **damage bonus/penalty**, **accuracy bonus/penalty**, **always hits**, **always misses**, **can't be targeted**, **ignores line of sight**, **ignores accuracy modifiers**, **armor bonus/penalty**, **penetration bonus** (adds to the weapon's Penetration for the attack; a weapon with no penetration value is unchanged), **damage reduction** (takes its amount off the damage after the armor/penetration test, not below 0, before a crit; see Damage order).
 
 - Weapon keywords apply whenever the weapon attacks. A soldier's keyword interactions are marked as applying **when attacking** or **when defending**.
 - Example: every living soldier has **Biological**. **Toxic** (weapon): *if the target lacks Biological → no effect*. So a Toxic weapon harms soldiers but does nothing to a tank.
@@ -950,9 +950,20 @@ A miss can never crit.
 
 1. The **final damage calculation**: the weapon's **Base Damage**, minus keyword damage penalties (not below 0), plus keyword damage bonuses. With no keyword interactions it is just Base Damage. Penalties are applied before bonuses, as with accuracy.
 2. **Penetration vs armor** multiplier (below), rounded down.
-3. **Crit:** adds a bonus equal to **100% of the damage from step 2**.
+3. **Damage reduction:** keywords with the *damage reduction* effect (usually when defending; an ability can give one) take their amount off the damage from step 2, **not below 0**. Several add together. *(No unit has one yet.)*
+4. **Crit:** adds a bonus equal to **100% of the damage from step 3**.
 
-Example: 6 damage, penetration beats armor → 9, crit → +9 = **18**. If armor blocks the attack (0 damage), a crit adds nothing.
+Example: 6 damage, penetration beats armor → 9, crit → +9 = **18**. If armor blocks the attack (0 damage), a crit adds nothing. With a damage reduction of 2: 9 − 2 = 7, crit → +7 = **14**.
+
+Damage reduction applies to every kind of attack: volleys, aimed abilities (e.g. the Rocket Launcher), unit attacks and blasts (grenades, mortars, explosions). It counts for **no wasted volleys**: a soldier won't shoot a target whose armor plus damage reduction would stop the shot completely.
+
+### Temporary health — *implemented (no unit uses it yet)*
+
+- A soldier can have **temporary health**: extra points **on top of its health**, even above its maximum (shown after its health in light blue, e.g. *"5/5 +3"*).
+- **Damage takes temporary health first**; only what's left comes off health. **Healing doesn't restore it** (Medkits and the like only restore health, up to the maximum).
+- **It doesn't stack:** a soldier given more temporary health keeps the **larger** of the two amounts.
+- It lasts **until used up**, or, if the ability says so, **wears off at the start of the user's next turn**.
+- **Abilities can give it** (an ability's *Temporary Health* setting): to one soldier, or to **every soldier of a target unit**.
 
 ### Weapon range — *implemented*
 

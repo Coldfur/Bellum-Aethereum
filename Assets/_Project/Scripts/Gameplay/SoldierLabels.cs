@@ -35,10 +35,13 @@ namespace Eldoria.Gameplay
         }
 
         /// <summary>The label text for a soldier: their name and current / starting health.</summary>
-        public static string LabelFor(Soldier soldier) => $"{soldier.name}  {soldier.Health}/{soldier.MaxHealth}";
+        public static string LabelFor(Soldier soldier) => $"{soldier.name}  {soldier.Health}/{soldier.MaxHealth}{TempText(soldier)}";
+
+        /// <summary>The temporary health part of a label, e.g. " +3" (empty without any).</summary>
+        public static string TempText(Soldier soldier) => soldier.TemporaryHealth > 0 ? $" +{soldier.TemporaryHealth}" : "";
 
         /// <summary>The compact label used when soldiers are too close together on screen for full names: "T3 5/5".</summary>
-        public static string ShortLabelFor(Soldier soldier) => $"{ShortName(soldier.name)} {soldier.Health}/{soldier.MaxHealth}";
+        public static string ShortLabelFor(Soldier soldier) => $"{ShortName(soldier.name)} {soldier.Health}/{soldier.MaxHealth}{TempText(soldier)}";
 
         /// <summary>Trooper_03 → T3, Sergeant → Sgt, Field Commander → Cmdr, Battle Priest → Priest; others: first 4 letters.</summary>
         public static string ShortName(string name)
@@ -96,7 +99,8 @@ namespace Eldoria.Gameplay
                 bool player = s.Unit != null && s.Unit.Side == ArmySelection.LocalSide;   // yours are blue, the enemy's red
                 string nameColour = player ? "#9cc7ff" : "#ff9c92";
                 string healthColour = s.Health < s.MaxHealth ? "#ff4a3d" : "#ffffff";
-                string text = $"<color={nameColour}>{shownName}</color>{(roomy ? "  " : " ")}<color={healthColour}>{s.Health}/{s.MaxHealth}</color>";
+                string text = $"<color={nameColour}>{shownName}</color>{(roomy ? "  " : " ")}<color={healthColour}>{s.Health}/{s.MaxHealth}</color>" +
+                              (s.TemporaryHealth > 0 ? $"<color=#7fe0ff>{TempText(s)}</color>" : "");   // temporary health in light blue
 
                 var rect = new Rect(screen.x - 90f, Screen.height - screen.y - 10f, 180f, 20f);
                 // A dark offset copy behind the text keeps it readable over any background.

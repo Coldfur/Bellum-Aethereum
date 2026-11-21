@@ -68,15 +68,17 @@ namespace Eldoria.Rules
                     int finalDamage = Attack.FinalDamage(weapon.BaseDamage, keywords);
                     int armor = Attack.ArmorAgainst(s, keywords);
                     var pen = ArmorPenetration.Resolve(finalDamage, Attack.PenetrationFor(weapon.PenetrationValue, keywords), armor);
-                    result.Hits.Add((s, pen.Damage));
-                    if (pen.Damage > 0)
+                    int damage = DamageResult.Reduce(pen.Damage, keywords.DamageReduction);   // after armor, any damage reduction
+                    result.Hits.Add((s, damage));
+                    if (damage > 0)
                     {
-                        result.Log.Add($"  {s.name} takes {pen.Damage} ({finalDamage} vs armor {armor}).");
-                        s.TakeDamage(pen.Damage);   // a death here can set off that soldier's own death triggers
+                        string reduced = keywords.DamageReduction > 0 && pen.Damage > damage ? $", −{pen.Damage - damage} reduced" : "";
+                        result.Log.Add($"  {s.name} takes {damage} ({finalDamage} vs armor {armor}{reduced}).");
+                        s.TakeDamage(damage);   // a death here can set off that soldier's own death triggers
                         if (!s.IsAlive) result.Log.Add($"  {s.name} is down.");
                         result.Log.AddRange(KeywordTriggers.Fire(TriggerEvent.Damaged, s, attacker));
                     }
-                    else result.Log.Add($"  {s.name}: armor stops it.");
+                    else result.Log.Add(pen.Damage > 0 ? $"  {s.name}: its damage reduction stops it." : $"  {s.name}: armor stops it.");
                 }
             }
             finally

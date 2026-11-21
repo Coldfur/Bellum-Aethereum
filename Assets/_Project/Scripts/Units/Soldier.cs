@@ -119,6 +119,35 @@ namespace Eldoria.Units
         public int MaxHealth => template != null ? Mathf.Max(1, template.health + Gear.Sum(e => e.health)) : 1;
         /// <summary>Current health.</summary>
         public int Health { get { EnsureInitialized(); return health; } }
+
+        /// <summary>
+        /// Temporary health: extra points on top of the soldier's health (which may go above its maximum). Damage takes
+        /// them first; healing doesn't restore them. They don't stack: gaining more keeps the larger amount. They last
+        /// until used up, or wear off at the start of the turn they were given until (see <see cref="GainTemporaryHealth"/>).
+        /// </summary>
+        public int TemporaryHealth => temporaryHealth;
+        private int temporaryHealth;
+        /// <summary>The turn phase at whose start the temporary health wears off (0: it lasts until used up).</summary>
+        private int temporaryHealthExpiresAt;
+
+        /// <summary>Health and temporary health together: the damage the soldier can take before going down.</summary>
+        public int TotalHealth => Health + temporaryHealth;
+
+        /// <summary>
+        /// Gives the soldier temporary health. It doesn't stack: the soldier keeps the larger of what it has and
+        /// <paramref name="amount"/> (and, when that's the new amount, its expiry). Returns the soldier's temporary health after.
+        /// </summary>
+        /// <param name="expiresAtTurn">The turn phase at whose start it wears off (e.g. Turns.NextTurnOf(caster)); 0: until used up.</param>
+        public int GainTemporaryHealth(int amount, int expiresAtTurn = 0)
+        {
+            if (!isAlive || amount <= 0) return temporaryHealth;
+            if (amount > temporaryHealth)
+            {
+                temporaryHealth = amount;
+                temporaryHealthExpiresAt = expiresAtTurn;
+            }
+            return temporaryHealth;
+        }
         public int ArmorLevel => template != null ? Mathf.Max(0, template.armorLevel + Gear.Sum(e => e.armorLevel)) : 0;
         /// <summary>Base chance to hit, in percent.</summary>
         public int Accuracy => template != null ? template.accuracy + Gear.Sum(e => e.accuracy) : 0;
@@ -184,6 +213,7 @@ namespace Eldoria.Units
         {
             abilityUses.Clear();
             keywordState.ExpireAtTurnStart(turn);
+            if (temporaryHealth > 0 && temporaryHealthExpiresAt > 0 && turn >= temporaryHealthExpiresAt) temporaryHealth = 0;
             foreach (var w in Weapons) w.OnTurnStarted(turn);
         }
 
@@ -310,11 +340,15 @@ namespace Eldoria.Units
             health = MaxHealth;
         }
 
-        /// <summary>Reduces health; the soldier is killed at 0.</summary>
+        /// <summary>Reduces health (temporary health first); the soldier is killed at 0.</summary>
         public void TakeDamage(int amount)
         {
             if (!isAlive || amount <= 0) return;
             EnsureInitialized();
+            int absorbed = Mathf.Min(temporaryHealth, amount);
+            temporaryHealth -= absorbed;
+            amount -= absorbed;
+            if (amount <= 0) return;
             health = Mathf.Max(0, health - amount);
             if (health == 0) Kill();
         }
@@ -329,6 +363,7 @@ namespace Eldoria.Units
             if (!isAlive) return;
             isAlive = false;
             health = 0;
+            temporaryHealth = 0;
             var myUnit = Unit;
             if (myUnit != null) myUnit.OnSoldierKilled(this);
             // Lie down where they fell.

@@ -78,13 +78,15 @@ namespace Eldoria.Rules
             result.Roll = Rules.Accuracy.Roll(result.Accuracy, rng);
             if (!result.Roll.Hit)
             {
-                result.Damage = new DamageResult(result.FinalDamage, penetration, false, 0);
+                result.Damage = new DamageResult(result.FinalDamage, penetration, false, 0, result.Keywords.DamageReduction);
                 return result;
             }
 
-            // 11. Crit roll (made only when accuracy is over 100%) and crit bonus on the post-penetration damage.
-            int critBonus = result.Roll.Crit ? penetration.Damage : 0;
-            result.Damage = new DamageResult(result.FinalDamage, penetration, result.Roll.Crit, critBonus);
+            // 11. Damage reduction (keywords) after penetration; then the crit roll (made only when accuracy is over 100%)
+            //     and crit bonus on what's left.
+            int reduced = DamageResult.Reduce(penetration.Damage, result.Keywords.DamageReduction);
+            int critBonus = result.Roll.Crit ? reduced : 0;
+            result.Damage = new DamageResult(result.FinalDamage, penetration, result.Roll.Crit, critBonus, result.Keywords.DamageReduction);
 
             // 12. Apply damage.
             result.DamageDealt = result.Damage.Total;
@@ -110,7 +112,8 @@ namespace Eldoria.Rules
             if (weapon == null || target == null) return 0;
             var keywords = KeywordRules.Evaluate(attacker, weapon, target);
             if (keywords.NoEffect) return 0;
-            return ArmorPenetration.Resolve(FinalDamage(weapon.BaseDamage, keywords), PenetrationFor(weapon.PenetrationValue, keywords), ArmorAgainst(target, keywords)).Damage;
+            int afterArmor = ArmorPenetration.Resolve(FinalDamage(weapon.BaseDamage, keywords), PenetrationFor(weapon.PenetrationValue, keywords), ArmorAgainst(target, keywords)).Damage;
+            return DamageResult.Reduce(afterArmor, keywords.DamageReduction);
         }
 
         /// <summary>Could a hit from this weapon damage the target at all (see <see cref="MaxDamage"/>)?</summary>

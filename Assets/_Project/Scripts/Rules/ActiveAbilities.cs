@@ -238,6 +238,11 @@ namespace Eldoria.Rules
                         int restored = s.Heal(ability.heal);
                         result.Log.Add($"{user.name}'s {ability.displayName}: {s.name} restores {restored} health ({s.Health}/{s.MaxHealth}).");
                     }
+                    if (ability.temporaryHealth > 0)
+                    {
+                        int temp = s.GainTemporaryHealth(ability.temporaryHealth, ability.temporaryHealthUntilNextTurn ? Turns.NextTurnOf(user) : 0);
+                        result.Log.Add($"{user.name}'s {ability.displayName}: {s.name} has {temp} temporary health ({s.Health}/{s.MaxHealth} +{temp}).");
+                    }
                     if (ability.grantsKeyword != null)
                     {
                         s.GainKeyword(ability.grantsKeyword, ability.grantUntilNextTurn ? Turns.NextTurnOf(user) : 0);   // the caster's next turn
@@ -323,7 +328,9 @@ namespace Eldoria.Rules
                         }
                         int finalDamage = Attack.FinalDamage(weapon.BaseDamage, keywords);
                         int armor = Attack.ArmorAgainst(s, keywords);
-                        int damage = ArmorPenetration.Resolve(finalDamage, Attack.PenetrationFor(weapon.PenetrationValue, keywords), armor).Damage;
+                        int damage = DamageResult.Reduce(
+                            ArmorPenetration.Resolve(finalDamage, Attack.PenetrationFor(weapon.PenetrationValue, keywords), armor).Damage,
+                            keywords.DamageReduction);   // after armor, any damage reduction
                         result.AreaHits.Add((s, damage));
                         if (damage <= 0) { result.Log.Add($"  {s.name}: armor stops it."); continue; }
                         result.Log.Add($"  {s.name} takes {damage}.");

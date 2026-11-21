@@ -318,7 +318,9 @@ namespace Eldoria.Rules
             if (a.NoEffect) return $"{who}: no effect ({string.Join("; ", a.Keywords.Applied)}).";
             string chance = a.Accuracy.CritChance > 0 ? $"{a.Accuracy.HitChance}% (+{a.Accuracy.CritChance}% crit)" : $"{a.Accuracy.HitChance}%";
             if (!a.Hit) return $"{who}: miss at {chance}.";
-            return $"{who}: {(a.Crit ? "CRIT" : "hit")} at {chance} for {a.DamageDealt}.";
+            string reduced = a.Damage.Reduction > 0 && a.Damage.Penetration.Damage > 0
+                ? $" (−{System.Math.Min(a.Damage.Reduction, a.Damage.Penetration.Damage)} damage reduction)" : "";
+            return $"{who}: {(a.Crit ? "CRIT" : "hit")} at {chance} for {a.DamageDealt}{reduced}.";
         }
     }
 }

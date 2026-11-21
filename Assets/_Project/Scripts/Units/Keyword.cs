@@ -78,7 +78,12 @@ namespace Eldoria.Units
         /// <summary>Subtracts from the target's Armor Level for this attack (not below 0).</summary>
         ArmorPenalty,
         /// <summary>Adds to the weapon's Penetration for this attack (e.g. Under Imperial Mandate: +1). No effect on a weapon with no penetration value.</summary>
-        PenetrationBonus
+        PenetrationBonus,
+        /// <summary>
+        /// Reduces the damage the target takes, after the armor/penetration test (and before a crit doubles it), not below 0.
+        /// Usually a "when defending" interaction.
+        /// </summary>
+        DamageReduction
     }
 
     /// <summary>
@@ -119,6 +124,7 @@ namespace Eldoria.Units
                 KeywordEffect.ArmorBonus => $"+{amount} armor",
                 KeywordEffect.ArmorPenalty => $"−{amount} armor",
                 KeywordEffect.PenetrationBonus => $"+{amount} penetration",
+                KeywordEffect.DamageReduction => $"−{amount} damage taken (after armor)",
                 _ => "always misses"
             };
             if (condition == KeywordCondition.Always) return $"{owner.displayName}: {what}{between}";

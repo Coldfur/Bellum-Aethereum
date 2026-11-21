@@ -135,6 +135,11 @@ At a glance:
 - **Cover matters.** Half-cover costs the shooter 25% accuracy. A Full-cover object between shooter and target blocks the
   shot entirely.
 - **Keywords drive the interactions**, such as Biological, Toxic, Incendiary, Deployed, Solo, Spell and Sniper Precision.
+- **Temporary health** can sit on top of a soldier's health ("5/5 +3"): damage takes it first, healing doesn't restore
+  it, it doesn't stack, and it lasts until used up or until the user's next turn. Abilities can give it to a soldier or a
+  whole unit (no unit uses it yet).
+- **Damage reduction** (a keyword effect, which an ability can give) takes a fixed amount off each hit after the
+  armor/penetration test, not below 0, before a crit doubles it (no unit uses it yet).
 
 ### Factions
 

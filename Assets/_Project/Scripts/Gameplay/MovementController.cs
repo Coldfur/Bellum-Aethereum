@@ -1739,6 +1739,7 @@ namespace Eldoria.Gameplay
                     if (s == null) { Mix(ref h, -7); continue; }
                     Mix(ref h, s.IsAlive ? 1 : 0);
                     Mix(ref h, s.Health);
+                    Mix(ref h, s.TemporaryHealth);
                     var p = s.Position;
                     Mix(ref h, Mathf.RoundToInt(p.x * 100f));
                     Mix(ref h, Mathf.RoundToInt(p.z * 100f));

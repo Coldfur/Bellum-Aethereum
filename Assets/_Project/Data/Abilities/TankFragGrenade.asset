@@ -27,6 +27,8 @@ MonoBehaviour:
   range: 50
   targetMustHave: {fileID: 0}
   heal: 0
+  temporaryHealth: 0
+  temporaryHealthUntilNextTurn: 0
   grantsKeyword: {fileID: 0}
   grantUntilNextTurn: 1
   usesPerTurn: 1

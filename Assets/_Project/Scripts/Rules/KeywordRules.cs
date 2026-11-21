@@ -22,6 +22,8 @@ namespace Eldoria.Rules
         public int ArmorModifier;
         /// <summary>Added to the weapon's Penetration for this attack (e.g. +1 from Under Imperial Mandate).</summary>
         public int PenetrationBonus;
+        /// <summary>Taken off the damage after the armor/penetration test (not below 0), before any crit (e.g. a damage-reducing keyword).</summary>
+        public int DamageReduction;
         public int DamageBonus;
         public int DamagePenalty;
         public readonly List<AccuracyModifier> AccuracyModifiers = new List<AccuracyModifier>();
@@ -131,6 +133,7 @@ namespace Eldoria.Rules
                         case KeywordEffect.ArmorBonus: outcome.ArmorModifier += i.amount; break;
                         case KeywordEffect.ArmorPenalty: outcome.ArmorModifier -= i.amount; break;
                         case KeywordEffect.PenetrationBonus: outcome.PenetrationBonus += i.amount; break;
+                        case KeywordEffect.DamageReduction: outcome.DamageReduction += i.amount; break;
                         case KeywordEffect.DamageBonus: outcome.DamageBonus += i.amount; break;
                         case KeywordEffect.DamagePenalty: outcome.DamagePenalty += i.amount; break;
                         case KeywordEffect.AccuracyBonus: outcome.AccuracyModifiers.Add(AccuracyModifier.Bonus(source, i.amount)); break;

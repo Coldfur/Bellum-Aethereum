@@ -83,11 +83,11 @@ namespace Eldoria.Gameplay
             }
 
             UpdateHover(mouse);
-            if (kb != null)
             {
-                if (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame) { ReadyDeployment(); return; }
-                if (kb.escapeKey.wasPressedThisFrame) deployUnit = null;
-                if (kb.tabKey.wasPressedThisFrame && playerUnits.Count > 0)
+                // Keyboard or gamepad (see GameInput).
+                if (GameInput.ReadyDeployment) { ReadyDeployment(); return; }
+                if (GameInput.Cancel) deployUnit = null;
+                if (GameInput.NextUnit && playerUnits.Count > 0)
                 {
                     int i = deployUnit != null ? playerUnits.IndexOf(deployUnit) : -1;
                     PickForDeployment(playerUnits[(i + 1) % playerUnits.Count]);

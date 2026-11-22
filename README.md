@@ -120,6 +120,30 @@ Things to check:
 
 Abilities (grenades, spells and so on) have buttons on the HUD when the selected unit has them.
 
+**Gamepad** (Xbox layout; any gamepad Unity recognises works)
+
+The left stick moves the mouse pointer and **A** clicks, so everything you can click (menus, the army builder, HUD
+buttons, units and the ground) works with a gamepad. Pointer speed rises the further the stick is pushed, for fine
+aiming near the centre. The other buttons are shortcuts:
+
+| Gamepad | Action | Keyboard |
+|---|---|---|
+| Left stick / A | Move the pointer / click (hold A to hold the button) | Mouse |
+| Right stick | Pan the camera (in menus: scroll) | W A S D |
+| LB / RB | Rotate the camera in steps | Q / E |
+| LT / RT | Zoom out / in | Mouse wheel |
+| Y | Select the next unit | Tab |
+| X | Shoot | F |
+| B | Back out | Esc |
+| D-pad up / down | Hold / Gather | H / G |
+| D-pad right | End the move (deploying: ready; confirms ending the turn) | Enter |
+| D-pad left | Undo the move | Backspace |
+| Start (Menu) | End your turn (and confirm it); skip ahead while the AI plays | N / Space |
+| Back (View) | Play again once the battle is over | R |
+
+Typing (an army's name when saving) still needs the keyboard; the suggested name can be saved with A. The gamepad's
+clicks are real mouse clicks, sent through Windows.
+
 ## The rules
 
 All the game rules live in [`Docs/Rules.md`](Docs/Rules.md): movement and cohesion, terrain and cover, line of sight,
@@ -283,6 +307,10 @@ and like the game's other machines they lean towards high Armor over large Healt
 Hive** (not started), the Chrome's inverse: light Armor and large Health pools, relying on their hivemind and insectoid
 adaptations (Iron-Chitin armor rather than carbon-ceramic) instead of technology, with a commanding brain caste and a
 warrior caste in the combat roles.
+
+**Art (planned):** today's soldiers are placeholder models built from primitives, with their weapons and gear modelled
+into each soldier. In the full build, soldiers will be **animated models**, and their **equipment will be separate
+models attached at equip points** (so a weapon or kit swap in the army builder changes what the soldier visibly carries).
 
 ## Audience and business model
 

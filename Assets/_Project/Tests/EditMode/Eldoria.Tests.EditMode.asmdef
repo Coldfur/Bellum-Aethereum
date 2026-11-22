@@ -4,6 +4,7 @@
     "references": [
         "Eldoria",
         "Eldoria.Tests.PlayMode",
+        "Unity.InputSystem",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],

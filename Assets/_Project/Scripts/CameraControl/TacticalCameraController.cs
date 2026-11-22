@@ -58,6 +58,9 @@ namespace Eldoria.CameraControl
         /// <summary>Glide the camera over to look at <paramref name="point"/>.</summary>
         public void FocusOn(Vector3 point) => focus = new Vector3(point.x, 0f, point.z);
 
+        /// <summary>How fast the triggers zoom (per second, as a factor of e at full pull).</summary>
+        public const float GamepadZoomRate = 1.6f;
+
         private void Awake()
         {
             if (cam == null) cam = GetComponentInChildren<Camera>();
@@ -82,6 +85,19 @@ namespace Eldoria.CameraControl
 
                 if (kb.qKey.wasPressedThisFrame) targetYaw += rotateStep;
                 if (kb.eKey.wasPressedThisFrame) targetYaw -= rotateStep;
+            }
+
+            // Gamepad: the right stick pans, LB / RB turn (as Q / E), LT / RT zoom out / in.
+            var pad = UnityEngine.InputSystem.Gamepad.current;
+            if (pad != null)
+            {
+                Vector2 stick = pad.rightStick.ReadValue();
+                if (stick.magnitude > 0.2f) move += stick;
+                if (pad.leftShoulder.wasPressedThisFrame) targetYaw += rotateStep;
+                if (pad.rightShoulder.wasPressedThisFrame) targetYaw -= rotateStep;
+                float zoom = pad.leftTrigger.ReadValue() - pad.rightTrigger.ReadValue();
+                if (Mathf.Abs(zoom) > 0.1f)
+                    targetDistance = Mathf.Clamp(targetDistance * Mathf.Exp(zoom * GamepadZoomRate * dt), minDistance, maxDistance);
             }
 
             Quaternion flatRot = Quaternion.Euler(0f, yaw, 0f);

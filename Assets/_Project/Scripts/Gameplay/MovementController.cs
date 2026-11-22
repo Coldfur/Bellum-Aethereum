@@ -709,7 +709,7 @@ namespace Eldoria.Gameplay
             if (Victory.IsOver)
             {
                 // The battle is decided: the only order left is to play again. After a short wait, back to the main menu.
-                if (kb != null && kb.rKey.wasPressedThisFrame) Restart();
+                if (GameInput.Restart) Restart();
                 if (battleEndedAt < 0f) battleEndedAt = Time.unscaledTime;   // decided before this controller heard of it
                 if (SecondsUntilMenu is float left && left <= 0f) { battleEndedAt = -1f; MainMenu.BackToMenu(); }
                 UpdateTimedVisuals();
@@ -742,8 +742,8 @@ namespace Eldoria.Gameplay
 
             if (aiTurn)
             {
-                // Watching the AI: Space skips to the end of its turn.
-                if (kb != null && kb.spaceKey.wasPressedThisFrame) ai.Skip();
+                // Watching the AI: Space (or Start) skips to the end of its turn.
+                if (GameInput.SkipAITurn) ai.Skip();
                 UpdateTimedVisuals();
                 return;
             }
@@ -762,9 +762,9 @@ namespace Eldoria.Gameplay
 
             if (confirmingEndTurn)
             {
-                // Asked whether to end the turn: N or Enter ends it, Esc goes back; nothing else until then.
-                if (kb != null && (kb.nKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame)) EndTurn();
-                else if (kb != null && kb.escapeKey.wasPressedThisFrame) CancelEndTurn();
+                // Asked whether to end the turn: N or Enter (Start or D-pad right) ends it, Esc (B) goes back; nothing else until then.
+                if (GameInput.ConfirmEndTurn) EndTurn();
+                else if (GameInput.Cancel) CancelEndTurn();
                 UpdateTimedVisuals();
                 return;
             }
@@ -775,8 +775,8 @@ namespace Eldoria.Gameplay
             {
                 // No unit selected (start of a turn): pick one with Tab or by clicking it.
                 UpdateTimedVisuals();
-                if (kb != null && kb.tabKey.wasPressedThisFrame) SelectNextUnit();
-                if (kb != null && kb.nKey.wasPressedThisFrame) RequestEndTurn();
+                if (GameInput.NextUnit) SelectNextUnit();
+                if (GameInput.EndTurn) RequestEndTurn();
                 if (mouse != null && mouse.leftButton.wasPressedThisFrame && !PointerOverHud(mouse))
                 {
                     if (hoverSoldier != null && playerUnits.Contains(hoverSoldier.Unit)) SelectUnit(hoverSoldier.Unit);
@@ -785,20 +785,21 @@ namespace Eldoria.Gameplay
                 return;
             }
 
-            if (kb != null)
             {
-                if (kb.hKey.wasPressedThisFrame) OrderHold();
-                if (kb.gKey.wasPressedThisFrame) OrderGather();
-                if (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame) OrderEndMove();
-                if (kb.backspaceKey.wasPressedThisFrame) OrderReset();
-                if (kb.nKey.wasPressedThisFrame && activation.Phase == MovePhase.Complete) RequestEndTurn();
-                if (kb.escapeKey.wasPressedThisFrame && activation.Phase == MovePhase.MoveFollowers) selected = null;
-                if (kb.kKey.wasPressedThisFrame) DebugKillLeader();
-                if (kb.fKey.wasPressedThisFrame) ToggleShootMode();
-                if (kb.tabKey.wasPressedThisFrame && CanSwitchUnit) SelectNextUnit();
-                if (kb.escapeKey.wasPressedThisFrame)
+                // Keyboard or gamepad (see GameInput).
+                bool cancel = GameInput.Cancel;
+                if (GameInput.Hold) OrderHold();
+                if (GameInput.Gather) OrderGather();
+                if (GameInput.EndMove) OrderEndMove();
+                if (GameInput.ResetMove) OrderReset();
+                if (GameInput.EndTurn && activation != null && activation.Phase == MovePhase.Complete) RequestEndTurn();
+                if (cancel && activation != null && activation.Phase == MovePhase.MoveFollowers) selected = null;
+                if (kb != null && kb.kKey.wasPressedThisFrame) DebugKillLeader();
+                if (GameInput.ShootMode) ToggleShootMode();
+                if (GameInput.NextUnit && CanSwitchUnit) SelectNextUnit();
+                if (cancel)
                 {
-                    // Esc backs out one step: stop aiming first; otherwise leave the unit if it hasn't moved yet.
+                    // Esc (B) backs out one step: stop aiming first; otherwise leave the unit if it hasn't moved yet.
                     if (shootMode || abilityMode != null) { shootMode = false; abilityMode = null; }
                     else CancelSelection();
                 }

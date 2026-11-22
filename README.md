@@ -301,10 +301,11 @@ GroundInvasion.exe -batchmode -nographics -mpSmoke join -logFile join.log
 
 Three factions are playable (the ISF, the Draconis
 Imperialis and the Rask). Every faction now has a dedicated anti-tank unit (the ISF's Rocket Launcher and tanks, the Draconis' Kobold Heartstrike
-Spear Team, the Rask's Beasthunter Cavalry). **Next up: the fourth faction, The Chrome Techno-democracy** (not started). Every Chrome unit is
+Spear Team, the Rask's Beasthunter Cavalry). **Planned: the fourth faction, The Chrome Techno-democracy** (on hold: its models are too complex for placeholder
+models, so it waits until an artist is contracted). Every Chrome unit is
 unique and purpose built, with no shared soldier template; they share a common look of smooth lines and insectoid shapes,
 and like the game's other machines they lean towards high Armor over large Health pools. **Planned after that: the
-Hive** (not started), the Chrome's inverse: light Armor and large Health pools, relying on their hivemind and insectoid
+Hive** (also on hold until an artist is contracted), the Chrome's inverse: light Armor and large Health pools, relying on their hivemind and insectoid
 adaptations (Iron-Chitin armor rather than carbon-ceramic) instead of technology, with a commanding brain caste and a
 warrior caste in the combat roles.
 

@@ -13,9 +13,11 @@ MonoBehaviour:
   m_Name: KeywordLibrary
   m_EditorClassIdentifier: Eldoria::Eldoria.Units.KeywordLibrary
   keywords:
+  - {fileID: 11400000, guid: 9f3df9f4be1546948bfeae3c93965bac, type: 2}
   - {fileID: 11400000, guid: c01a98b6c27aa3e43a9643e77709b2b7, type: 2}
   - {fileID: 11400000, guid: 39ba7bd0903b4a44ca49715b7e374032, type: 2}
   - {fileID: 11400000, guid: 2261eacc057b1cf4b9ba13e09f733a60, type: 2}
+  - {fileID: 11400000, guid: 2fcc84d23d7ce0c4ca2695df2f28b416, type: 2}
   - {fileID: 11400000, guid: 974b0fb37469b794db045219a44c799c, type: 2}
   - {fileID: 11400000, guid: 485f19f6957fbe6489d2fd051029a0bf, type: 2}
   - {fileID: 11400000, guid: c2c153cabf3513544adc6784a3533fef, type: 2}
@@ -45,6 +47,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: e1424d6bea58765409abd35e1189ad26, type: 2}
   - {fileID: 11400000, guid: 22da05080ef4f7647937e5e7cc999c21, type: 2}
   - {fileID: 11400000, guid: 526a5a5836e0bc64dbee80b0583cc1dd, type: 2}
+  - {fileID: 11400000, guid: 19779fe456cac894288131ceef016161, type: 2}
   - {fileID: 11400000, guid: f6d4e5cb48d2ef8449b89ff1548f48ff, type: 2}
   - {fileID: 11400000, guid: 16bea93c054efd74a9a283738e5c1573, type: 2}
   - {fileID: 11400000, guid: cd31e7417dfc9b948ab1493612271ca8, type: 2}

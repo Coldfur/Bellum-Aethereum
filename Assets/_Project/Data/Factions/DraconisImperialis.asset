@@ -25,6 +25,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: c1a62808fa69d424585d3714a3abbf64, type: 2}
   - {fileID: 11400000, guid: a53a3c44449b2c9449152301140dd00d, type: 2}
   - {fileID: 11400000, guid: a7ddef30038951d499bdefff9d0ef744, type: 2}
+  - {fileID: 11400000, guid: e5bacb51ca53cf944a22a550a27edf10, type: 2}
+  - {fileID: 11400000, guid: 8ccb24a8ffb53184c95ada081265777b, type: 2}
+  - {fileID: 11400000, guid: 82c13ac33071cf84c8ebb8e63df5f737, type: 2}
   weaponAdjustments:
   - weapon: {fileID: 11400000, guid: 0518825b83c05864594c9f5974756a56, type: 2}
     damage: 0

@@ -21,6 +21,9 @@ namespace Eldoria.Rules
         /// </summary>
         public static event Action<TriggerEvent, Soldier, Soldier> Fired;
 
+        /// <summary>Tells listeners (effects, sound) about an explosion that didn't come from a trigger, e.g. Absolution.</summary>
+        public static void RaiseExploded(Soldier who, AreaAttackResult blast) => Exploded?.Invoke(who, blast);
+
         /// <summary>An explosion went off (who exploded, and what it did), for effects and the log.</summary>
         public static event Action<Soldier, AreaAttackResult> Exploded;
 
@@ -61,6 +64,8 @@ namespace Eldoria.Rules
 
                     if (t.action == TriggerAction.Explode)
                     {
+                        // A soldier that already blew itself up (e.g. Absolution) doesn't explode a second time.
+                        if (self.Detonated) continue;
                         log.Add($"{self.name}'s {owner.displayName}: {self.name} explodes!");
                         var blast = AreaAttacks.Resolve(self, t.explosionWeapon, self.Position, t.explosionRadius, exclude: self);
                         log.AddRange(blast.Log);

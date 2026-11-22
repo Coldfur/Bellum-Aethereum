@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acfb139d20d848147a999647b1e7934f, type: 3}
+  m_Name: Stimulated
+  m_EditorClassIdentifier: Eldoria::Eldoria.Units.Keyword
+  displayName: Stimulated
+  category: 2
+  description: 'On combat stimulants (Combat Stimulants): damage reduction 1, so
+    every hit this soldier takes is 1 less after armor (not below 0).'
+  appliesTo: 1
+  interactions:
+  - role: 1
+    party: 2
+    condition: 2
+    keyword: {fileID: 0}
+    effect: 13
+    amount: 1
+    onlyIfSourceIsBetween: 0
+  triggers: []
+  grantsAbilities: []
+  grantsNearby: {fileID: 0}
+  grantRadius: 5
+  grantsWhenBetween: 0
+  sparkles: 0
+  sparkleColor: {r: 1, g: 0.82, b: 0.25, a: 1}

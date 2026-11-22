@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3be3048eed6de9b48a1a9ab3da6b5b67, type: 3}
+  m_Name: Headtakers
+  m_EditorClassIdentifier: Eldoria::Eldoria.Units.UnitTemplate
+  displayName: Headtakers
+  role: 2
+  description: 'These Dragonborn have been custom engineered for X''tara using her
+    DNA. Bred for aggression and cruelty this unit carries spears with energy blades
+    capable of skewering a heavy tank. A Headtaker Sergeant and four Headtakers with
+    the Dragonborn Footman''s 10 health, Armor Level 2 and 75% accuracy; their Energy
+    Spears (5 damage, penetration 7, +50% accuracy, 2 m) do 7 damage to any tank,
+    but only within 2 m, and at 10 m a move they have to get there first. Combat
+    Stimulants: every hit they take is 1 less after armor. Only with Crown Princess
+    X''tara. Heavy Support, so you can field more than one.'
+  leader: {fileID: 11400000, guid: 2d928ef63f14445448273199787d1f98, type: 2}
+  members:
+  - soldier: {fileID: 11400000, guid: 14ae8eb51872f2447a2367b362e70d9f, type: 2}
+    count: 4
+  equipmentSwapsForWholeUnit: 0
+  supplyCost: 160
+  supplyCostAdjustment: 0
+  onlyWithCommanders:
+  - {fileID: 11400000, guid: a7ddef30038951d499bdefff9d0ef744, type: 2}
+  deploymentSpacing: 1.6

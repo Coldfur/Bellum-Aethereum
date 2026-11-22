@@ -2,7 +2,7 @@
 
 > **Three factions, all playable:** the International Space Force of Humanity
 > (Field Commander, Master Sergeant Jakoby, Marshal Command Tank, ISF Rifle Squad, Heavy Weapons Team, Mortar Team, Sagittarius MBT, Olympian Mech, ISF Ranger, ISF Boarding Team, ISF Combat Engineer, ISF Combat Medic, Fist of Mars, Workhorse Transport), the Imperial Army of The Draconis Imperialis (Dragon
-> Hierarch, Crown Princess X'tara, Dragonborn Exemplar, Dragonborn Squad, Kobold Militia, Dragonborn Skymaster Squad, Tyrant Hover-tank, Kobold Mechanist, Kobold Heartstrike Spear Team) and the Most Holy Army of The Rask Divine Collective (Rask Ultima, Rask Rifle Team, Stinger Heavy Robot, Intimidator Medium Robot, Rask Blackhand, Rask Redhand, Rask Reliquary, Beasthunter Cavalry). Every game system is here (army lists and factions, movement,
+> Hierarch, Crown Princess X'tara, Dragonborn Exemplar, Dragonborn Squad, Kobold Militia, Dragonborn Skymaster Squad, Tyrant Hover-tank, Kobold Mechanist, Kobold Heartstrike Spear Team, Headtakers, Feral Kobolds, Kobold Zealot) and the Most Holy Army of The Rask Divine Collective (Rask Ultima, Rask Rifle Team, Stinger Heavy Robot, Intimidator Medium Robot, Rask Blackhand, Rask Redhand, Rask Reliquary, Beasthunter Cavalry). Every game system is here (army lists and factions, movement,
 > terrain and cover, shooting, keywords, abilities, the AI, multiplayer, the seven maps and the menus). The weapons,
 > abilities, keywords and placeholder soldier models are kept as a starting kit for new units.
 
@@ -139,7 +139,7 @@ At a glance:
   it, it doesn't stack, and it lasts until used up or until the user's next turn. Abilities can give it to a soldier or a
   whole unit (no unit uses it yet).
 - **Damage reduction** (a keyword effect, which an ability can give) takes a fixed amount off each hit after the
-  armor/penetration test, not below 0, before a crit doubles it (no unit uses it yet).
+  armor/penetration test, not below 0, before a crit doubles it (the Headtakers' Combat Stimulants give 1, the Feral Kobolds' Adrenal Implant 2).
 
 ### Factions
 
@@ -175,6 +175,9 @@ threads to the brain caste's eye).
 | **Fist of Mars** | International Space Force of Humanity | Specialist | Fist of Mars (the Sagittarius MBT's stats with Accuracy 125% and Unique: only one per army; the Sagittarius model with a red Symbol of Mars on both sides of the turret) |
 | **Dragon Hierarch** | Imperial Army of The Draconis Imperialis | Commander | Dragon Hierarch (Health 15, Armor 2, Accuracy 50%, Move 30 m, Large; Dragon Claw, a 2 m melee weapon) + 2 Dragonborn Honorguard (the Dragonborn Footman's stats with 95% accuracy) |
 | **Crown Princess X'tara** | Imperial Army of The Draconis Imperialis | Commander | Crown Princess X'tara (a white dragon with red eyes, golden armor and a braced right foreleg; the Dragon Hierarch's stats with Accuracy 100% and Unique; Imperial Igniter: the Flamethrower with 5 shots; Dragon Claw; Imperial Mandate: +1 penetration for friendly Biological soldiers within 15 m) |
+| **Headtakers** | Imperial Army of The Draconis Imperialis | Heavy Support | Headtaker Sergeant + 4 Headtakers, only with Crown Princess X'tara (white Dragonborn with red eyes; the Dragonborn Footman's stats; Energy Spear: Damage 5, Penetration 7, +50%, 2 m, Melee; Combat Stimulants: damage reduction 1) |
+| **Feral Kobolds** | Imperial Army of The Draconis Imperialis | Infantry | 1 Headtaker (with Swarm) + 9 Feral Kobolds, only with Crown Princess X'tara (albino kobolds without weapons; the Kobold Militiaman's stats with Move 25 m; Sharp Claws: Damage 2, Shots 4, Penetration 1, 2 m, Melee; Adrenal Implant: damage reduction 2) |
+| **Kobold Zealot** | Imperial Army of The Draconis Imperialis | Specialist | Kobold Zealot, only with Crown Princess X'tara (an albino kobold with a bulky device on its back; the Feral Kobold's stats, no weapon; Absolution Device: Absolution, detonate it for 10 damage at penetration 7 to everyone within 10 m, and the Zealot dies; Deadman Switch, the same blast when it's killed) |
 | **Rask Ultima** | Most Holy Army of The Rask Divine Collective | Commander | Rask Ultima (the Rask Rifleman's stats with Health 10 and Armor 2; Biological, Solo, Officer; Pistol) |
 | **Rask Blackhand** | Most Holy Army of The Rask Divine Collective | Specialist | Rask Blackhand (the Rask Ultima's stats with Armor 1 and no Officer; Solntse Laser Rifle; a Repair Kit as standard) |
 | **Rask Redhand** | Most Holy Army of The Rask Divine Collective | Specialist | Rask Redhand (the Rask Ultima's stats with Armor 1 and no Officer; Solntse Laser Rifle; a Medkit as standard) |
@@ -290,5 +293,8 @@ There are three planned revenue streams:
 
 1. **New commanders and factions.** Commanders bring exclusive units, and new factions are released periodically to
    refresh the competitive environment.
+   *Demonstration:* **Crown Princess X'tara** and the units only she can bring (the **Headtakers**, the **Feral
+   Kobolds** and the **Kobold Zealot**) show what such a paid extra would look like: a new Commander plus units exclusive
+   to her, built on the army builder's "only with this Commander" setting.
 2. **Cosmetic items**, so players can customize their army to their liking.
 3. **Seasonal battle passes** containing customization items.

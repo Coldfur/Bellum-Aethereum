@@ -664,6 +664,307 @@ namespace Eldoria.EditorTools
         }
 
         /// <summary>
+        /// Energy Spear: Damage 5, Shots 1, Penetration 7, +50% accuracy, Range 2 m; Melee. Carried by the Headtakers.
+        /// </summary>
+        public static WeaponTemplate EnsureEnergySpear(Dictionary<string, Keyword> keywords)
+        {
+            EnsureFolder(DataDir, "Weapons");
+            return GetOrCreate<WeaponTemplate>($"{DataDir}/Weapons/EnergySpear.asset", w =>
+            {
+                w.displayName = "Energy Spear";
+                w.baseDamage = 5; w.shots = 1;
+                w.hasPenetration = true; w.penetration = 7;
+                w.accuracyBonus = 50;
+                w.range = 2f;
+                w.keywords = new List<Keyword> { keywords["Melee"] };
+            });
+        }
+
+        /// <summary>
+        /// Headtakers (Heavy Support, Draconis Imperialis; only with Crown Princess X'tara): 1 Headtaker Sergeant (leader) +
+        /// 4 Headtakers, with the Dragonborn Footman's stats (Health 10, Armor 2, Accuracy 75%, Move 10 m; Biological), each
+        /// with an Energy Spear and the passive Combat Stimulants (damage reduction 1). White Dragonborn with red eyes and
+        /// glowing blue spears. Existing assets keep their Inspector edits.
+        /// </summary>
+        public static UnitTemplate EnsureHeadtakers(Faction faction, Dictionary<string, Keyword> keywords, UnitTemplate xtara)
+        {
+            EnsureFolder(DataDir, "Soldiers");
+            EnsureFolder(DataDir, "Units");
+            EnsureFolder(DataDir, "Abilities");
+            var footman = AssetDatabase.LoadAssetAtPath<SoldierTemplate>($"{DataDir}/Soldiers/DragonbornFootman.asset");
+            var spear = EnsureEnergySpear(keywords);
+            var stimulants = GetOrCreate<Ability>($"{DataDir}/Abilities/CombatStimulants.asset", a =>
+            {
+                a.displayName = "Combat Stimulants";
+                a.description = "Passive. This soldier has a damage reduction of 1: every hit it takes is 1 less after armor (not below 0).";
+                a.kind = AbilityKind.Passive;
+                a.keywords = new List<Keyword>();
+                a.grantsNearby = keywords["Stimulated"];
+                a.radius = 0f;               // the soldier itself
+                a.affects = AuraAffects.Allies;
+                a.includeSelf = true;
+            });
+
+            SoldierTemplate Headtaker(string file, string name, bool sergeant)
+            {
+                var t = GetOrCreate<SoldierTemplate>($"{DataDir}/Soldiers/{file}.asset", k =>
+                {
+                    k.displayName = name;
+                    k.health = footman.health; k.armorLevel = footman.armorLevel; k.accuracy = footman.accuracy; k.movementRange = footman.movementRange;
+                    k.keywords = new List<Keyword>(footman.keywords);
+                    k.abilities = new List<Ability> { stimulants };
+                    k.weapons = new List<WeaponTemplate> { spear };
+                    k.primaryWeapon = spear;
+                    k.radius = footman.radius;
+                    k.height = footman.height;
+                });
+                if (t.prefab == null)
+                {
+                    t.prefab = BuildDragonbornPrefab(file, t, sergeant, headtaker: true);
+                    EditorUtility.SetDirty(t);
+                }
+                return t;
+            }
+
+            var leader = Headtaker("HeadtakerSergeant", "Headtaker Sergeant", true);
+            var member = Headtaker("Headtaker", "Headtaker", false);
+            var unit = GetOrCreate<UnitTemplate>($"{DataDir}/Units/Headtakers.asset", u =>
+            {
+                u.displayName = "Headtakers";
+                u.role = UnitRole.HeavySupport;
+                u.description = "These Dragonborn have been custom engineered for X'tara using her DNA. Bred for aggression and cruelty this unit carries spears with energy blades capable of skewering a heavy tank. A Headtaker Sergeant and four Headtakers with the Dragonborn Footman's 10 health, Armor Level 2 and 75% accuracy; their Energy Spears (5 damage, penetration 7, +50% accuracy, 2 m) do 7 damage to any tank, but only within 2 m, and at 10 m a move they have to get there first. Combat Stimulants: every hit they take is 1 less after armor. Only with Crown Princess X'tara. Heavy Support, so you can field more than one.";
+                u.leader = leader;
+                u.members = new List<UnitTemplate.Member> { new UnitTemplate.Member { soldier = member, count = 4 } };
+                u.deploymentSpacing = 1.6f;
+            });
+            if (xtara != null && !unit.onlyWithCommanders.Contains(xtara))
+            {
+                unit.onlyWithCommanders.Add(xtara);
+                EditorUtility.SetDirty(unit);
+            }
+            if (!faction.units.Contains(unit))
+            {
+                faction.units.Add(unit);
+                EditorUtility.SetDirty(faction);
+            }
+            return unit;
+        }
+
+        /// <summary>
+        /// Sharp Claws: Damage 2, Shots 4, Penetration 1, +0% accuracy, Range 2 m; Melee. The Feral Kobolds' only weapon.
+        /// </summary>
+        public static WeaponTemplate EnsureSharpClaws(Dictionary<string, Keyword> keywords)
+        {
+            EnsureFolder(DataDir, "Weapons");
+            return GetOrCreate<WeaponTemplate>($"{DataDir}/Weapons/SharpClaws.asset", w =>
+            {
+                w.displayName = "Sharp Claws";
+                w.baseDamage = 2; w.shots = 4;
+                w.hasPenetration = true; w.penetration = 1;
+                w.accuracyBonus = 0;
+                w.range = 2f;
+                w.keywords = new List<Keyword> { keywords["Melee"] };
+            });
+        }
+
+        /// <summary>
+        /// Feral Kobolds (Infantry, Draconis Imperialis; only with Crown Princess X'tara): 1 Headtaker (leader; the
+        /// Headtakers' soldier) + 9 Feral Kobolds with the Kobold Militiaman's stats but Move 25 m (Health 5, Armor 0,
+        /// Accuracy 50%; Biological, Swarm), Sharp Claws and the passive Adrenal Implant (damage reduction 2). Albino kobolds
+        /// without weapons. Existing assets keep their Inspector edits.
+        /// </summary>
+        public static UnitTemplate EnsureFeralKobolds(Faction faction, Dictionary<string, Keyword> keywords, UnitTemplate xtara)
+        {
+            EnsureFolder(DataDir, "Soldiers");
+            EnsureFolder(DataDir, "Units");
+            EnsureFolder(DataDir, "Abilities");
+            var militiaman = AssetDatabase.LoadAssetAtPath<SoldierTemplate>($"{DataDir}/Soldiers/KoboldMilitiaman.asset");
+            var headtaker = EnsureFeralHeadtaker(keywords);
+            var claws = EnsureSharpClaws(keywords);
+            var implant = GetOrCreate<Ability>($"{DataDir}/Abilities/AdrenalImplant.asset", a =>
+            {
+                a.displayName = "Adrenal Implant";
+                a.description = "Passive. This soldier has a damage reduction of 2: every hit it takes is 2 less after armor (not below 0).";
+                a.kind = AbilityKind.Passive;
+                a.keywords = new List<Keyword>();
+                a.grantsNearby = keywords["Adrenalized"];
+                a.radius = 0f;               // the soldier itself
+                a.affects = AuraAffects.Allies;
+                a.includeSelf = true;
+            });
+            var feral = GetOrCreate<SoldierTemplate>($"{DataDir}/Soldiers/FeralKobold.asset", k =>
+            {
+                k.displayName = "Feral Kobold";
+                k.health = militiaman.health; k.armorLevel = militiaman.armorLevel; k.accuracy = militiaman.accuracy;
+                k.movementRange = militiaman.movementRange + 5f;
+                k.keywords = new List<Keyword>(militiaman.keywords);
+                k.abilities = new List<Ability> { implant };
+                k.weapons = new List<WeaponTemplate> { claws };
+                k.primaryWeapon = claws;
+                k.radius = militiaman.radius;
+                k.height = militiaman.height;
+            });
+            if (feral.prefab == null)
+            {
+                feral.prefab = BuildKoboldPrefab("FeralKobold", feral, false, feral: true);
+                EditorUtility.SetDirty(feral);
+            }
+            var unit = GetOrCreate<UnitTemplate>($"{DataDir}/Units/FeralKobolds.asset", u =>
+            {
+                u.displayName = "Feral Kobolds";
+                u.role = UnitRole.Infantry;
+                u.description = "Custom ordered by Crown Princesses X'tara these kobolds are tailored for aggression further fueled by implants providing a constant stream of combat stimulants. Nine albino kobolds without weapons, led by a Headtaker: each kobold has 5 health, no armor and 50% accuracy, moves 25 m (50 m sprinting) and tears at the enemy with Sharp Claws (4 strikes of 2 damage, penetration 1, 2 m). Adrenal Implant: every hit a kobold takes is 2 less after armor, so light weapons do far less. Only with Crown Princess X'tara. Infantry can be taken more than once.";
+                u.leader = headtaker;
+                u.members = new List<UnitTemplate.Member> { new UnitTemplate.Member { soldier = feral, count = 9 } };
+                u.deploymentSpacing = 1.2f;
+            }, u => u.leader = headtaker);   // the Headtaker with Swarm (older assets were led by the Headtakers' own)
+            if (xtara != null && !unit.onlyWithCommanders.Contains(xtara))
+            {
+                unit.onlyWithCommanders.Add(xtara);
+                EditorUtility.SetDirty(unit);
+            }
+            if (!faction.units.Contains(unit))
+            {
+                faction.units.Add(unit);
+                EditorUtility.SetDirty(faction);
+            }
+            return unit;
+        }
+
+        /// <summary>
+        /// The Headtaker who leads the Feral Kobolds: the Headtakers' Headtaker (same stats, Energy Spear, Combat Stimulants
+        /// and model) plus Swarm, so the kobolds can spread up to 10 m from it. A soldier type of its own, so the Headtakers'
+        /// own Headtakers don't get Swarm.
+        /// </summary>
+        public static SoldierTemplate EnsureFeralHeadtaker(Dictionary<string, Keyword> keywords)
+        {
+            var headtaker = AssetDatabase.LoadAssetAtPath<SoldierTemplate>($"{DataDir}/Soldiers/Headtaker.asset");
+            return GetOrCreate<SoldierTemplate>($"{DataDir}/Soldiers/FeralHeadtaker.asset", k =>
+            {
+                k.displayName = headtaker.displayName;
+                k.health = headtaker.health; k.armorLevel = headtaker.armorLevel; k.accuracy = headtaker.accuracy;
+                k.movementRange = headtaker.movementRange;
+                k.keywords = new List<Keyword>(headtaker.keywords) { keywords["Swarm"] };
+                k.abilities = new List<Ability>(headtaker.abilities);
+                k.weapons = new List<WeaponTemplate>(headtaker.weapons);
+                k.primaryWeapon = headtaker.primaryWeapon;
+                k.radius = headtaker.radius;
+                k.height = headtaker.height;
+                k.prefab = headtaker.prefab;
+            });
+        }
+
+        /// <summary>
+        /// The Absolution Device (Kobold Zealot): repurposed mining explosives. It gives the active ability Absolution
+        /// (detonate it: 10 damage, penetration 7, to everyone within 10 m; the Zealot dies; once per battle), the passive
+        /// Deadman Switch, and the keyword that sets it off when the Zealot dies (the same blast).
+        /// </summary>
+        public static Equipment EnsureAbsolutionDevice(Dictionary<string, Keyword> keywords)
+        {
+            EnsureFolder(DataDir, "Weapons");
+            EnsureFolder(DataDir, "Abilities");
+            EnsureFolder(DataDir, "Equipment");
+            var charge = GetOrCreate<WeaponTemplate>($"{DataDir}/Weapons/AbsolutionCharge.asset", w =>
+            {
+                w.displayName = "Absolution Charge";
+                w.baseDamage = 10; w.shots = 1;
+                w.hasPenetration = true; w.penetration = 7;
+                w.accuracyBonus = 0;
+                w.range = 10f;
+                w.keywords = new List<Keyword> { keywords["Explosive"] };
+            });
+            var absolution = GetOrCreate<Ability>($"{DataDir}/Abilities/Absolution.asset", a =>
+            {
+                a.displayName = "Absolution";
+                a.description = "Active, once per battle. Detonate the Absolution Device: everyone within 10 m, friend or foe, takes 10 damage (penetration 7), unless terrain shields them. The Zealot dies (and its Deadman Switch doesn't go off again).";
+                a.kind = AbilityKind.Active;
+                a.keywords = new List<Keyword>();
+                a.targets = AbilityTarget.Self;
+                a.detonatesUser = true;
+                a.areaWeapon = charge;
+                a.areaRadius = 10f;
+                a.range = 0f;
+                a.usesPerTurn = 1;
+                a.usesPerBattle = 1;
+            });
+            var deadman = GetOrCreate<Ability>($"{DataDir}/Abilities/DeadmanSwitch.asset", a =>
+            {
+                a.displayName = "Deadman Switch";
+                a.description = "Passive. When the Zealot dies, the Absolution Device detonates at once: everyone within 10 m, friend or foe, takes 10 damage (penetration 7), unless terrain shields them.";
+                a.kind = AbilityKind.Passive;
+                a.keywords = new List<Keyword>();
+            });
+            var trigger = GetOrCreate<Keyword>($"{DataDir}/Keywords/DeadmanSwitch.asset", k =>
+            {
+                k.displayName = "Deadman Switch";
+                k.appliesTo = KeywordTarget.Soldier;
+                k.category = KeywordCategory.Trait;
+                k.description = "Carries a live Absolution Device: when this soldier dies, it explodes (10 damage, penetration 7, to everyone within 10 m).";
+                k.triggers = new List<KeywordTrigger>
+                {
+                    new KeywordTrigger { when = TriggerEvent.Died, action = TriggerAction.Explode, chancePercent = 100, explosionWeapon = charge, explosionRadius = 10f },
+                };
+            });
+            return GetOrCreate<Equipment>($"{DataDir}/Equipment/AbsolutionDevice.asset", e =>
+            {
+                e.displayName = "Absolution Device";
+                e.description = "Repurposed mining explosives on a frame on the back. Gives Absolution (active: detonate it) and Deadman Switch (passive: it detonates when the carrier dies): 10 damage, penetration 7, to everyone within 10 m.";
+                e.abilities = new List<Ability> { absolution, deadman };
+                e.keywords = new List<Keyword> { trigger };
+            });
+        }
+
+        /// <summary>
+        /// Kobold Zealot (Specialist, Draconis Imperialis; only with Crown Princess X'tara): 1 Kobold Zealot with the Feral
+        /// Kobold's stats (Health 5, Armor 0, Accuracy 50%, Move 25 m; Biological, Swarm), no weapon, and an Absolution
+        /// Device. An albino kobold with a bulky device on its back. Existing assets keep their Inspector edits.
+        /// </summary>
+        public static UnitTemplate EnsureKoboldZealot(Faction faction, Dictionary<string, Keyword> keywords, UnitTemplate xtara)
+        {
+            EnsureFolder(DataDir, "Soldiers");
+            EnsureFolder(DataDir, "Units");
+            var feral = AssetDatabase.LoadAssetAtPath<SoldierTemplate>($"{DataDir}/Soldiers/FeralKobold.asset");
+            var device = EnsureAbsolutionDevice(keywords);
+            var zealot = GetOrCreate<SoldierTemplate>($"{DataDir}/Soldiers/KoboldZealot.asset", k =>
+            {
+                k.displayName = "Kobold Zealot";
+                k.health = feral.health; k.armorLevel = feral.armorLevel; k.accuracy = feral.accuracy;
+                k.movementRange = feral.movementRange;
+                k.keywords = new List<Keyword>(feral.keywords);
+                k.abilities = new List<Ability>();
+                k.weapons = new List<WeaponTemplate>();   // no weapon: the device is its attack
+                k.primaryWeapon = null;
+                k.equipment = new List<Equipment> { device };
+                k.radius = feral.radius;
+                k.height = feral.height;
+            });
+            if (zealot.prefab == null)
+            {
+                zealot.prefab = BuildKoboldPrefab("KoboldZealot", zealot, false, zealot: true);
+                EditorUtility.SetDirty(zealot);
+            }
+            var unit = GetOrCreate<UnitTemplate>($"{DataDir}/Units/KoboldZealot.asset", u =>
+            {
+                u.displayName = "Kobold Zealot";
+                u.role = UnitRole.Specialist;
+                u.description = "The most crazed and devoted of X'tara's kobolds these suicide units carry repurposed mining explosives and charge head-first at the enemy in the name of their cruel mistress. Kill on sight! One albino kobold (5 health, no armor) that runs 25 m a turn (50 m sprinting) with an Absolution Device on its back. Absolution: detonate it, and everyone within 10 m, friend or foe, takes 10 damage at penetration 7 (enough for any tank); the Zealot dies. Deadman Switch: kill it and it goes off anyway, so don't let it get close. Only with Crown Princess X'tara. A Specialist, so you can field more than one.";
+                u.leader = zealot;
+                u.members = new List<UnitTemplate.Member>();
+            });
+            if (xtara != null && !unit.onlyWithCommanders.Contains(xtara))
+            {
+                unit.onlyWithCommanders.Add(xtara);
+                EditorUtility.SetDirty(unit);
+            }
+            if (!faction.units.Contains(unit))
+            {
+                faction.units.Add(unit);
+                EditorUtility.SetDirty(faction);
+            }
+            return unit;
+        }
+
+        /// <summary>
         /// The Flamethrower, which the Draconis Imperialis call the "Imperial Igniter" and fire with 2 more shots (5, not 3):
         /// a faction name and a faction change to the shots, like the Rask's Solntse Laser Rifle. Each is added once.
         /// </summary>
@@ -919,16 +1220,21 @@ namespace Eldoria.EditorTools
         /// tail, its scales in the primary colour (the faction's colour when deployed, like the Dragons' and Dragonborn's), in a
         /// drab khaki fabric uniform (tunic and cap) holding a rifle. The Sergeant has a gold armband and cap badge.
         /// </summary>
+        /// <param name="feral">A Feral Kobold: albino (white scales, not the faction's colour, and red eyes), no uniform, cap or
+        /// weapon: claws on its hands and a glowing implant on its back.</param>
         private static GameObject BuildKoboldPrefab(string name, SoldierTemplate template, bool sergeant, bool mechanist = false,
-            bool heartstrike = false)
+            bool heartstrike = false, bool feral = false, bool zealot = false)
         {
             EnsureFolder(Root, "Prefabs");
             EnsureFolder($"{Root}/Prefabs", "Units");
             // Scales in the primary colour (the faction's colour when deployed), like the Dragons' and Dragonborn's; the
-            // fabric uniform a drab khaki so the scales stand out.
-            var scales = GetOrCreateMaterial("Player_Armor", new Color(0.18f, 0.32f, 0.62f));
-            var uniform = GetOrCreateMaterial("Kobold_Uniform", new Color(0.4f, 0.37f, 0.28f));
-            var eye = GetOrCreateMaterial("Dragon_Eye", new Color(1f, 0.6f, 0.05f));
+            // fabric uniform a drab khaki so the scales stand out. Feral Kobolds are albino and wear nothing.
+            feral |= zealot;   // a Zealot is a feral kobold carrying the device
+            var scales = feral ? GetOrCreateMaterial("Dragon_White", new Color(0.93f, 0.93f, 0.95f))
+                               : GetOrCreateMaterial("Player_Armor", new Color(0.18f, 0.32f, 0.62f));
+            var uniform = feral ? scales : GetOrCreateMaterial("Kobold_Uniform", new Color(0.4f, 0.37f, 0.28f));
+            var eye = feral ? GetOrCreateMaterial("Dragon_Red_Eye", new Color(0.9f, 0.05f, 0.05f))
+                            : GetOrCreateMaterial("Dragon_Eye", new Color(1f, 0.6f, 0.05f));
             var gold = GetOrCreateMaterial("Dragon_Gold", new Color(0.93f, 0.71f, 0.22f));
             var metal = GetOrCreateMaterial("Weapon", new Color(0.22f, 0.22f, 0.24f));
 
@@ -959,7 +1265,7 @@ namespace Eldoria.EditorTools
             Part(model, "Neck", PrimitiveType.Capsule, scales, new Vector3(0f, 0.62f, 0.01f), new Vector3(0.08f, 0.06f, 0.08f));
             Part(model, "Head", PrimitiveType.Cube, scales, new Vector3(0f, 0.72f, 0.01f), new Vector3(0.13f, 0.11f, 0.14f));
             Part(model, "Snout", PrimitiveType.Cube, scales, new Vector3(0f, 0.69f, 0.11f), new Vector3(0.08f, 0.06f, 0.1f));
-            Part(model, "Cap", PrimitiveType.Cylinder, uniform, new Vector3(0f, 0.8f, 0f), new Vector3(0.14f, 0.025f, 0.14f));
+            if (!feral) Part(model, "Cap", PrimitiveType.Cylinder, uniform, new Vector3(0f, 0.8f, 0f), new Vector3(0.14f, 0.025f, 0.14f));
             Part(model, "Tail", PrimitiveType.Capsule, scales, new Vector3(0f, 0.22f, -0.2f), new Vector3(0.07f, 0.16f, 0.07f), new Vector3(-60f, 0f, 0f));
             if (sergeant)
             {
@@ -999,6 +1305,32 @@ namespace Eldoria.EditorTools
                 Part(model, "Anti-tank Mine", PrimitiveType.Cylinder, mine, tip + dir * 0.02f, new Vector3(0.2f, 0.035f, 0.2f), tilt);
                 Part(model, "Mine Band", PrimitiveType.Cylinder, warning, tip + dir * 0.025f, new Vector3(0.205f, 0.012f, 0.205f), tilt);
                 Part(model, "Mine Fuze", PrimitiveType.Cylinder, metal, tip + dir * 0.065f, new Vector3(0.05f, 0.02f, 0.05f), tilt);
+            }
+            else if (zealot)
+            {
+                // The Absolution Device: a bulky frame on its back holding repurposed mining charges, wired up, with a red
+                // arming light, and the dead man's switch gripped in its right hand.
+                var charge = GetOrCreateMaterial("Mining_Charge", new Color(0.85f, 0.55f, 0.12f));
+                var glow = GetOrCreateMaterial("Implant_Glow", new Color(1f, 0.25f, 0.2f));
+                // Wider than the kobold and up past its head, so it reads from any angle.
+                Part(model, "Device Frame", PrimitiveType.Cube, metal, new Vector3(0f, 0.62f, -0.18f), new Vector3(0.4f, 0.56f, 0.16f));
+                foreach (float x in new[] { -0.13f, 0f, 0.13f })
+                    Part(model, "Mining Charge", PrimitiveType.Cylinder, charge, new Vector3(x, 0.66f, -0.29f), new Vector3(0.12f, 0.24f, 0.12f));
+                foreach (float side in new[] { -1f, 1f })
+                    Part(model, "Device Strap", PrimitiveType.Cube, metal, new Vector3(side * 0.1f, 0.58f, 0.03f), new Vector3(0.04f, 0.3f, 0.2f));
+                Part(model, "Device Light", PrimitiveType.Sphere, glow, new Vector3(0f, 0.94f, -0.2f), Vector3.one * 0.08f);
+                Part(model, "Deadman Switch", PrimitiveType.Cube, metal, new Vector3(0.17f, 0.38f, 0.13f), new Vector3(0.04f, 0.06f, 0.04f));
+            }
+            else if (feral)
+            {
+                // No weapon: hooked claws on both hands, and the adrenal implant glowing on its back.
+                var horn = GetOrCreateMaterial("Dragon_Horn", new Color(0.86f, 0.82f, 0.7f));
+                var glow = GetOrCreateMaterial("Implant_Glow", new Color(1f, 0.25f, 0.2f));
+                foreach (float side in new[] { -1f, 1f })
+                    foreach (float x in new[] { -0.02f, 0.02f })
+                        Part(model, "Claw", PrimitiveType.Cube, horn, new Vector3(side * 0.17f + x, 0.37f, 0.15f), new Vector3(0.012f, 0.012f, 0.07f), new Vector3(30f, 0f, 0f));
+                Part(model, "Implant", PrimitiveType.Cube, metal, new Vector3(0f, 0.5f, -0.1f), new Vector3(0.1f, 0.14f, 0.05f));
+                Part(model, "Implant Light", PrimitiveType.Cube, glow, new Vector3(0f, 0.53f, -0.13f), new Vector3(0.05f, 0.05f, 0.01f));
             }
             else
             {
@@ -1429,13 +1761,18 @@ namespace Eldoria.EditorTools
         /// shoulder plates, and a crimson cape. Skymasters have a jetpack (twin thrusters with glowing nozzles) in place of wings
         /// and hold a pistol in each hand instead of the glaive.
         /// </summary>
-        private static GameObject BuildDragonbornPrefab(string name, SoldierTemplate template, bool sergeant, bool honorguard = false, bool skymaster = false, bool exemplar = false)
+        /// <param name="headtaker">A Headtaker: white scales (not the faction's colour) and red eyes, like X'tara, holding an
+        /// energy spear with a glowing blue head.</param>
+        private static GameObject BuildDragonbornPrefab(string name, SoldierTemplate template, bool sergeant, bool honorguard = false, bool skymaster = false, bool exemplar = false,
+            bool headtaker = false)
         {
             EnsureFolder(Root, "Prefabs");
             EnsureFolder($"{Root}/Prefabs", "Units");
-            var scales = GetOrCreateMaterial("Player_Armor", new Color(0.18f, 0.32f, 0.62f));
+            var scales = headtaker ? GetOrCreateMaterial("Dragon_White", new Color(0.93f, 0.93f, 0.95f))
+                                   : GetOrCreateMaterial("Player_Armor", new Color(0.18f, 0.32f, 0.62f));
             var horn = GetOrCreateMaterial("Dragon_Horn", new Color(0.86f, 0.82f, 0.7f));
-            var eye = GetOrCreateMaterial("Dragon_Eye", new Color(1f, 0.6f, 0.05f));
+            var eye = headtaker ? GetOrCreateMaterial("Dragon_Red_Eye", new Color(0.9f, 0.05f, 0.05f))
+                                : GetOrCreateMaterial("Dragon_Eye", new Color(1f, 0.6f, 0.05f));
             var gold = GetOrCreateMaterial("Dragon_Gold", new Color(0.93f, 0.71f, 0.22f));
             var metal = GetOrCreateMaterial("Weapon", new Color(0.22f, 0.22f, 0.24f));
             var blade = GetOrCreateMaterial("Sword_Blade", new Color(0.8f, 0.82f, 0.85f));
@@ -1517,6 +1854,16 @@ namespace Eldoria.EditorTools
                     Part(root, "Pistol Grip", PrimitiveType.Cube, metal, new Vector3(side * 0.36f, 1.11f, 0.27f), new Vector3(0.06f, 0.12f, 0.06f), new Vector3(15f, 0f, 0f));
                     Part(root, "Pistol Muzzle", PrimitiveType.Cylinder, gold, new Vector3(side * 0.36f, 1.22f, 0.48f), new Vector3(0.04f, 0.02f, 0.04f), new Vector3(90f, 0f, 0f));
                 }
+            }
+            else if (headtaker)
+            {
+                // The energy spear, held upright in the right hand: a dark metal shaft, a gold collar and a long, glowing blue
+                // blade of energy for a head.
+                var energy = GetOrCreateMaterial("Energy_Blade", new Color(0.35f, 0.78f, 1f));
+                Part(root, "Spear Shaft", PrimitiveType.Cylinder, metal, new Vector3(0.42f, 1.3f, 0.28f), new Vector3(0.05f, 1.1f, 0.05f));
+                Part(root, "Spear Collar", PrimitiveType.Cylinder, gold, new Vector3(0.42f, 2.42f, 0.28f), new Vector3(0.09f, 0.05f, 0.09f));
+                Part(root, "Energy Blade", PrimitiveType.Cube, energy, new Vector3(0.42f, 2.72f, 0.28f), new Vector3(0.03f, 0.55f, 0.12f));
+                Part(root, "Energy Blade Tip", PrimitiveType.Cube, energy, new Vector3(0.42f, 3.02f, 0.28f), new Vector3(0.025f, 0.09f, 0.09f), new Vector3(45f, 0f, 0f));
             }
             else
             {
@@ -3209,7 +3556,10 @@ namespace Eldoria.EditorTools
             EnsureLargeMachines(keywords);
             EnsureLongTankGrenade();
             EnsureFistOfMars(factions[0], keywords);
-            EnsureCrownPrincessXtara(factions[1], keywords);
+            var xtara = EnsureCrownPrincessXtara(factions[1], keywords);
+            EnsureHeadtakers(factions[1], keywords, xtara);   // only with X'tara
+            EnsureFeralKobolds(factions[1], keywords, xtara);   // after the Headtakers: led by a Headtaker
+            EnsureKoboldZealot(factions[1], keywords, xtara);   // after the Feral Kobolds: has the Feral Kobold's stats
             EnsureBeasthunterCavalry(factions[2], keywords);   // after the Sagittarius MBT (Large, 50 m grenade): it copies its stats
             EnsureUniqueUnits(keywords);
             AssetDatabase.SaveAssets();
@@ -3478,6 +3828,34 @@ namespace Eldoria.EditorTools
                     }
                 };
             });
+            GetOrCreate<Keyword>($"{DataDir}/Keywords/Stimulated.asset", k =>
+            {
+                k.displayName = "Stimulated";
+                k.appliesTo = KeywordTarget.Soldier;
+                k.description = "On combat stimulants (Combat Stimulants): damage reduction 1, so every hit this soldier takes is 1 less after armor (not below 0).";
+                k.interactions = new List<KeywordInteraction>
+                {
+                    new KeywordInteraction
+                    {
+                        role = KeywordRole.WhenDefending, party = KeywordParty.Target, condition = KeywordCondition.Always,
+                        effect = KeywordEffect.DamageReduction, amount = 1
+                    }
+                };
+            });
+            GetOrCreate<Keyword>($"{DataDir}/Keywords/Adrenalized.asset", k =>
+            {
+                k.displayName = "Adrenalized";
+                k.appliesTo = KeywordTarget.Soldier;
+                k.description = "Fuelled by an adrenal implant (Adrenal Implant): damage reduction 2, so every hit this soldier takes is 2 less after armor (not below 0).";
+                k.interactions = new List<KeywordInteraction>
+                {
+                    new KeywordInteraction
+                    {
+                        role = KeywordRole.WhenDefending, party = KeywordParty.Target, condition = KeywordCondition.Always,
+                        effect = KeywordEffect.DamageReduction, amount = 2
+                    }
+                };
+            });
             GetOrCreate<Keyword>($"{DataDir}/Keywords/Sanctified.asset", k =>
             {
                 k.displayName = "Sanctified";
@@ -3539,7 +3917,7 @@ namespace Eldoria.EditorTools
                 ["Divine Sanctuary"] = KeywordCategory.Status,
                 ["Moved"] = KeywordCategory.Status, ["In half-cover"] = KeywordCategory.Status,
                 ["In full cover"] = KeywordCategory.Status, ["Led from the front"] = KeywordCategory.Status, ["Empowered"] = KeywordCategory.Status, ["Sanctified"] = KeywordCategory.Status, ["Under Imperial Mandate"] = KeywordCategory.Status,
-                ["Chromashift"] = KeywordCategory.Status,
+                ["Chromashift"] = KeywordCategory.Status, ["Stimulated"] = KeywordCategory.Status, ["Adrenalized"] = KeywordCategory.Status,
             };
             foreach (var guid in AssetDatabase.FindAssets("t:Keyword", new[] { $"{DataDir}/Keywords" }))
             {

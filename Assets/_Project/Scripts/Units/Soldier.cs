@@ -376,6 +376,17 @@ namespace Eldoria.Units
             Rules.Casualties.OnKilled(this);
         }
 
+        /// <summary>The soldier blew itself up (e.g. Absolution): its own "explode on death" triggers don't go off again.</summary>
+        public bool Detonated { get; private set; }
+
+        /// <summary>The soldier dies by blowing itself up (see <see cref="Detonated"/>).</summary>
+        public void Detonate()
+        {
+            if (!isAlive) return;
+            Detonated = true;
+            Kill();
+        }
+
         /// <summary>Takes a dead soldier off the battlefield (when the volley that killed them ends).</summary>
         public void RemoveFromPlay()
         {

@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b77744f63fc029947b00810f7702ea43, type: 3}
+  m_Name: AbsolutionDevice
+  m_EditorClassIdentifier: Eldoria::Eldoria.Units.Equipment
+  displayName: Absolution Device
+  description: 'Repurposed mining explosives on a frame on the back. Gives Absolution
+    (active: detonate it) and Deadman Switch (passive: it detonates when the carrier
+    dies): 10 damage, penetration 7, to everyone within 10 m.'
+  keywords:
+  - {fileID: 11400000, guid: 2fcc84d23d7ce0c4ca2695df2f28b416, type: 2}
+  abilities:
+  - {fileID: 11400000, guid: 2af90b60ebec005418539824777e9294, type: 2}
+  - {fileID: 11400000, guid: 9945f1b2b7492c84a81ec9a291a9fc11, type: 2}
+  weapons: []
+  health: 0
+  armorLevel: 0
+  accuracy: 0
+  movement: 0

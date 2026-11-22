@@ -406,6 +406,16 @@ namespace Eldoria.AI
         {
             foreach (var (user, ability) in ActiveAbilities.UnitAbilities(unit))
             {
+                // Blowing itself up (e.g. Absolution): only if enemies are caught and none of our own (but the user).
+                if (user != null && ability.IsSelfDetonation && ActiveAbilities.WhyCannotUse(user, ability) == null)
+                {
+                    var near = Object.FindObjectsByType<Soldier>(FindObjectsInactive.Exclude, FindObjectsSortMode.None)
+                        .Where(s => s.IsAlive && s != user && Measure.ToPoint(s, user.Position) <= ability.areaRadius && BlastCheck.Reaches(user.Position, s)).ToList();
+                    int foes = near.Count(s => s.Unit != null && s.Unit.Side != unit.Side);
+                    if (foes > 0 && near.All(s => s.Unit == null || s.Unit.Side != unit.Side))
+                        return new AIAction { Kind = AIActionKind.Ability, Ability = ability, User = user, Reason = $"{foes} enemy soldier(s) in the blast" };
+                    continue;
+                }
                 if (user == null || !ability.IsAreaAttack || ActiveAbilities.WhyCannotCast(user, ability) != null) continue;
                 var all = Object.FindObjectsByType<Soldier>(FindObjectsInactive.Exclude, FindObjectsSortMode.None).Where(s => s.IsAlive).ToList();
                 var enemies = all.Where(s => s.Unit != null && s.Unit.Side != unit.Side).ToList();

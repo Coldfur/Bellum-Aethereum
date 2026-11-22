@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d19a61d1a0328e040abadba0dd86f72a, type: 3}
+  m_Name: AdrenalImplant
+  m_EditorClassIdentifier: Eldoria::Eldoria.Units.Ability
+  displayName: Adrenal Implant
+  description: 'Passive. This soldier has a damage reduction of 2: every hit it takes
+    is 2 less after armor (not below 0).'
+  kind: 0
+  keywords: []
+  affects: 0
+  includeSelf: 1
+  grantsNearby: {fileID: 11400000, guid: 9f3df9f4be1546948bfeae3c93965bac, type: 2}
+  radius: 0
+  auraMustHave: {fileID: 0}
+  targets: 0
+  range: 25
+  targetMustHave: {fileID: 0}
+  heal: 0
+  temporaryHealth: 0
+  temporaryHealthUntilNextTurn: 0
+  grantsKeyword: {fileID: 0}
+  grantUntilNextTurn: 1
+  usesPerTurn: 1
+  usesPerBattle: 0
+  areaRadius: 2.5
+  areaWeapon: {fileID: 0}
+  castSound: {fileID: 0}
+  attackWeapon: {fileID: 0}
+  nullifiesKeyword: {fileID: 0}
+  transport: 0

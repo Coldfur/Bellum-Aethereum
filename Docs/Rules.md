@@ -3,7 +3,7 @@
 Living record of the rules decided so far. **Status** shows what the code does today.
 
 > **This fork (Ground Invasion, of Eldoria) has its first three factions, and all three can field armies:** the ISF (Field
-> Commander, Master Sergeant Jakoby, Marshal Command Tank, ISF Rifle Squad, Heavy Weapons Team, Mortar Team, Sagittarius MBT, Olympian Mech, ISF Ranger, ISF Boarding Team, ISF Combat Engineer, ISF Combat Medic, Fist of Mars, Workhorse Transport), the Draconis Imperialis (Dragon Hierarch, Crown Princess X'tara, Dragonborn Exemplar, Dragonborn Squad, Kobold Militia, Dragonborn Skymaster Squad, Tyrant Hover-tank, Kobold Mechanist, Kobold Heartstrike Spear Team) and the Rask (Rask Ultima, Rask Rifle Team, Stinger Heavy Robot, Intimidator Medium Robot, Rask Blackhand, Rask Redhand, Rask Reliquary, Beasthunter Cavalry). The game
+> Commander, Master Sergeant Jakoby, Marshal Command Tank, ISF Rifle Squad, Heavy Weapons Team, Mortar Team, Sagittarius MBT, Olympian Mech, ISF Ranger, ISF Boarding Team, ISF Combat Engineer, ISF Combat Medic, Fist of Mars, Workhorse Transport), the Draconis Imperialis (Dragon Hierarch, Crown Princess X'tara, Dragonborn Exemplar, Dragonborn Squad, Kobold Militia, Dragonborn Skymaster Squad, Tyrant Hover-tank, Kobold Mechanist, Kobold Heartstrike Spear Team, Headtakers, Feral Kobolds, Kobold Zealot) and the Rask (Rask Ultima, Rask Rifle Team, Stinger Heavy Robot, Intimidator Medium Robot, Rask Blackhand, Rask Redhand, Rask Reliquary, Beasthunter Cavalry). The game
 > systems below (army lists, factions, movement, terrain, shooting, keywords, abilities, turns, the AI, multiplayer) are
 > all in place. The weapons,
 > abilities, keywords and placeholder soldier models are kept as a starting kit for new units.
@@ -60,10 +60,10 @@ role) or **Transport**. It's shown in the HUD when the unit is selected, and the
 
 | Role | Units |
 |---|---|
-| **Infantry** | ISF Rifle Squad, Dragonborn Squad, Kobold Militia, Rask Rifle Team |
+| **Infantry** | ISF Rifle Squad, Dragonborn Squad, Kobold Militia, Feral Kobolds, Rask Rifle Team |
 | **Commander** | Field Commander, Master Sergeant Jakoby, Marshal Command Tank, Dragon Hierarch, Crown Princess X'tara, Dragonborn Exemplar, Rask Ultima |
-| **Heavy Support** | Heavy Weapons Team, Mortar Team, Sagittarius MBT, Olympian Mech, Stinger Heavy Robot, Tyrant Hover-tank, Intimidator Medium Robot |
-| **Specialist** | ISF Ranger, ISF Boarding Team, ISF Combat Engineer, ISF Combat Medic, Fist of Mars, Dragonborn Skymaster Squad, Kobold Mechanist, Kobold Heartstrike Spear Team, Rask Blackhand, Rask Redhand, Rask Reliquary, Beasthunter Cavalry |
+| **Heavy Support** | Headtakers, Heavy Weapons Team, Mortar Team, Sagittarius MBT, Olympian Mech, Stinger Heavy Robot, Tyrant Hover-tank, Intimidator Medium Robot |
+| **Specialist** | ISF Ranger, ISF Boarding Team, ISF Combat Engineer, ISF Combat Medic, Fist of Mars, Dragonborn Skymaster Squad, Kobold Mechanist, Kobold Heartstrike Spear Team, Kobold Zealot, Rask Blackhand, Rask Redhand, Rask Reliquary, Beasthunter Cavalry |
 | **Transport** | Workhorse Transport. Like every role but Commander, an army can take more than one. |
 
 **The role ecosystem** (design intent, used when designing and balancing units; not a rule in itself):
@@ -82,7 +82,7 @@ Every army belongs to a **faction**. The faction a player chooses at the start o
 | **Imperial Army of The Draconis Imperialis** | Dragons, Dragonborn and Kobolds | imperial crimson |
 | **Most Holy Army of The Rask Divine Collective** | Rask (Alliance associate) | ochre/bronze |
 
-So far the ISF has the Field Commander, Master Sergeant Jakoby, the Marshal Command Tank, the ISF Rifle Squad, the Heavy Weapons Team, the Mortar Team, the Sagittarius MBT, the Olympian Mech, the ISF Ranger, the ISF Boarding Team, the ISF Combat Engineer, the ISF Combat Medic, the Fist of Mars and the Workhorse Transport, and the Draconis Imperialis has the Dragon Hierarch, Crown Princess X'tara, the Dragonborn Exemplar, the Dragonborn Squad, the Kobold Militia, the Dragonborn Skymaster Squad, the Tyrant Hover-tank, the Kobold Mechanist and the Kobold Heartstrike Spear Team, and the Rask have the Rask Ultima, the Rask Rifle Team, the Stinger Heavy Robot, the Intimidator Medium Robot, the Rask Blackhand, the Rask Redhand, the Rask Reliquary and the Beasthunter Cavalry, so all three can field armies (the AI picks one of them).
+So far the ISF has the Field Commander, Master Sergeant Jakoby, the Marshal Command Tank, the ISF Rifle Squad, the Heavy Weapons Team, the Mortar Team, the Sagittarius MBT, the Olympian Mech, the ISF Ranger, the ISF Boarding Team, the ISF Combat Engineer, the ISF Combat Medic, the Fist of Mars and the Workhorse Transport, and the Draconis Imperialis has the Dragon Hierarch, Crown Princess X'tara, the Dragonborn Exemplar, the Dragonborn Squad, the Kobold Militia, the Dragonborn Skymaster Squad, the Tyrant Hover-tank, the Kobold Mechanist, the Kobold Heartstrike Spear Team, the Headtakers, the Feral Kobolds and the Kobold Zealot, and the Rask have the Rask Ultima, the Rask Rifle Team, the Stinger Heavy Robot, the Intimidator Medium Robot, the Rask Blackhand, the Rask Redhand, the Rask Reliquary and the Beasthunter Cavalry, so all three can field armies (the AI picks one of them).
 A faction is an asset (Data/Factions) with a name, a colour, the units
 it can take, and any weapon changes and names (below). The army builder lists them in the order above. See
 [Lore.md](Lore.md) for each race.
@@ -106,7 +106,7 @@ Before a battle, the player chooses the **map** (Boxed in, Open Season, the Sieg
 - **Supply Cap:** the Supply Costs of an army's units can add up to **no more than 750**. There's **no limit on how many units** an army has. The army builder shows the list's total against the cap ("Supply 520 / 750") and won't add a unit that would go over it.
 - It must contain **exactly 1 Commander** unit: at least one, and **only 1 Commander is allowed** in a list at a time.
 - **Only the Commander is unique** (an army has exactly one), **and units with the Unique keyword**: only one of each may appear in an army list (the **Fist of Mars**; Master Sergeant Jakoby and Crown Princess X'tara, Commanders, have it too). Other **Infantry**, **Heavy Support** and **Specialist** units can all be taken more than once. The army builder greys out a second one (*"Already in the army (Unique: only one per army)"*).
-- **Units only a Commander brings:** a unit can be set to need a particular Commander (or one of several: the unit's *Only With Commanders* list). It's **hidden in the army builder** until one of those Commanders is in the list, then shown with "Only with ..." under its role; it can't be added (and a list with it isn't valid) without one. **Removing the Commander also removes those units** from the list. Random armies only take them with their Commander. *(No unit uses this yet.)*
+- **Units only a Commander brings:** a unit can be set to need a particular Commander (or one of several: the unit's *Only With Commanders* list). It's **hidden in the army builder** until one of those Commanders is in the list, then shown with "Only with ..." under its role; it can't be added (and a list with it isn't valid) without one. **Removing the Commander also removes those units** from the list. Random armies only take them with their Commander. The **Headtakers**, the **Feral Kobolds** and the **Kobold Zealot** need **Crown Princess X'tara**.
 
 **Map choice, then army builder:** pressing **Play** first asks which **battlefield** to fight on (each with a short description); **Back** in the army builder returns to it. Choosing one opens the army builder on the **faction choice**; **Change faction** goes back to it (and empties the list). It then lists every unit the faction can take with an **Add** button and its details: role and size; **stats** for each soldier type (health, armor, accuracy, move, weapons), each **weapon** (damage, penetration, accuracy bonus, range, keywords), its **abilities** and **keywords**, all read from the game data; and a short **description** of how the unit plays and what it does in an army. The Add button is greyed out with the reason when the unit can't be added; your list shows the 6 slots with **Remove** buttons. It starts with the catalog's demo army (keeping only units the faction has; none set yet), or your last confirmed army if you choose the same faction again. **Random** builds a random valid army; **Clear** empties the list. **Save army** saves the list (its faction, units and each unit's weapon and equipment choices) as a file under a name you give it (saving under a name that's taken replaces that army); **Load army**, in the builder or on the faction choice, lists the saved armies (most recent first, with faction, unit count and date) to **Load** or **Delete** (click twice). Loading replaces the list and switches to the army's faction; a file the game can't read, or one naming units, factions or loadout choices it doesn't have (or units its faction can't take), is refused with the reason and the list is left as it was. A loaded army is checked against the rules, so one that no longer fits (e.g. after a Supply Cost changed) says why. Army files are JSON (`<name>.army.json`) in the Armies folder of the game's save data, and can be copied between players. **Confirm army** checks the list against the rules: if it isn't valid, it says why and you stay in the builder; if it is, you go to the battlefield.
 
@@ -258,6 +258,50 @@ Before a battle, the player chooses the **map** (Boxed in, Open Season, the Sieg
 
 - The ISF Rifleman's stats, with a **Medkit** (standard equipment) instead of a Frag Grenade: as its action, once a turn, a friendly **Biological** soldier within 5 m (the medic too) restores **5 health** (refused, with no action spent, on one at full health).
 - A Specialist and a Solo unit (an army can take more than one).
+
+### Headtakers
+
+*Imperial Army of The Draconis Imperialis · Heavy Support · only with Crown Princess X'tara.* 1 **Headtaker Sergeant** (leader) + 4 **Headtakers**: white Dragonborn with red eyes, holding spears with glowing blue energy heads. *These Dragonborn have been custom engineered for X'tara using her DNA. Bred for aggression and cruelty this unit carries spears with energy blades capable of skewering a heavy tank.*
+
+| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon | Ability |
+|---|---|---|---|---|---|---|---|
+| Headtaker Sergeant | 10 | 2 | 75% | 10 m (sprint 20 m) | Biological | Energy Spear | Combat Stimulants (passive) |
+| Headtaker (×4) | 10 | 2 | 75% | 10 m (sprint 20 m) | Biological | Energy Spear | Combat Stimulants (passive) |
+
+- The Dragonborn Footman's stats.
+- **Energy Spear:** Damage 5, Shots 1, **Penetration 7**, **+50% accuracy**, Range **2 m**, **Melee**: 7 damage to any tank so far (150%), but only within 2 m.
+- **Combat Stimulants** (passive): each Headtaker has the status **Stimulated**: **damage reduction 1** (every hit it takes is 1 less after armor, not below 0).
+- **Only with Crown Princess X'tara:** hidden in the army builder, and not allowed in a list, unless she is the army's Commander.
+- Heavy Support (an army can take more than one).
+
+### Feral Kobolds
+
+*Imperial Army of The Draconis Imperialis · Infantry · only with Crown Princess X'tara.* 1 **Headtaker** (leader, the Headtakers' soldier) + 9 **Feral Kobolds**: albino kobolds without weapons. *Custom ordered by Crown Princesses X'tara these kobolds are tailored for aggression further fueled by implants providing a constant stream of combat stimulants.*
+
+| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon | Ability |
+|---|---|---|---|---|---|---|---|
+| Headtaker | 10 | 2 | 75% | 10 m (sprint 20 m) | Biological, **Swarm** | Energy Spear | Combat Stimulants (passive) |
+| Feral Kobold (×9) | 5 | 0 | 50% | **25 m (sprint 50 m)** | Biological, Swarm | Sharp Claws | Adrenal Implant (passive) |
+
+- The Feral Kobolds have the Kobold Militiaman's stats, with **Move +5 m**.
+- **Sharp Claws:** Damage 2, **Shots 4**, Penetration 1, +0% accuracy, Range 2 m, **Melee**.
+- **Adrenal Implant** (passive): each Feral Kobold has the status **Adrenalized**: **damage reduction 2** (every hit it takes is 2 less after armor, not below 0).
+- The Headtaker leads them (Energy Spear, Combat Stimulants). This Headtaker, and only this one (not the Headtakers unit's), has **Swarm**, so the kobolds can spread up to **10 m** from it.
+- **Only with Crown Princess X'tara.** Infantry (an army can take more than one).
+
+### Kobold Zealot
+
+*Imperial Army of The Draconis Imperialis · Specialist · only with Crown Princess X'tara.* One soldier: an albino kobold with a bulky device on its back. *The most crazed and devoted of X'tara's kobolds these suicide units carry repurposed mining explosives and charge head-first at the enemy in the name of their cruel mistress. Kill on sight!*
+
+| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon | Equipment |
+|---|---|---|---|---|---|---|---|
+| Kobold Zealot | 5 | 0 | 50% | 25 m (sprint 50 m) | Biological, Swarm, Deadman Switch | — | Absolution Device |
+
+- The Feral Kobold's stats (not its claws or Adrenal Implant): no weapon.
+- **Absolution Device** (standard equipment) gives:
+  - **Absolution** (active, once per battle): **detonate the device**: everyone within **10 m**, friend or foe, takes **10 damage at penetration 7** (enough for any tank), unless terrain shields them. **The Zealot dies.** No target to pick: it goes off where the Zealot stands. The AI uses it when enemies are in the blast and none of its own soldiers are.
+  - **Deadman Switch** (passive): **when the Zealot dies, the device detonates at once** (the same blast). A Zealot that used Absolution doesn't explode a second time.
+- A Specialist (an army can take more than one).
 
 ### Crown Princess X'tara
 
@@ -950,7 +994,7 @@ A miss can never crit.
 
 1. The **final damage calculation**: the weapon's **Base Damage**, minus keyword damage penalties (not below 0), plus keyword damage bonuses. With no keyword interactions it is just Base Damage. Penalties are applied before bonuses, as with accuracy.
 2. **Penetration vs armor** multiplier (below), rounded down.
-3. **Damage reduction:** keywords with the *damage reduction* effect (usually when defending; an ability can give one) take their amount off the damage from step 2, **not below 0**. Several add together. *(No unit has one yet.)*
+3. **Damage reduction:** keywords with the *damage reduction* effect (usually when defending; an ability can give one) take their amount off the damage from step 2, **not below 0**. Several add together. The Headtakers' **Combat Stimulants** give damage reduction 1; the Feral Kobolds' **Adrenal Implant**, 2.
 4. **Crit:** adds a bonus equal to **100% of the damage from step 3**.
 
 Example: 6 damage, penetration beats armor → 9, crit → +9 = **18**. If armor blocks the attack (0 damage), a crit adds nothing. With a damage reduction of 2: 9 − 2 = 7, crit → +7 = **14**.

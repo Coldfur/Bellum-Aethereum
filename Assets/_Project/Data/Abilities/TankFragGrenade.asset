@@ -36,6 +36,7 @@ MonoBehaviour:
   areaRadius: 2.5
   areaWeapon: {fileID: 11400000, guid: 7c156355addbcdb42aadaa4cbf972e74, type: 2}
   castSound: {fileID: 0}
+  detonatesUser: 0
   attackWeapon: {fileID: 0}
   nullifiesKeyword: {fileID: 0}
   transport: 0

@@ -108,6 +108,7 @@ namespace Eldoria.Rules
             string cannotCast = WhyCannotCast(user, ability);
             if (cannotCast != null) return cannotCast;
             if (ability.transport != TransportAction.None) return WhyCannotTransport(user, ability, targetUnit ?? targetSoldier?.Unit);
+            if (ability.IsSelfDetonation) return null;   // no target: it goes off where the user stands
 
             if (ability.targets == AbilityTarget.Point)
             {
@@ -215,6 +216,20 @@ namespace Eldoria.Rules
                 result.TargetUnit = unit;
                 result.Log.Add($"{unit.DisplayName} gets out of {user.Unit.DisplayName}.");
                 Terrain.NearbyKeywords.RefreshAll();
+            }
+            else if (ability.IsSelfDetonation)
+            {
+                // The blast first (the user is the attacker), then the user dies; it won't explode again on death.
+                var at = user.Position;
+                result.Point = at;
+                result.Log.Add($"{user.name} detonates the {ability.displayName}!");
+                var blast = AreaAttacks.Resolve(user, ability.areaWeapon, at, ability.areaRadius, exclude: user);
+                result.Log.AddRange(blast.Log);
+                result.AreaHits.AddRange(blast.Hits);
+                result.Shielded.AddRange(blast.Shielded);
+                user.Detonate();
+                result.Log.Add($"{user.name} is gone.");
+                KeywordTriggers.RaiseExploded(user, blast);
             }
             else if (ability.targets == AbilityTarget.Point)
             {

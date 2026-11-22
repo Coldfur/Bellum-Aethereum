@@ -111,6 +111,13 @@ namespace Eldoria.Units
         public bool IsActive => kind == AbilityKind.Active;
         public bool IsAreaAttack => targets == AbilityTarget.Point && areaWeapon != null;
 
+        [Tooltip("Self-targeted: the user detonates itself. An explosion of Area Weapon centred on the user, out to Area Radius " +
+                 "(friend or foe), then the user dies. A soldier that detonated itself doesn't explode again on death.")]
+        public bool detonatesUser;
+
+        /// <summary>The user blows itself up (e.g. Absolution): an area attack centred on it, then it dies.</summary>
+        public bool IsSelfDetonation => kind == AbilityKind.Active && targets == AbilityTarget.Self && detonatesUser && areaWeapon != null;
+
         [Tooltip("Targets a soldier: an aimed attack with this weapon (e.g. a Rocket Launcher, Fireball): range and sight, " +
                  "keywords, hit roll, penetration; the weapon's range applies. Targets a unit: every soldier of the unit (that " +
                  "has Target Must Have, if set) is hit with it - no hit roll, no line of sight needed (e.g. Firestorm).")]

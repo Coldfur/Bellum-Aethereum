@@ -81,8 +81,11 @@ Every army belongs to a **faction**. The faction a player chooses at the start o
 | **International Space Force of Humanity** | Humanity (Free Nations Alliance) | grey (#aaaaaa) |
 | **Imperial Army of The Draconis Imperialis** | Dragons, Dragonborn and Kobolds | imperial crimson |
 | **Most Holy Army of The Rask Divine Collective** | Rask (Alliance associate) | ochre/bronze |
+| **Sphinxian Republic** | Sphinxians (Free Nations Alliance) | psionic violet |
 
 So far the ISF has the Field Commander, Master Sergeant Jakoby, the Marshal Command Tank, the ISF Rifle Squad, the Heavy Weapons Team, the Mortar Team, the Sagittarius MBT, the Olympian Mech, the ISF Ranger, the ISF Boarding Team, the ISF Combat Engineer, the ISF Combat Medic, the Fist of Mars and the Workhorse Transport, and the Draconis Imperialis has the Dragon Hierarch, Crown Princess X'tara, the Dragonborn Exemplar, the Dragonborn Squad, the Kobold Militia, the Dragonborn Skymaster Squad, the Tyrant Hover-tank, the Kobold Mechanist, the Kobold Heartstrike Spear Team, the Headtakers, the Feral Kobolds and the Kobold Zealot, and the Rask have the Rask Ultima, the Rask Rifle Team, the Stinger Heavy Robot, the Intimidator Medium Robot, the Rask Blackhand, the Rask Redhand, the Rask Reliquary and the Beasthunter Cavalry, so all three can field armies (the AI picks one of them).
+The **Sphinxian Republic** has **no units yet**: frail soldiers carrying powerful weapons, who manipulate the flow of battle with psionic abilities (its roster is being designed). Until it has a Commander, the faction choice shows it greyed out (*"no units yet"*), and the AI doesn't pick it.
+
 A faction is an asset (Data/Factions) with a name, a colour, the units
 it can take, and any weapon changes and names (below). The army builder lists them in the order above. See
 [Lore.md](Lore.md) for each race.

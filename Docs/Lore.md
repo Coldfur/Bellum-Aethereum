@@ -196,6 +196,9 @@ All Sphinxians are innately psionic, although individual strength varies.
 
 Their planetary weapon uses overwhelming psionic power to induce amnesia and seizures throughout an entire population.
 
+**On the battlefield (the Sphinxian Republic, in progress):** frail soldiers carrying powerful weapons, who manipulate the
+flow of battle with psionic abilities.
+
 ## **6. The Hive**
 
 **Political status:** Associate nation.

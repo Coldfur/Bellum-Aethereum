@@ -27,6 +27,7 @@ namespace Eldoria.EditorTools
             ("Humanity", "International Space Force of Humanity", new Color(0.667f, 0.667f, 0.667f)),             // grey (#aaaaaa)
             ("DraconisImperialis", "Imperial Army of The Draconis Imperialis", new Color(0.55f, 0.09f, 0.11f)),   // imperial crimson
             ("Rask", "Most Holy Army of The Rask Divine Collective", new Color(0.66f, 0.48f, 0.18f)),             // liturgical ochre/bronze
+            ("SphinxianRepublic", "Sphinxian Republic", new Color(0.45f, 0.25f, 0.62f)),                       // psionic violet
         };
 
         /// <summary>

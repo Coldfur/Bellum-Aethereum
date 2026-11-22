@@ -84,9 +84,9 @@ namespace Eldoria.Gameplay
             Check(Battlefields.All.Count == 7, "the map choice offers Boxed in, Open Season, the Siege of Ft Solstice, Polar Nonsense, Leisure Cruise, Desert Surprise and Untamed");
             menu.ChooseMap(Battlefields.EnglishCountryside);
             yield return Screenshot("factions.png");
-            // The three factions are there; the ISF has a Commander, so it can field an army.
+            // The four factions are there (the Sphinxian Republic has no units yet); the ISF has a Commander, so it can field an army.
             Check(menu.Builder != null, "the army builder opens");
-            Check(menu.Builder != null && menu.Builder.Factions.Count == 3, $"the army builder has the three factions ({menu.Builder?.Factions.Count})");
+            Check(menu.Builder != null && menu.Builder.Factions.Count == 4, $"the army builder has the four factions ({menu.Builder?.Factions.Count})");
             Check(menu.Builder != null && menu.Builder.CanFieldArmies, "a faction can field an army");
             var isf = menu.Builder?.Factions.FirstOrDefault();
             menu.Builder?.ChooseFaction(isf);

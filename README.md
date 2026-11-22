@@ -172,6 +172,7 @@ At a glance:
 | **International Space Force of Humanity** | Humanity (Free Nations Alliance) | grey (#aaaaaa) | navy over steel grey, a silver-rimmed shield bearing Terra in orbit under the Alliance star (humanity, the Shield Bearer) |
 | **Imperial Army of The Draconis Imperialis** | Dragons, Dragonborn and Kobolds | imperial crimson | crimson with a gold border, black dragon wings spread around a gold crown and lozenge |
 | **Most Holy Army of The Rask Divine Collective** | Rask (Alliance associate) | ochre/bronze | ochre with a brown hoist of three diamonds, a radiant halo around a gear, hammer and chisel (God the Craftsman) |
+| **Sphinxian Republic** | Sphinxians (Free Nations Alliance) | psionic violet | violet with a gold hoist, a green cat's eye ringed by psionic waves (no units yet) |
 
 A **faction** (Data/Factions) has a name, a colour, a flag, the units it can take and optional weapon changes. The three are
 created by **Ground Invasion > Rebuild Unit Catalog** (`SquadBuilder.FactionNames`), which keeps any edits made to them in the
@@ -300,7 +301,8 @@ GroundInvasion.exe -batchmode -nographics -mpSmoke join -logFile join.log
 ## Status
 
 Three factions are playable (the ISF, the Draconis
-Imperialis and the Rask). Every faction now has a dedicated anti-tank unit (the ISF's Rocket Launcher and tanks, the Draconis' Kobold Heartstrike
+Imperialis and the Rask). **In progress: a fourth, the Sphinxian Republic**: frail soldiers carrying powerful weapons,
+who manipulate the flow of battle with psionic abilities. The faction and its flag are in; its roster is being designed. Every faction now has a dedicated anti-tank unit (the ISF's Rocket Launcher and tanks, the Draconis' Kobold Heartstrike
 Spear Team, the Rask's Beasthunter Cavalry). **Planned: the fourth faction, The Chrome Techno-democracy** (on hold: its models are too complex for placeholder
 models, so it waits until an artist is contracted). Every Chrome unit is
 unique and purpose built, with no shared soldier template; they share a common look of smooth lines and insectoid shapes,

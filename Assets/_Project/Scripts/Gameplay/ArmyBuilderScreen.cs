@@ -635,9 +635,12 @@ namespace Eldoria.Gameplay
             GUILayout.Space(16f);
             foreach (var faction in factions)
             {
+                // A faction that can't field an army yet (no Commander, e.g. one with no units) is shown greyed out.
+                GUI.enabled = FactionCanFieldArmy(catalog, faction);
                 if (GUILayout.Button($"{faction.displayName}\n<size=14>{FactionStatus(faction)}</size>", factionButton, GUILayout.Height(78f)))
                     ChooseFaction(faction);
                 FactionMark(ButtonMarkRect(GUILayoutUtility.GetLastRect()), faction);
+                GUI.enabled = true;
                 GUILayout.Space(8f);
             }
             GUILayout.FlexibleSpace();

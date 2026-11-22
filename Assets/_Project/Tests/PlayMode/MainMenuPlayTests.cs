@@ -36,9 +36,9 @@ namespace Eldoria.Tests
         public void TheIsfAndTheDraconisImperialisCanFieldArmiesSoFar()
         {
             var catalog = UnitCatalog.Load();
-            Assert.That(catalog.Factions.Select(f => f.displayName), Is.EqualTo(new[] { "International Space Force of Humanity", "Imperial Army of The Draconis Imperialis", "Most Holy Army of The Rask Divine Collective" }));
+            Assert.That(catalog.Factions.Select(f => f.displayName), Is.EqualTo(new[] { "International Space Force of Humanity", "Imperial Army of The Draconis Imperialis", "Most Holy Army of The Rask Divine Collective", "Sphinxian Republic" }));
             Assert.That(ArmyBuilderScreen.CatalogCanFieldArmies(catalog), Is.True);
-            Assert.That(catalog.Factions.Select(f => ArmyBuilderScreen.FactionCanFieldArmy(catalog, f)), Is.EqualTo(new[] { true, true, true }));
+            Assert.That(catalog.Factions.Select(f => ArmyBuilderScreen.FactionCanFieldArmy(catalog, f)), Is.EqualTo(new[] { true, true, true, false }), "the Sphinxian Republic has no Commander yet");
         }
 
         [UnityTest]
@@ -57,6 +57,7 @@ namespace Eldoria.Tests
             Assert.That(menu.Builder.FactionStatus(menu.Builder.Factions[0]), Is.EqualTo("14 units available"));
             Assert.That(menu.Builder.FactionStatus(menu.Builder.Factions[1]), Is.EqualTo("12 units available"));
             Assert.That(menu.Builder.FactionStatus(menu.Builder.Factions[2]), Is.EqualTo("8 units available"));
+            Assert.That(menu.Builder.FactionStatus(menu.Builder.Factions[3]), Is.EqualTo("no units yet"));
 
             menu.Builder.ChooseFaction(Isf);
             yield return null;   // draws the unit list

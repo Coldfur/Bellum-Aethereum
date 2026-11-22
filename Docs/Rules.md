@@ -151,386 +151,11 @@ Before a battle, the player chooses the **map** (Boxed in, Open Season, the Sieg
 
 **Deployment:** each army starts in its zone, **one unit per slot in list order**, left to right as that side looks across the map (the AI's slots are the player's turned 180°). Units go in **rows of 6** across the zone; an army of more than 6 units fills further rows **7 m behind** each other (never off the battlefield, back ranks included). A unit whose slot is blocked (its formation would stand on a building, wall, ramp, water or object, or on soldiers already deployed) takes the **nearest clear spot in its zone** instead. The players can then move their units during the deployment phase. A unit taken more than once is numbered ("Rifle Squad 1", "Rifle Squad 2"). Restarting a battle replays the same armies.
 
-### Mortar Team
+Units are listed **by faction**, and within each faction **in the army builder's order**: Commanders, Infantry, Heavy Support, Specialists, then Transports, alphabetically within each role.
 
-*International Space Force of Humanity · Heavy Support.* 1 **ISF Mortar Specialist** (leader) + 1 **ISF Rifleman**.
+### International Space Force of Humanity
 
-| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapons | Ability |
-|---|---|---|---|---|---|---|---|
-| ISF Mortar Specialist | 5 | 2 | 75% | 10 m | Biological | Mortar Launcher (primary), Assault Rifle | — |
-| ISF Rifleman | 5 | 2 | 75% | 10 m | Biological | Assault Rifle | Anti-infantry Mortar, **50 m** (equipment; *or* Medkit, *or* Repair Kit) |
-
-- **Mortar Launcher:** Damage 5, Shots 1, Penetration 3, +0% accuracy, Range 50 m; **Deployed** (can't fire after moving that turn), **Manual Load** (fires once a turn), **Explosive**. It fires at one soldier, like a rifle (no blast).
-- After the Specialist moves, the mortar can't fire, so they shoot with the **Assault Rifle** instead.
-- The ISF Rifleman has the ISF Rifle Squad's Rifleman's stats, but the team's Frag Grenade, which the team calls the **Anti-infantry Mortar**, can be fired **up to 50 m** (the Rifle Squad's Frag Grenade: 10 m); otherwise the same grenade (2.5 m blast, 5 damage, penetration 0). It can be swapped for a Medkit or a Repair Kit in the same way.
-- Heavy Support, so an army can take more than one.
-
-### Fist of Mars
-
-*International Space Force of Humanity · Specialist.* One soldier: a Sagittarius MBT crewed by tank aces, with a red **Symbol of Mars** (a ring with an arrow pointing up and out of it) painted on the left and right sides of its turret. The Sagittarius MBT's stats, but **Accuracy 125%** and the **Unique** keyword.
-
-| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon | Ability |
-|---|---|---|---|---|---|---|---|
-| Fist of Mars | 20 | 4 | **125%** | 30 m (can't sprint) | Mechanical, Tank, Unstable, Large, **Unique** | 100mm Cannon | Frag Grenade (every turn, 50 m) |
-
-- **Accuracy 125%:** its shots always hit (before any penalties) and have a **25% chance to crit** (a crit adds 100% of the damage after penetration).
-- **Unique:** only one Fist of Mars per army.
-- Otherwise exactly the Sagittarius: 100mm Cannon (Damage 10, Penetration 4, 50 m, Manual Load), the 50 m Frag Grenade, Mechanical, Unstable, Large, radius 1.8 m.
-- A Specialist.
-
-### Sagittarius MBT
-
-*International Space Force of Humanity · Heavy Support.* The original Eldoria's Medium Tank, renamed. One vehicle.
-
-| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon | Ability |
-|---|---|---|---|---|---|---|---|
-| Sagittarius MBT | 20 | 4 | 75% | 30 m (can't sprint) | Mechanical, Tank, Unstable, Large | 100mm Cannon | Frag Grenade (every turn, 50 m) |
-
-- **100mm Cannon:** Damage 10, Shots 1, Penetration 4, Range 50 m, **Manual Load** (fires once a turn).
-- **Mechanical:** can't sprint and is never in close range. **Unstable:** when destroyed, a 10% chance to explode (5 damage to every soldier within 5 m).
-- **Frag Grenade:** the Rifle Squad's grenade (2.5 m blast, 5 damage, penetration 0), but thrown **up to 50 m** (the Rifle Squad's: 10 m); once a turn, no limit per battle.
-- **Large:** friendly Biological soldiers within 5 m of it can shelter behind it (half-cover; see Keywords).
-- **Wide body:** it stands on a circle of 1.8 m radius, so its route needs room for the hull the whole way.
-- Heavy Support, so an army can take more than one.
-
-### Olympian Mech
-
-*International Space Force of Humanity · Heavy Support.* The original Eldoria's Stahl Colossus, renamed. One walking war machine, about twice a soldier's height.
-
-| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapons | Abilities |
-|---|---|---|---|---|---|---|---|
-| Olympian Mech | 15 | 3 | 75% | 15 m (can't sprint) | Solo, Mechanical | Machine Gun (primary), Iron Claw | Iron Claw, Stabilizers |
-
-- **Machine Gun:** Damage 5, Shots 5, Penetration 1, Range 20 m, Deployed, but **Stabilizers** (passive) nullify Deployed, so it can fire after moving.
-- **Iron Claw** (active): an aimed strike at one enemy within 2 m: Damage 10, Penetration 0, +25% accuracy (Melee, so it works in close range). Using it is the unit's action.
-- **Wide body:** it stands on a circle of 0.7 m radius.
-- Heavy Support, so an army can take more than one.
-
-### ISF Boarding Team
-
-*International Space Force of Humanity · Specialist.* 1 **Boarding Sergeant** (leader) + 4 **Boarding Specialists**: ISF troopers with a shotgun and a tall shield on the arm. The ISF Rifleman's stats, with a **Combat Shield** carried as standard.
-
-| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon | Equipment |
-|---|---|---|---|---|---|---|---|
-| Boarding Sergeant | 5 | 2 (**3** with the shield) | 75% | 10 m (sprint 20 m) | Biological | Shotgun | Combat Shield |
-| Boarding Specialist (×4) | 5 | 2 (**3** with the shield) | 75% | 10 m (sprint 20 m) | Biological | Shotgun | Combat Shield |
-
-- **Shotgun:** Damage 10, Shots 1, Penetration 1, +0% accuracy, Range 10 m.
-- **Combat Shield:** +1 Armor Level, so they fight at **Armor 3**.
-- They have the ISF Rifleman's stats, not its Frag Grenade.
-- A Specialist (an army can take more than one).
-
-### ISF Ranger
-
-*International Space Force of Humanity · Specialist.* The original Eldoria's Sniper, renamed, with Armor 1. One soldier.
-
-| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon |
-|---|---|---|---|---|---|---|
-| ISF Ranger | 5 | 1 | 100% | 15 m | Biological, Sniper Precision, Solo | Sniper Rifle, *or* Anti-Materiel Rifle, *or* Shotgun |
-
-- **Chromashift Textiles** (passive ability): **attacks against the Ranger take −25% accuracy.** It gives the Ranger the **Chromashift** status (a keyword whose effect, when defending, is −25% to the attacker's accuracy), the same way cover works; it adds to any cover penalty, and Indirect fire ignores it like every accuracy modifier. Only the Ranger itself has it, not soldiers near it.
-
-- **Sniper Rifle:** **Damage 10** (raised from the original Eldoria's 5), Shots 1, Penetration 1, **+50% accuracy**, Range 50 m, no keywords (it can fire after moving).
-- **Weapon options:** in the army builder (**Customize**), the ISF Ranger can swap the Sniper Rifle for either:
-  - an **Anti-Materiel Rifle**: Damage 10, Shots 1, Penetration X (full damage whatever the armor), +0% accuracy, Range 50 m, **Deployed** (can't fire after moving that turn). It trades the Sniper Rifle's +50% aim for damage that armor can't stop;
-  - a **Shotgun**: Damage 10, Shots 1, Penetration 1, +0% accuracy, Range 10 m, no keywords (so it can fire after moving, but not in close range).
-- **Sniper Precision:** when the Ranger shoots, the player picks the exact enemy soldier to target (the AI prefers Solo soldiers and sergeants).
-- A Specialist and a Solo unit (an army can take more than one).
-
-### ISF Combat Engineer
-
-*International Space Force of Humanity · Specialist.* One soldier who keeps the army's machines fighting.
-
-| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon | Equipment |
-|---|---|---|---|---|---|---|---|
-| ISF Combat Engineer | 5 | 2 | 75% | 10 m (sprint 20 m) | Biological, Solo | Assault Rifle | Repair Kit |
-
-- The ISF Rifleman's stats, with a **Repair Kit** (standard equipment) instead of a Frag Grenade: as its action, once a turn, a friendly **Mechanical** soldier within 5 m restores **10 health** (refused, with no action spent, on one at full health).
-- A Specialist and a Solo unit (an army can take more than one).
-
-### ISF Combat Medic
-
-*International Space Force of Humanity · Specialist.* One soldier who keeps the infantry on its feet.
-
-| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon | Equipment |
-|---|---|---|---|---|---|---|---|
-| ISF Combat Medic | 5 | 2 | 75% | 10 m (sprint 20 m) | Biological, Solo | Assault Rifle | Medkit |
-
-- The ISF Rifleman's stats, with a **Medkit** (standard equipment) instead of a Frag Grenade: as its action, once a turn, a friendly **Biological** soldier within 5 m (the medic too) restores **5 health** (refused, with no action spent, on one at full health).
-- A Specialist and a Solo unit (an army can take more than one).
-
-### Headtakers
-
-*Imperial Army of The Draconis Imperialis · Heavy Support · only with Crown Princess X'tara.* 1 **Headtaker Sergeant** (leader) + 4 **Headtakers**: white Dragonborn with red eyes, holding spears with glowing blue energy heads. *These Dragonborn have been custom engineered for X'tara using her DNA. Bred for aggression and cruelty this unit carries spears with energy blades capable of skewering a heavy tank.*
-
-| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon | Ability |
-|---|---|---|---|---|---|---|---|
-| Headtaker Sergeant | 10 | 2 | 75% | 10 m (sprint 20 m) | Biological | Energy Spear | Combat Stimulants (passive) |
-| Headtaker (×4) | 10 | 2 | 75% | 10 m (sprint 20 m) | Biological | Energy Spear | Combat Stimulants (passive) |
-
-- The Dragonborn Footman's stats.
-- **Energy Spear:** Damage 5, Shots 1, **Penetration 7**, **+50% accuracy**, Range **2 m**, **Melee**: 7 damage to any tank so far (150%), but only within 2 m.
-- **Combat Stimulants** (passive): each Headtaker has the status **Stimulated**: **damage reduction 1** (every hit it takes is 1 less after armor, not below 0).
-- **Only with Crown Princess X'tara:** hidden in the army builder, and not allowed in a list, unless she is the army's Commander.
-- Heavy Support (an army can take more than one).
-
-### Feral Kobolds
-
-*Imperial Army of The Draconis Imperialis · Infantry · only with Crown Princess X'tara.* 1 **Headtaker** (leader, the Headtakers' soldier) + 9 **Feral Kobolds**: albino kobolds without weapons. *Custom ordered by Crown Princesses X'tara these kobolds are tailored for aggression further fueled by implants providing a constant stream of combat stimulants.*
-
-| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon | Ability |
-|---|---|---|---|---|---|---|---|
-| Headtaker | 10 | 2 | 75% | 10 m (sprint 20 m) | Biological, **Swarm** | Energy Spear | Combat Stimulants (passive) |
-| Feral Kobold (×9) | 5 | 0 | 50% | **25 m (sprint 50 m)** | Biological, Swarm | Sharp Claws | Adrenal Implant (passive) |
-
-- The Feral Kobolds have the Kobold Militiaman's stats, with **Move +5 m**.
-- **Sharp Claws:** Damage 2, **Shots 4**, Penetration 1, +0% accuracy, Range 2 m, **Melee**.
-- **Adrenal Implant** (passive): each Feral Kobold has the status **Adrenalized**: **damage reduction 2** (every hit it takes is 2 less after armor, not below 0).
-- The Headtaker leads them (Energy Spear, Combat Stimulants). This Headtaker, and only this one (not the Headtakers unit's), has **Swarm**, so the kobolds can spread up to **10 m** from it.
-- **Only with Crown Princess X'tara.** Infantry (an army can take more than one).
-
-### Kobold Zealot
-
-*Imperial Army of The Draconis Imperialis · Specialist · only with Crown Princess X'tara.* One soldier: an albino kobold with a bulky device on its back. *The most crazed and devoted of X'tara's kobolds these suicide units carry repurposed mining explosives and charge head-first at the enemy in the name of their cruel mistress. Kill on sight!*
-
-| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon | Equipment |
-|---|---|---|---|---|---|---|---|
-| Kobold Zealot | 5 | 0 | 50% | 25 m (sprint 50 m) | Biological, Swarm, Deadman Switch | — | Absolution Device |
-
-- The Feral Kobold's stats (not its claws or Adrenal Implant): no weapon.
-- **Absolution Device** (standard equipment) gives:
-  - **Absolution** (active, once per battle): **detonate the device**: everyone within **10 m**, friend or foe, takes **10 damage at penetration 7** (enough for any tank), unless terrain shields them. **The Zealot dies.** No target to pick: it goes off where the Zealot stands. The AI uses it when enemies are in the blast and none of its own soldiers are.
-  - **Deadman Switch** (passive): **when the Zealot dies, the device detonates at once** (the same blast). A Zealot that used Absolution doesn't explode a second time.
-- A Specialist (an army can take more than one).
-
-### Crown Princess X'tara
-
-*Imperial Army of The Draconis Imperialis · Commander.* One soldier: a white dragon with red eyes, golden armor and a brace on her right foreleg. *The war crazed 1st daughter of The Emperor of Draconis Imperialis who abdicated her claim on the throne to pursue a military career.* The Dragon Hierarch's stats, but **Accuracy 100%** and **Unique** (and no Honorguard).
-
-| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapons | Ability |
-|---|---|---|---|---|---|---|---|
-| Crown Princess X'tara | 15 | 2 | **100%** | 30 m (sprint 60 m) | Biological, Large, Unique | Imperial Igniter (primary), Dragon Claw | Imperial Mandate (passive) |
-
-- **Imperial Igniter:** the Draconis name for the Flamethrower, which they fire with **5 shots** (the faction adds 2): Damage 10, Shots 5, no penetration value (full damage whatever the armor), Range 10 m, Incendiary, Unstable. Any Draconis soldier with a Flamethrower would get the same.
-- **Dragon Claw:** Damage 5, Penetration 1, Range 2 m, Melee: used instead when an enemy is within 2 m.
-- **Imperial Mandate** (passive aura): **other friendly Biological soldiers within 15 m** are **Under Imperial Mandate**: **+1 penetration** with their weapons (a new keyword effect). Machines aren't affected, nor is X'tara herself; weapons with no penetration value are unchanged.
-- A Commander and Unique: a Draconis army takes her, the Dragon Hierarch or the Dragonborn Exemplar.
-
-### Dragon Hierarch
-
-*Imperial Army of The Draconis Imperialis · Commander.* 1 **Dragon Hierarch** (leader): a large quadrupedal dragon with wings and golden armor, of the Dragons, the Empire's ruling caste (see [Lore.md](Lore.md)); escorted by 2 **Dragonborn Honorguard** in gold armor and crimson capes.
-
-| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon |
-|---|---|---|---|---|---|---|
-| Dragon Hierarch | 15 | 2 | 50% | 30 m (sprint 60 m) | Biological, Large | Dragon Claw |
-| Dragonborn Honorguard (×2) | 10 | 2 | **95%** | 10 m (sprint 20 m) | Biological | Dragon Glaive (Range), Dragon Glaive (melee) |
-
-- **Dragon Claw:** Damage 5, Shots 1, Penetration 1, Accuracy Bonus 0, Range **2 m**; **Melee** (usable in close range) and **Natural** (can't be disabled by Disarm).
-- **Footprint:** the model is about 6 m long and 3.6 m tall, but the dragon stands on a circle of **1 m radius** (it needs room for that along its route, like other wide soldiers). Reach is measured between soldiers' centres, so with a 2 m claw it can hit a soldier standing right next to it (1.35 m apart for a person); a wider footprint couldn't reach anyone.
-- Against its Armor 2, Assault Rifles and the Machine Gun (Penetration 1) do half damage, Pistols and SMGs (Penetration 0) do none, and the Rocket Launcher (Penetration 5) does 150%; the Flamethrower (no penetration value) does full damage.
-- **Dragonborn Honorguard:** the Dragonborn Footman's stats and Dragon Glaives (see the Dragonborn Squad), but **95% accuracy**.
-- The dragon leads the unit's move; the Honorguard then follow it, ending within 5 m of it (cohesion), however far it went.
-- The Draconis Imperialis's Commander, so every Draconis army has one.
-
-### Dragonborn Exemplar
-
-*Imperial Army of The Draconis Imperialis · Commander.* One soldier: a Dragonborn in gold armor and a crimson cape, with a tall gold crest, holding a ceremonial blade, a pistol at the hip. The Dragonborn Footman's stats with **double the health** and the **Solo** and **Officer** keywords.
-
-| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapons | Ability |
-|---|---|---|---|---|---|---|---|
-| Dragonborn Exemplar | 20 | 2 | 75% | 10 m (sprint 20 m) | Biological, Solo, Officer | Raptor Pistol (primary), Ceremonial Blade | Empowering Presence (passive) |
-
-- **Raptor Pistol:** the Twin Raptor Pistols' stats with **1 shot**: Damage 4, Shots 1, Penetration 1, +0% accuracy, Range 20 m; Pistol.
-- **Ceremonial Blade:** the Draconis name for the **Broadsword**: Damage 5, Shots 1, Penetration 1, Range 2 m; Melee.
-- **In close range** it fights with the blade: a soldier with both a Melee weapon and a pistol uses the Melee weapon when an enemy is within 2 m.
-- **Empowering Presence** (passive aura): **other friendly soldiers within 15 m** (the range of Lead from the front) gain the status **Empowered**: **+2 damage** with their weapons. Like Lead from the front, the Exemplar itself doesn't get it, and each soldier is checked on its own.
-- The Draconis Imperialis's second Commander: an army takes it **or** the Dragon Hierarch.
-
-### Dragonborn Squad
-
-*Imperial Army of The Draconis Imperialis · Infantry.* 1 **Dragonborn Sergeant** (leader) + 4 **Dragonborn Footmen**: anthropomorphic dragons with wings and a tail, standing slightly taller than a human (2.2 m), each holding a glaive with a rifle's receiver and barrel built into its head (see [Lore.md](Lore.md), the Dragonborn).
-
-| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapons |
-|---|---|---|---|---|---|---|
-| Dragonborn Sergeant | 10 | 2 | 75% | 10 m | Biological | Dragon Glaive (Range), Dragon Glaive (melee) |
-| Dragonborn Footman (×4) | 10 | 2 | 75% | 10 m | Biological | Dragon Glaive (Range), Dragon Glaive (melee) |
-
-| Weapon | Damage | Shots | Penetration | Accuracy bonus | Range | Keywords |
-|---|---|---|---|---|---|---|
-| Dragon Glaive (Range) | 5 | 1 | 1 | +0% | 20 m | — |
-| Dragon Glaive (melee) | 5 | 1 | 2 | +25% | 2 m | Melee |
-
-- The ranged glaive is their **primary weapon**. In **close range** (a Biological enemy under 2 m away) they can't use it, so they switch to the **melee glaive** (Melee weapons work in close range).
-- Infantry, so an army can take more than one.
-
-### Rask Ultima
-
-*Most Holy Army of The Rask Divine Collective · Commander.* One soldier: a Rask officer with a gold crest and gorget, gold epaulettes and a purple cape, carrying a pistol. The Rask Rifleman's stats, but **Health 10** and **Armor 2**.
-
-| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon |
-|---|---|---|---|---|---|---|
-| Rask Ultima | 10 | 2 | 75% | 20 m (sprint 40 m) | Biological, Solo, Officer | Pistol |
-
-- **Pistol:** Damage 2, Shots 1, Penetration 0, Range 10 m; Pistol (usable in close range).
-- The Rask's Commander, so every Rask army has one, and the Rask can now field armies.
-
-### Rask Blackhand
-
-*Most Holy Army of The Rask Divine Collective · Specialist.* One soldier: a Rask combat engineer with soot-black gauntlets, goggles, a tool pack and a wrench. The Rask Ultima's stats, but **Armor 1** and **no Officer** keyword.
-
-| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon | Equipment |
-|---|---|---|---|---|---|---|---|
-| Rask Blackhand | 10 | 1 | 75% | 20 m (sprint 40 m) | Biological, Solo | Solntse Laser Rifle | Repair Kit |
-
-- **Solntse Laser Rifle:** the Rask's Assault Rifle, Damage 6 for them: Damage 6, Shots 1, Penetration 1, Range 20 m.
-- **Repair Kit** (standard equipment): its action can restore **10 health** to a friendly **Mechanical** soldier within 5 m (e.g. the Stinger Heavy Robot or the Intimidator Medium Robot). Refused, with no action spent, on a soldier at full health.
-- A Specialist (an army can take more than one).
-
-### Rask Redhand
-
-*Most Holy Army of The Rask Divine Collective · Specialist.* One soldier: a Rask field medic with red gauntlets and a white medic's pack marked with a red cross. The Rask Ultima's stats, but **Armor 1** and **no Officer** keyword.
-
-| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon | Equipment |
-|---|---|---|---|---|---|---|---|
-| Rask Redhand | 10 | 1 | 75% | 20 m (sprint 40 m) | Biological, Solo | Solntse Laser Rifle | Medkit |
-
-- **Solntse Laser Rifle:** Damage 6, Shots 1, Penetration 1, Range 20 m.
-- **Medkit** (standard equipment): its action can restore **5 health** to a friendly **Biological** soldier within 5 m (itself included). Refused, with no action spent, on a soldier at full health.
-- A Specialist (an army can take more than one).
-
-### Rask Reliquary
-
-*Most Holy Army of The Rask Divine Collective · Specialist.* One soldier: a shrine on tracks. A low tracked chassis carries a stone altar under a gilded canopy on four gold pillars, with a glowing relic on the altar, candles at the front and banners at the back.
-
-| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon | Ability |
-|---|---|---|---|---|---|---|---|
-| Rask Reliquary | 10 | 2 | 75% | 20 m (can't sprint) | Mechanical, Large | — | Sanctifying Presence (passive) |
-
-- **No weapon:** it can't shoot; its action is to move.
-- **Sanctifying Presence** (passive aura): **other friendly Biological soldiers within 20 m** gain the status **Sanctified**: **+2 damage** and **+20% accuracy** with their weapons. Mechanical soldiers (vehicles and robots) and the Reliquary itself don't get it, and each soldier is checked on its own.
-- **Supply Cost 120:** the formula gives 20 (it doesn't count what an aura is worth), plus a **+100 surcharge** set on this unit.
-- **Mechanical:** can't sprint and is never in close range. Radius 1.4 m.
-- A Specialist (an army can take more than one).
-
-### Beasthunter Cavalry
-
-*Most Holy Army of The Rask Divine Collective · Specialist.* 1 **Rask Superior Rider** (leader) + 2 **Rask Riders**: a trio of Rask on motorcycles with wrist-mounted grenade launchers. *Using techniques originally developed for hunting megafauna this anti-tank cavalry has the firepower to crack armor and the mobility to stay alive.*
-
-| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon |
-|---|---|---|---|---|---|---|
-| Rask Superior Rider | 5 | 1 | 75% | **40 m (can't sprint)** | Biological, Swarm, **Cavalry** | Mag-grenade Launcher |
-| Rask Rider (×2) | 5 | 1 | 75% | **40 m (can't sprint)** | Biological, Swarm, **Cavalry** | Mag-grenade Launcher |
-
-- The Rask Rifleman's stats, but **Move 40 m** and **Cavalry**.
-- **Mag-grenade Launcher:** Damage 5, Shots 1, **Penetration 5**, +0% accuracy, Range 20 m, no keywords: 7 damage to an Armor 4 tank (150%), 5 to the Stinger's Armor 5.
-- A Specialist (an army can take more than one).
-
-### Rask Rifle Team
-
-*Most Holy Army of The Rask Divine Collective · Infantry.* 1 **Rask Superior** (leader) + 19 **Rask Riflemen**: anthropomorphic rats standing at two-thirds the height of a human (1.2 m), holding rifles and wearing armor (see [Lore.md](Lore.md), the Rask). Same stats as the Kobold Militiaman, but Armor 1 and 75% accuracy.
-
-| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon |
-|---|---|---|---|---|---|---|
-| Rask Superior | 5 | 1 | 75% | 20 m (sprint 40 m) | Biological, Swarm | Solntse Laser Rifle |
-| Rask Rifleman (×19) | 5 | 1 | 75% | 20 m (sprint 40 m) | Biological, Swarm | Solntse Laser Rifle |
-
-- **Solntse Laser Rifle:** the Rask's name for the **Assault Rifle**, with **Damage +2** for Rask soldiers: Damage 6, Shots 1, Penetration 1, Range 20 m.
-- **Swarm:** the unit keeps cohesion out to **10 m** from its leader.
-- **Armor 1** (raised from the Kobold Militiaman's 0).
-- Led into battle by the Rask Ultima, the Rask's Commander.
-
-### Intimidator Medium Robot
-
-*Most Holy Army of The Rask Divine Collective · Heavy Support.* One soldier: a gorilla-like robot that walks on all fours (on its knuckles), with a machine gun mounted on each shoulder.
-
-| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon | Abilities |
-|---|---|---|---|---|---|---|---|
-| Intimidator Medium Robot | 10 | 3 | 75% | 30 m (can't sprint) | Mechanical, Robotic, Large | Twin Intimidator Machine Guns | Stabilizers (passive) |
-
-- **Twin Intimidator Machine Guns:** the Machine Gun's stats but **10 shots**: Damage 5, Shots 10, Penetration 1, +0% accuracy, Range 20 m; **Deployed**.
-- **Stabilizers** (passive) nullify Deployed, so it can fire after moving.
-- **Mechanical:** can't sprint and is never in close range. Radius 1 m.
-
-### Stinger Heavy Robot
-
-*Most Holy Army of The Rask Divine Collective · Heavy Support.* One soldier: a six-legged, beetle-like war robot with a large cannon on its back angled up at about 45 degrees.
-
-| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon | Abilities |
-|---|---|---|---|---|---|---|---|
-| Stinger Heavy Robot | 25 | 5 | 75% | 30 m (can't sprint) | Mechanical, Heavy, Robotic, Large | — | Plasma Mortar (every turn, 50 m), Stabilizers (passive) |
-
-- **Plasma Mortar** (active, once a turn, no limit per battle): an **area attack** like the Frag Grenade. It shells a spot **within 50 m**: everyone within **2.5 m** is hit with the Plasma Mortar's stats (Damage 5, Penetration 3: the Mortar Launcher's), unless terrain shields them. No line of sight is needed. It has no aimed weapon.
-- **Stabilizers** (passive) nullify Deployed, so it can fire the Plasma Mortar after moving.
-- **Large:** friendly Biological soldiers within 5 m of it can shelter behind it (half-cover).
-- **Mechanical:** can't sprint and is never in close range. **Heavy** is a new trait with no effect of its own yet.
-- Its footprint (radius 1.6 m) is smaller than the spread of its legs.
-
-### Dragonborn Skymaster Squad
-
-*Imperial Army of The Draconis Imperialis · Specialist.* 1 **Dragonborn Skylord** (leader) + 4 **Dragonborn Skymasters**: Dragonborn with jetpacks in place of their wings, each holding a pistol in either hand. The Dragonborn Footman's stats, but **Move 40 m** and **Jump Pack**.
-
-| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon |
-|---|---|---|---|---|---|---|
-| Dragonborn Skylord | 10 | 2 | 75% | 40 m (sprint 80 m) | Biological, Jump Pack | Twin Raptor Pistols |
-| Dragonborn Skymaster (×4) | 10 | 2 | 75% | 40 m (sprint 80 m) | Biological, Jump Pack | Twin Raptor Pistols |
-
-- **Twin Raptor Pistols:** Damage 4, **Shots 2**, Penetration 1, +0% accuracy, Range 20 m; **Pistol** (usable in close range).
-- **Jump Pack:** climbing onto an object costs them **no movement** (normally 10 m).
-- A Specialist (an army can take more than one).
-
-### Tyrant Hover-tank
-
-*Imperial Army of The Draconis Imperialis · Heavy Support.* One soldier: a dagger-shaped tank hovering just off the ground, with a railgun turret on top and a cockpit at the front flown by a Kobold pilot.
-
-| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon |
-|---|---|---|---|---|---|---|
-| Tyrant Hover-tank | 15 | 4 | 100% | 30 m (can't sprint) | Mechanical, Unstable, Hover, Large | Tyrant Railgun |
-
-- **Tyrant Railgun:** Damage 5, Shots 1, **Penetration 7**, +0% accuracy, Range 50 m; **Manual Load** (fires once a turn). Penetration 7 is higher than any Armor Level in the game, so it always does 150% damage (7).
-- **Hover:** terrain can't reduce its movement: a move costs only its flat distance (no 10 m climbing cost, no wading penalty, and going up and over a hill costs no more than crossing flat ground). It still has to find a route around anything that blocks movement.
-- **Mechanical:** can't sprint and is never in close range. **Unstable:** when destroyed, a 10% chance to explode (5 damage to every soldier within 5 m).
-- A wide body (radius 1.8 m, like the Sagittarius MBT).
-
-### Kobold Mechanist
-
-*Imperial Army of The Draconis Imperialis · Specialist.* One soldier: a Kobold engineer in goggles with a tool pack and a wrench. The Kobold Militiaman's stats, but **Armor 1** and the **Solo** keyword.
-
-| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon | Equipment |
-|---|---|---|---|---|---|---|---|
-| Kobold Mechanist | 5 | 1 | 50% | 20 m (sprint 40 m) | Biological, Swarm, Solo | Fang Caster | Repair Kit |
-
-- **Fang Caster:** the Draconis name for the Assault Rifle: Damage 4, Shots 1, Penetration 1, Range 20 m.
-- **Repair Kit** (standard equipment): its action can restore **10 health** to a friendly **Mechanical** soldier within 5 m (e.g. the Tyrant Hover-tank). Refused, with no action spent, on a soldier at full health.
-- Swarm comes with the Militiaman's stats; on a unit of one it has no effect.
-- A Specialist (an army can take more than one).
-
-### Kobold Heartstrike Spear Team
-
-*Imperial Army of The Draconis Imperialis · Specialist.* 1 **Kobold Sergeant** (leader) + 4 **Kobold Riflemen**: kobolds armed with anti-tank mines grafted onto rods to form spears. *An anti-tank squad of kobolds conditioned for suicidal bravery. While this team can clear almost any tank in the galaxy their frail nature makes them vulnerable to any infantry coordinating with armor.*
-
-| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon |
-|---|---|---|---|---|---|---|
-| Kobold Sergeant | 5 | 0 | 50% | 20 m (sprint 40 m) | Biological, Swarm | Heartstrike Spear |
-| Kobold Rifleman (×4) | 5 | 0 | 50% | 20 m (sprint 40 m) | Biological, Swarm | Heartstrike Spear |
-
-- **Heartstrike Spear:** Damage 5, Shots 1, **Penetration 6**, +0% accuracy, Range 30 m, no keywords. Penetration 6 is higher than any armor so far, so it does **150% damage (7)** to every tank, the Stinger's Armor 5 included.
-- The Kobold Militiaman's stats: no armor and 5 health each, so rifles cut them down; Swarm lets them spread up to 10 m from the Sergeant.
-- A Specialist (an army can take more than one).
-
-### Kobold Militia
-
-*Imperial Army of The Draconis Imperialis · Infantry.* 1 **Kobold Sergeant** (leader) + 19 **Kobold Militiamen**: wingless anthropomorphic dragons standing at two-thirds the height of a human (1.2 m), their scales in the faction's colour (like the Dragons' and Dragonborn's), in drab khaki fabric uniforms and holding rifles (see [Lore.md](Lore.md), the Kobolds).
-
-| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon |
-|---|---|---|---|---|---|---|
-| Kobold Sergeant | 5 | 0 | 50% | 20 m (sprint 40 m) | Biological, Swarm | Fang Caster |
-| Kobold Militiaman (×19) | 5 | 0 | 50% | 20 m (sprint 40 m) | Biological, Swarm | Fang Caster |
-
-- **Fang Caster:** the Draconis Imperialis's name for the **Assault Rifle** (same weapon and stats: Damage 4, Shots 1, Penetration 1, Range 20 m).
-- **Swarm:** the unit keeps cohesion out to **10 m** from its leader (normally 5 m).
-- Infantry, so an army can take more than one.
-
-### Field Commander
+#### Field Commander
 
 *International Space Force of Humanity · Commander.* The original Eldoria's Field Commander, with Armor 2. One soldier.
 
@@ -541,19 +166,7 @@ Before a battle, the player chooses the **map** (Boxed in, Open Season, the Sieg
 - **Lead from the front** (passive aura): other friendly soldiers within 15 m gain **Led from the front**, +15% accuracy when attacking. The Field Commander doesn't benefit.
 - The ISF's only Commander so far, and what lets the ISF field an army.
 
-### Master Sergeant Jakoby
-
-*International Space Force of Humanity · Commander.* One soldier: a veteran ISF Master Sergeant in a beret, with a shotgun and two frag grenades on his belt. The Field Commander's stats, but **without Lead from the front**.
-
-| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon | Equipment | Abilities |
-|---|---|---|---|---|---|---|---|---|
-| Master Sergeant Jakoby | 10 | 2 | 75% | 10 m (sprint 20 m) | Biological, Officer, Solo, Unique | Shotgun | Frag Grenade ×2 | Frag Grenade |
-
-- **Shotgun:** Damage 10, Shots 1, Penetration 1, +0% accuracy, Range 10 m.
-- **Two Frag Grenades:** they give him the Frag Grenade ability, which has no limit per battle (once a turn, as his action).
-- One of the ISF's three Commanders: an ISF army takes him, the Field Commander or the Marshal Command Tank.
-
-### Marshal Command Tank
+#### Marshal Command Tank
 
 *International Space Force of Humanity · Commander.* One soldier: a Sagittarius MBT refitted as a mobile headquarters, with two antennae and a satellite dish on the turret. The Sagittarius MBT's stats plus the **Officer** keyword.
 
@@ -565,19 +178,19 @@ Before a battle, the player chooses the **map** (Boxed in, Open Season, the Sieg
 - Like the Sagittarius: **Mechanical** (can't sprint, never in close range), **Unstable** (a 10% chance to explode when destroyed), **Large** (shelters friendly Biological soldiers within 5 m), radius 1.8 m, and a **Frag Grenade thrown up to 50 m** every turn.
 - The ISF's third Commander: an ISF army takes one of the Field Commander, Master Sergeant Jakoby or the Marshal Command Tank.
 
-### Workhorse Transport
+#### Master Sergeant Jakoby
 
-*International Space Force of Humanity · Transport.* One soldier: a six-wheeled armored truck with a gunmetal cab, a heavy grille and clustered headlights, an armored cargo body with side and roof panels in the faction's colour, and a machine gun on the cab roof.
+*International Space Force of Humanity · Commander.* One soldier: a veteran ISF Master Sergeant in a beret, with a shotgun and two frag grenades on his belt. The Field Commander's stats, but **without Lead from the front**.
 
-| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon | Abilities |
-|---|---|---|---|---|---|---|---|
-| Workhorse Transport | 10 | 3 | 75% | 40 m (can't sprint) | Transport, Mechanical | Machine Gun | Embark, Disembark (from Transport), Stabilizers (passive) |
+| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon | Equipment | Abilities |
+|---|---|---|---|---|---|---|---|---|
+| Master Sergeant Jakoby | 10 | 2 | 75% | 10 m (sprint 20 m) | Biological, Officer, Solo, Unique | Shotgun | Frag Grenade ×2 | Frag Grenade |
 
-- **Transport:** carries **one unit of Biological soldiers**, however many (see Transports): **Embark** takes a friendly unit within 2.5 m of the truck aboard; **Disembark** puts it out at once to make its move. A unit aboard is lost if the truck is destroyed.
-- **Machine Gun:** Damage 5, Shots 5, Penetration 1, Range 20 m; Deployed, but **Stabilizers** nullify Deployed, so it fires after moving.
-- **Mechanical:** can't sprint and is never in close range. Radius 1.6 m.
+- **Shotgun:** Damage 10, Shots 1, Penetration 1, +0% accuracy, Range 10 m.
+- **Two Frag Grenades:** they give him the Frag Grenade ability, which has no limit per battle (once a turn, as his action).
+- One of the ISF's three Commanders: an ISF army takes him, the Field Commander or the Marshal Command Tank.
 
-### ISF Rifle Squad
+#### ISF Rifle Squad
 
 *International Space Force of Humanity · Infantry.* 1 **ISF Rifleman Sergeant** (leader) + 9 **ISF Riflemen**.
 
@@ -590,7 +203,7 @@ Before a battle, the player chooses the **map** (Boxed in, Open Season, the Sieg
 - **Equipment option:** each soldier carries the Frag Grenade as standard **equipment**. In the army builder (**Customize**), the **whole squad** can swap its grenades, as **one choice for every soldier** (Sergeant included), for **Medkits** (heal a friendly Biological soldier within 5 m for 5) or **Repair Kits** (repair a friendly Mechanical soldier within 5 m for 10).
 - Built from the original Eldoria's Trooper and Sergeant, with Armor 2 (up from 1). Placeholder models: the old Trooper and Sergeant.
 
-### Heavy Weapons Team
+#### Heavy Weapons Team
 
 *International Space Force of Humanity · Heavy Support.* Based on the original Eldoria's Machine Gun Team, with ISF names, Armor 2 and Assault Rifles in place of SMGs. 1 **ISF Rifleman Sergeant** (leader) + 3 **ISF Riflemen** + 1 **ISF Heavy Weapons**. All are **Biological**; no Frag Grenade.
 
@@ -608,6 +221,401 @@ Before a battle, the player chooses the **map** (Boxed in, Open Season, the Sieg
   The chosen weapon replaces the Machine Gun as the soldier's primary weapon. Each Heavy Weapons Team in an army has its own choice.
 - **Assault Rifle:** Damage 4, Shots 1, Penetration 1, Range 20 m.
 - Heavy Support, so an army can take more than one.
+
+#### Mortar Team
+
+*International Space Force of Humanity · Heavy Support.* 1 **ISF Mortar Specialist** (leader) + 1 **ISF Rifleman**.
+
+| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapons | Ability |
+|---|---|---|---|---|---|---|---|
+| ISF Mortar Specialist | 5 | 2 | 75% | 10 m | Biological | Mortar Launcher (primary), Assault Rifle | — |
+| ISF Rifleman | 5 | 2 | 75% | 10 m | Biological | Assault Rifle | Anti-infantry Mortar, **50 m** (equipment; *or* Medkit, *or* Repair Kit) |
+
+- **Mortar Launcher:** Damage 5, Shots 1, Penetration 3, +0% accuracy, Range 50 m; **Deployed** (can't fire after moving that turn), **Manual Load** (fires once a turn), **Explosive**. It fires at one soldier, like a rifle (no blast).
+- After the Specialist moves, the mortar can't fire, so they shoot with the **Assault Rifle** instead.
+- The ISF Rifleman has the ISF Rifle Squad's Rifleman's stats, but the team's Frag Grenade, which the team calls the **Anti-infantry Mortar**, can be fired **up to 50 m** (the Rifle Squad's Frag Grenade: 10 m); otherwise the same grenade (2.5 m blast, 5 damage, penetration 0). It can be swapped for a Medkit or a Repair Kit in the same way.
+- Heavy Support, so an army can take more than one.
+
+#### Olympian Mech
+
+*International Space Force of Humanity · Heavy Support.* The original Eldoria's Stahl Colossus, renamed. One walking war machine, about twice a soldier's height.
+
+| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapons | Abilities |
+|---|---|---|---|---|---|---|---|
+| Olympian Mech | 15 | 3 | 75% | 15 m (can't sprint) | Solo, Mechanical | Machine Gun (primary), Iron Claw | Iron Claw, Stabilizers |
+
+- **Machine Gun:** Damage 5, Shots 5, Penetration 1, Range 20 m, Deployed, but **Stabilizers** (passive) nullify Deployed, so it can fire after moving.
+- **Iron Claw** (active): an aimed strike at one enemy within 2 m: Damage 10, Penetration 0, +25% accuracy (Melee, so it works in close range). Using it is the unit's action.
+- **Wide body:** it stands on a circle of 0.7 m radius.
+- Heavy Support, so an army can take more than one.
+
+#### Sagittarius MBT
+
+*International Space Force of Humanity · Heavy Support.* The original Eldoria's Medium Tank, renamed. One vehicle.
+
+| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon | Ability |
+|---|---|---|---|---|---|---|---|
+| Sagittarius MBT | 20 | 4 | 75% | 30 m (can't sprint) | Mechanical, Tank, Unstable, Large | 100mm Cannon | Frag Grenade (every turn, 50 m) |
+
+- **100mm Cannon:** Damage 10, Shots 1, Penetration 4, Range 50 m, **Manual Load** (fires once a turn).
+- **Mechanical:** can't sprint and is never in close range. **Unstable:** when destroyed, a 10% chance to explode (5 damage to every soldier within 5 m).
+- **Frag Grenade:** the Rifle Squad's grenade (2.5 m blast, 5 damage, penetration 0), but thrown **up to 50 m** (the Rifle Squad's: 10 m); once a turn, no limit per battle.
+- **Large:** friendly Biological soldiers within 5 m of it can shelter behind it (half-cover; see Keywords).
+- **Wide body:** it stands on a circle of 1.8 m radius, so its route needs room for the hull the whole way.
+- Heavy Support, so an army can take more than one.
+
+#### Fist of Mars
+
+*International Space Force of Humanity · Specialist.* One soldier: a Sagittarius MBT crewed by tank aces, with a red **Symbol of Mars** (a ring with an arrow pointing up and out of it) painted on the left and right sides of its turret. The Sagittarius MBT's stats, but **Accuracy 125%** and the **Unique** keyword.
+
+| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon | Ability |
+|---|---|---|---|---|---|---|---|
+| Fist of Mars | 20 | 4 | **125%** | 30 m (can't sprint) | Mechanical, Tank, Unstable, Large, **Unique** | 100mm Cannon | Frag Grenade (every turn, 50 m) |
+
+- **Accuracy 125%:** its shots always hit (before any penalties) and have a **25% chance to crit** (a crit adds 100% of the damage after penetration).
+- **Unique:** only one Fist of Mars per army.
+- Otherwise exactly the Sagittarius: 100mm Cannon (Damage 10, Penetration 4, 50 m, Manual Load), the 50 m Frag Grenade, Mechanical, Unstable, Large, radius 1.8 m.
+- A Specialist.
+
+#### ISF Boarding Team
+
+*International Space Force of Humanity · Specialist.* 1 **Boarding Sergeant** (leader) + 4 **Boarding Specialists**: ISF troopers with a shotgun and a tall shield on the arm. The ISF Rifleman's stats, with a **Combat Shield** carried as standard.
+
+| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon | Equipment |
+|---|---|---|---|---|---|---|---|
+| Boarding Sergeant | 5 | 2 (**3** with the shield) | 75% | 10 m (sprint 20 m) | Biological | Shotgun | Combat Shield |
+| Boarding Specialist (×4) | 5 | 2 (**3** with the shield) | 75% | 10 m (sprint 20 m) | Biological | Shotgun | Combat Shield |
+
+- **Shotgun:** Damage 10, Shots 1, Penetration 1, +0% accuracy, Range 10 m.
+- **Combat Shield:** +1 Armor Level, so they fight at **Armor 3**.
+- They have the ISF Rifleman's stats, not its Frag Grenade.
+- A Specialist (an army can take more than one).
+
+#### ISF Combat Engineer
+
+*International Space Force of Humanity · Specialist.* One soldier who keeps the army's machines fighting.
+
+| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon | Equipment |
+|---|---|---|---|---|---|---|---|
+| ISF Combat Engineer | 5 | 2 | 75% | 10 m (sprint 20 m) | Biological, Solo | Assault Rifle | Repair Kit |
+
+- The ISF Rifleman's stats, with a **Repair Kit** (standard equipment) instead of a Frag Grenade: as its action, once a turn, a friendly **Mechanical** soldier within 5 m restores **10 health** (refused, with no action spent, on one at full health).
+- A Specialist and a Solo unit (an army can take more than one).
+
+#### ISF Combat Medic
+
+*International Space Force of Humanity · Specialist.* One soldier who keeps the infantry on its feet.
+
+| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon | Equipment |
+|---|---|---|---|---|---|---|---|
+| ISF Combat Medic | 5 | 2 | 75% | 10 m (sprint 20 m) | Biological, Solo | Assault Rifle | Medkit |
+
+- The ISF Rifleman's stats, with a **Medkit** (standard equipment) instead of a Frag Grenade: as its action, once a turn, a friendly **Biological** soldier within 5 m (the medic too) restores **5 health** (refused, with no action spent, on one at full health).
+- A Specialist and a Solo unit (an army can take more than one).
+
+#### ISF Ranger
+
+*International Space Force of Humanity · Specialist.* The original Eldoria's Sniper, renamed, with Armor 1. One soldier.
+
+| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon |
+|---|---|---|---|---|---|---|
+| ISF Ranger | 5 | 1 | 100% | 15 m | Biological, Sniper Precision, Solo | Sniper Rifle, *or* Anti-Materiel Rifle, *or* Shotgun |
+
+- **Chromashift Textiles** (passive ability): **attacks against the Ranger take −25% accuracy.** It gives the Ranger the **Chromashift** status (a keyword whose effect, when defending, is −25% to the attacker's accuracy), the same way cover works; it adds to any cover penalty, and Indirect fire ignores it like every accuracy modifier. Only the Ranger itself has it, not soldiers near it.
+
+- **Sniper Rifle:** **Damage 10** (raised from the original Eldoria's 5), Shots 1, Penetration 1, **+50% accuracy**, Range 50 m, no keywords (it can fire after moving).
+- **Weapon options:** in the army builder (**Customize**), the ISF Ranger can swap the Sniper Rifle for either:
+  - an **Anti-Materiel Rifle**: Damage 10, Shots 1, Penetration X (full damage whatever the armor), +0% accuracy, Range 50 m, **Deployed** (can't fire after moving that turn). It trades the Sniper Rifle's +50% aim for damage that armor can't stop;
+  - a **Shotgun**: Damage 10, Shots 1, Penetration 1, +0% accuracy, Range 10 m, no keywords (so it can fire after moving, but not in close range).
+- **Sniper Precision:** when the Ranger shoots, the player picks the exact enemy soldier to target (the AI prefers Solo soldiers and sergeants).
+- A Specialist and a Solo unit (an army can take more than one).
+
+#### Workhorse Transport
+
+*International Space Force of Humanity · Transport.* One soldier: a six-wheeled armored truck with a gunmetal cab, a heavy grille and clustered headlights, an armored cargo body with side and roof panels in the faction's colour, and a machine gun on the cab roof.
+
+| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon | Abilities |
+|---|---|---|---|---|---|---|---|
+| Workhorse Transport | 10 | 3 | 75% | 40 m (can't sprint) | Transport, Mechanical | Machine Gun | Embark, Disembark (from Transport), Stabilizers (passive) |
+
+- **Transport:** carries **one unit of Biological soldiers**, however many (see Transports): **Embark** takes a friendly unit within 2.5 m of the truck aboard; **Disembark** puts it out at once to make its move. A unit aboard is lost if the truck is destroyed.
+- **Machine Gun:** Damage 5, Shots 5, Penetration 1, Range 20 m; Deployed, but **Stabilizers** nullify Deployed, so it fires after moving.
+- **Mechanical:** can't sprint and is never in close range. Radius 1.6 m.
+
+### Imperial Army of The Draconis Imperialis
+
+#### Crown Princess X'tara
+
+*Imperial Army of The Draconis Imperialis · Commander.* One soldier: a white dragon with red eyes, golden armor and a brace on her right foreleg. *The war crazed 1st daughter of The Emperor of Draconis Imperialis who abdicated her claim on the throne to pursue a military career.* The Dragon Hierarch's stats, but **Accuracy 100%** and **Unique** (and no Honorguard).
+
+| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapons | Ability |
+|---|---|---|---|---|---|---|---|
+| Crown Princess X'tara | 15 | 2 | **100%** | 30 m (sprint 60 m) | Biological, Large, Unique | Imperial Igniter (primary), Dragon Claw | Imperial Mandate (passive) |
+
+- **Imperial Igniter:** the Draconis name for the Flamethrower, which they fire with **5 shots** (the faction adds 2): Damage 10, Shots 5, no penetration value (full damage whatever the armor), Range 10 m, Incendiary, Unstable. Any Draconis soldier with a Flamethrower would get the same.
+- **Dragon Claw:** Damage 5, Penetration 1, Range 2 m, Melee: used instead when an enemy is within 2 m.
+- **Imperial Mandate** (passive aura): **other friendly Biological soldiers within 15 m** are **Under Imperial Mandate**: **+1 penetration** with their weapons (a new keyword effect). Machines aren't affected, nor is X'tara herself; weapons with no penetration value are unchanged.
+- A Commander and Unique: a Draconis army takes her, the Dragon Hierarch or the Dragonborn Exemplar.
+
+#### Dragon Hierarch
+
+*Imperial Army of The Draconis Imperialis · Commander.* 1 **Dragon Hierarch** (leader): a large quadrupedal dragon with wings and golden armor, of the Dragons, the Empire's ruling caste (see [Lore.md](Lore.md)); escorted by 2 **Dragonborn Honorguard** in gold armor and crimson capes.
+
+| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon |
+|---|---|---|---|---|---|---|
+| Dragon Hierarch | 15 | 2 | 50% | 30 m (sprint 60 m) | Biological, Large | Dragon Claw |
+| Dragonborn Honorguard (×2) | 10 | 2 | **95%** | 10 m (sprint 20 m) | Biological | Dragon Glaive (Range), Dragon Glaive (melee) |
+
+- **Dragon Claw:** Damage 5, Shots 1, Penetration 1, Accuracy Bonus 0, Range **2 m**; **Melee** (usable in close range) and **Natural** (can't be disabled by Disarm).
+- **Footprint:** the model is about 6 m long and 3.6 m tall, but the dragon stands on a circle of **1 m radius** (it needs room for that along its route, like other wide soldiers). Reach is measured between soldiers' centres, so with a 2 m claw it can hit a soldier standing right next to it (1.35 m apart for a person); a wider footprint couldn't reach anyone.
+- Against its Armor 2, Assault Rifles and the Machine Gun (Penetration 1) do half damage, Pistols and SMGs (Penetration 0) do none, and the Rocket Launcher (Penetration 5) does 150%; the Flamethrower (no penetration value) does full damage.
+- **Dragonborn Honorguard:** the Dragonborn Footman's stats and Dragon Glaives (see the Dragonborn Squad), but **95% accuracy**.
+- The dragon leads the unit's move; the Honorguard then follow it, ending within 5 m of it (cohesion), however far it went.
+- The Draconis Imperialis's Commander, so every Draconis army has one.
+
+#### Dragonborn Exemplar
+
+*Imperial Army of The Draconis Imperialis · Commander.* One soldier: a Dragonborn in gold armor and a crimson cape, with a tall gold crest, holding a ceremonial blade, a pistol at the hip. The Dragonborn Footman's stats with **double the health** and the **Solo** and **Officer** keywords.
+
+| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapons | Ability |
+|---|---|---|---|---|---|---|---|
+| Dragonborn Exemplar | 20 | 2 | 75% | 10 m (sprint 20 m) | Biological, Solo, Officer | Raptor Pistol (primary), Ceremonial Blade | Empowering Presence (passive) |
+
+- **Raptor Pistol:** the Twin Raptor Pistols' stats with **1 shot**: Damage 4, Shots 1, Penetration 1, +0% accuracy, Range 20 m; Pistol.
+- **Ceremonial Blade:** the Draconis name for the **Broadsword**: Damage 5, Shots 1, Penetration 1, Range 2 m; Melee.
+- **In close range** it fights with the blade: a soldier with both a Melee weapon and a pistol uses the Melee weapon when an enemy is within 2 m.
+- **Empowering Presence** (passive aura): **other friendly soldiers within 15 m** (the range of Lead from the front) gain the status **Empowered**: **+2 damage** with their weapons. Like Lead from the front, the Exemplar itself doesn't get it, and each soldier is checked on its own.
+- The Draconis Imperialis's second Commander: an army takes it **or** the Dragon Hierarch.
+
+#### Dragonborn Squad
+
+*Imperial Army of The Draconis Imperialis · Infantry.* 1 **Dragonborn Sergeant** (leader) + 4 **Dragonborn Footmen**: anthropomorphic dragons with wings and a tail, standing slightly taller than a human (2.2 m), each holding a glaive with a rifle's receiver and barrel built into its head (see [Lore.md](Lore.md), the Dragonborn).
+
+| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapons |
+|---|---|---|---|---|---|---|
+| Dragonborn Sergeant | 10 | 2 | 75% | 10 m | Biological | Dragon Glaive (Range), Dragon Glaive (melee) |
+| Dragonborn Footman (×4) | 10 | 2 | 75% | 10 m | Biological | Dragon Glaive (Range), Dragon Glaive (melee) |
+
+| Weapon | Damage | Shots | Penetration | Accuracy bonus | Range | Keywords |
+|---|---|---|---|---|---|---|
+| Dragon Glaive (Range) | 5 | 1 | 1 | +0% | 20 m | — |
+| Dragon Glaive (melee) | 5 | 1 | 2 | +25% | 2 m | Melee |
+
+- The ranged glaive is their **primary weapon**. In **close range** (a Biological enemy under 2 m away) they can't use it, so they switch to the **melee glaive** (Melee weapons work in close range).
+- Infantry, so an army can take more than one.
+
+#### Feral Kobolds
+
+*Imperial Army of The Draconis Imperialis · Infantry · only with Crown Princess X'tara.* 1 **Headtaker** (leader, the Headtakers' soldier) + 9 **Feral Kobolds**: albino kobolds without weapons. *Custom ordered by Crown Princesses X'tara these kobolds are tailored for aggression further fueled by implants providing a constant stream of combat stimulants.*
+
+| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon | Ability |
+|---|---|---|---|---|---|---|---|
+| Headtaker | 10 | 2 | 75% | 10 m (sprint 20 m) | Biological, **Swarm** | Energy Spear | Combat Stimulants (passive) |
+| Feral Kobold (×9) | 5 | 0 | 50% | **25 m (sprint 50 m)** | Biological, Swarm | Sharp Claws | Adrenal Implant (passive) |
+
+- The Feral Kobolds have the Kobold Militiaman's stats, with **Move +5 m**.
+- **Sharp Claws:** Damage 2, **Shots 4**, Penetration 1, +0% accuracy, Range 2 m, **Melee**.
+- **Adrenal Implant** (passive): each Feral Kobold has the status **Adrenalized**: **damage reduction 2** (every hit it takes is 2 less after armor, not below 0).
+- The Headtaker leads them (Energy Spear, Combat Stimulants). This Headtaker, and only this one (not the Headtakers unit's), has **Swarm**, so the kobolds can spread up to **10 m** from it.
+- **Only with Crown Princess X'tara.** Infantry (an army can take more than one).
+
+#### Kobold Militia
+
+*Imperial Army of The Draconis Imperialis · Infantry.* 1 **Kobold Sergeant** (leader) + 19 **Kobold Militiamen**: wingless anthropomorphic dragons standing at two-thirds the height of a human (1.2 m), their scales in the faction's colour (like the Dragons' and Dragonborn's), in drab khaki fabric uniforms and holding rifles (see [Lore.md](Lore.md), the Kobolds).
+
+| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon |
+|---|---|---|---|---|---|---|
+| Kobold Sergeant | 5 | 0 | 50% | 20 m (sprint 40 m) | Biological, Swarm | Fang Caster |
+| Kobold Militiaman (×19) | 5 | 0 | 50% | 20 m (sprint 40 m) | Biological, Swarm | Fang Caster |
+
+- **Fang Caster:** the Draconis Imperialis's name for the **Assault Rifle** (same weapon and stats: Damage 4, Shots 1, Penetration 1, Range 20 m).
+- **Swarm:** the unit keeps cohesion out to **10 m** from its leader (normally 5 m).
+- Infantry, so an army can take more than one.
+
+#### Headtakers
+
+*Imperial Army of The Draconis Imperialis · Heavy Support · only with Crown Princess X'tara.* 1 **Headtaker Sergeant** (leader) + 4 **Headtakers**: white Dragonborn with red eyes, holding spears with glowing blue energy heads. *These Dragonborn have been custom engineered for X'tara using her DNA. Bred for aggression and cruelty this unit carries spears with energy blades capable of skewering a heavy tank.*
+
+| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon | Ability |
+|---|---|---|---|---|---|---|---|
+| Headtaker Sergeant | 10 | 2 | 75% | 10 m (sprint 20 m) | Biological | Energy Spear | Combat Stimulants (passive) |
+| Headtaker (×4) | 10 | 2 | 75% | 10 m (sprint 20 m) | Biological | Energy Spear | Combat Stimulants (passive) |
+
+- The Dragonborn Footman's stats.
+- **Energy Spear:** Damage 5, Shots 1, **Penetration 7**, **+50% accuracy**, Range **2 m**, **Melee**: 7 damage to any tank so far (150%), but only within 2 m.
+- **Combat Stimulants** (passive): each Headtaker has the status **Stimulated**: **damage reduction 1** (every hit it takes is 1 less after armor, not below 0).
+- **Only with Crown Princess X'tara:** hidden in the army builder, and not allowed in a list, unless she is the army's Commander.
+- Heavy Support (an army can take more than one).
+
+#### Tyrant Hover-tank
+
+*Imperial Army of The Draconis Imperialis · Heavy Support.* One soldier: a dagger-shaped tank hovering just off the ground, with a railgun turret on top and a cockpit at the front flown by a Kobold pilot.
+
+| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon |
+|---|---|---|---|---|---|---|
+| Tyrant Hover-tank | 15 | 4 | 100% | 30 m (can't sprint) | Mechanical, Unstable, Hover, Large | Tyrant Railgun |
+
+- **Tyrant Railgun:** Damage 5, Shots 1, **Penetration 7**, +0% accuracy, Range 50 m; **Manual Load** (fires once a turn). Penetration 7 is higher than any Armor Level in the game, so it always does 150% damage (7).
+- **Hover:** terrain can't reduce its movement: a move costs only its flat distance (no 10 m climbing cost, no wading penalty, and going up and over a hill costs no more than crossing flat ground). It still has to find a route around anything that blocks movement.
+- **Mechanical:** can't sprint and is never in close range. **Unstable:** when destroyed, a 10% chance to explode (5 damage to every soldier within 5 m).
+- A wide body (radius 1.8 m, like the Sagittarius MBT).
+
+#### Dragonborn Skymaster Squad
+
+*Imperial Army of The Draconis Imperialis · Specialist.* 1 **Dragonborn Skylord** (leader) + 4 **Dragonborn Skymasters**: Dragonborn with jetpacks in place of their wings, each holding a pistol in either hand. The Dragonborn Footman's stats, but **Move 40 m** and **Jump Pack**.
+
+| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon |
+|---|---|---|---|---|---|---|
+| Dragonborn Skylord | 10 | 2 | 75% | 40 m (sprint 80 m) | Biological, Jump Pack | Twin Raptor Pistols |
+| Dragonborn Skymaster (×4) | 10 | 2 | 75% | 40 m (sprint 80 m) | Biological, Jump Pack | Twin Raptor Pistols |
+
+- **Twin Raptor Pistols:** Damage 4, **Shots 2**, Penetration 1, +0% accuracy, Range 20 m; **Pistol** (usable in close range).
+- **Jump Pack:** climbing onto an object costs them **no movement** (normally 10 m).
+- A Specialist (an army can take more than one).
+
+#### Kobold Heartstrike Spear Team
+
+*Imperial Army of The Draconis Imperialis · Specialist.* 1 **Kobold Sergeant** (leader) + 4 **Kobold Riflemen**: kobolds armed with anti-tank mines grafted onto rods to form spears. *An anti-tank squad of kobolds conditioned for suicidal bravery. While this team can clear almost any tank in the galaxy their frail nature makes them vulnerable to any infantry coordinating with armor.*
+
+| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon |
+|---|---|---|---|---|---|---|
+| Kobold Sergeant | 5 | 0 | 50% | 20 m (sprint 40 m) | Biological, Swarm | Heartstrike Spear |
+| Kobold Rifleman (×4) | 5 | 0 | 50% | 20 m (sprint 40 m) | Biological, Swarm | Heartstrike Spear |
+
+- **Heartstrike Spear:** Damage 5, Shots 1, **Penetration 6**, +0% accuracy, Range 30 m, no keywords. Penetration 6 is higher than any armor so far, so it does **150% damage (7)** to every tank, the Stinger's Armor 5 included.
+- The Kobold Militiaman's stats: no armor and 5 health each, so rifles cut them down; Swarm lets them spread up to 10 m from the Sergeant.
+- A Specialist (an army can take more than one).
+
+#### Kobold Mechanist
+
+*Imperial Army of The Draconis Imperialis · Specialist.* One soldier: a Kobold engineer in goggles with a tool pack and a wrench. The Kobold Militiaman's stats, but **Armor 1** and the **Solo** keyword.
+
+| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon | Equipment |
+|---|---|---|---|---|---|---|---|
+| Kobold Mechanist | 5 | 1 | 50% | 20 m (sprint 40 m) | Biological, Swarm, Solo | Fang Caster | Repair Kit |
+
+- **Fang Caster:** the Draconis name for the Assault Rifle: Damage 4, Shots 1, Penetration 1, Range 20 m.
+- **Repair Kit** (standard equipment): its action can restore **10 health** to a friendly **Mechanical** soldier within 5 m (e.g. the Tyrant Hover-tank). Refused, with no action spent, on a soldier at full health.
+- Swarm comes with the Militiaman's stats; on a unit of one it has no effect.
+- A Specialist (an army can take more than one).
+
+#### Kobold Zealot
+
+*Imperial Army of The Draconis Imperialis · Specialist · only with Crown Princess X'tara.* One soldier: an albino kobold with a bulky device on its back. *The most crazed and devoted of X'tara's kobolds these suicide units carry repurposed mining explosives and charge head-first at the enemy in the name of their cruel mistress. Kill on sight!*
+
+| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon | Equipment |
+|---|---|---|---|---|---|---|---|
+| Kobold Zealot | 5 | 0 | 50% | 25 m (sprint 50 m) | Biological, Swarm, Deadman Switch | — | Absolution Device |
+
+- The Feral Kobold's stats (not its claws or Adrenal Implant): no weapon.
+- **Absolution Device** (standard equipment) gives:
+  - **Absolution** (active, once per battle): **detonate the device**: everyone within **10 m**, friend or foe, takes **10 damage at penetration 7** (enough for any tank), unless terrain shields them. **The Zealot dies.** No target to pick: it goes off where the Zealot stands. The AI uses it when enemies are in the blast and none of its own soldiers are.
+  - **Deadman Switch** (passive): **when the Zealot dies, the device detonates at once** (the same blast). A Zealot that used Absolution doesn't explode a second time.
+- A Specialist (an army can take more than one).
+
+### Most Holy Army of The Rask Divine Collective
+
+#### Rask Ultima
+
+*Most Holy Army of The Rask Divine Collective · Commander.* One soldier: a Rask officer with a gold crest and gorget, gold epaulettes and a purple cape, carrying a pistol. The Rask Rifleman's stats, but **Health 10** and **Armor 2**.
+
+| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon |
+|---|---|---|---|---|---|---|
+| Rask Ultima | 10 | 2 | 75% | 20 m (sprint 40 m) | Biological, Solo, Officer | Pistol |
+
+- **Pistol:** Damage 2, Shots 1, Penetration 0, Range 10 m; Pistol (usable in close range).
+- The Rask's Commander, so every Rask army has one, and the Rask can now field armies.
+
+#### Rask Rifle Team
+
+*Most Holy Army of The Rask Divine Collective · Infantry.* 1 **Rask Superior** (leader) + 19 **Rask Riflemen**: anthropomorphic rats standing at two-thirds the height of a human (1.2 m), holding rifles and wearing armor (see [Lore.md](Lore.md), the Rask). Same stats as the Kobold Militiaman, but Armor 1 and 75% accuracy.
+
+| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon |
+|---|---|---|---|---|---|---|
+| Rask Superior | 5 | 1 | 75% | 20 m (sprint 40 m) | Biological, Swarm | Solntse Laser Rifle |
+| Rask Rifleman (×19) | 5 | 1 | 75% | 20 m (sprint 40 m) | Biological, Swarm | Solntse Laser Rifle |
+
+- **Solntse Laser Rifle:** the Rask's name for the **Assault Rifle**, with **Damage +2** for Rask soldiers: Damage 6, Shots 1, Penetration 1, Range 20 m.
+- **Swarm:** the unit keeps cohesion out to **10 m** from its leader.
+- **Armor 1** (raised from the Kobold Militiaman's 0).
+- Led into battle by the Rask Ultima, the Rask's Commander.
+
+#### Intimidator Medium Robot
+
+*Most Holy Army of The Rask Divine Collective · Heavy Support.* One soldier: a gorilla-like robot that walks on all fours (on its knuckles), with a machine gun mounted on each shoulder.
+
+| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon | Abilities |
+|---|---|---|---|---|---|---|---|
+| Intimidator Medium Robot | 10 | 3 | 75% | 30 m (can't sprint) | Mechanical, Robotic, Large | Twin Intimidator Machine Guns | Stabilizers (passive) |
+
+- **Twin Intimidator Machine Guns:** the Machine Gun's stats but **10 shots**: Damage 5, Shots 10, Penetration 1, +0% accuracy, Range 20 m; **Deployed**.
+- **Stabilizers** (passive) nullify Deployed, so it can fire after moving.
+- **Mechanical:** can't sprint and is never in close range. Radius 1 m.
+
+#### Stinger Heavy Robot
+
+*Most Holy Army of The Rask Divine Collective · Heavy Support.* One soldier: a six-legged, beetle-like war robot with a large cannon on its back angled up at about 45 degrees.
+
+| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon | Abilities |
+|---|---|---|---|---|---|---|---|
+| Stinger Heavy Robot | 25 | 5 | 75% | 30 m (can't sprint) | Mechanical, Heavy, Robotic, Large | — | Plasma Mortar (every turn, 50 m), Stabilizers (passive) |
+
+- **Plasma Mortar** (active, once a turn, no limit per battle): an **area attack** like the Frag Grenade. It shells a spot **within 50 m**: everyone within **2.5 m** is hit with the Plasma Mortar's stats (Damage 5, Penetration 3: the Mortar Launcher's), unless terrain shields them. No line of sight is needed. It has no aimed weapon.
+- **Stabilizers** (passive) nullify Deployed, so it can fire the Plasma Mortar after moving.
+- **Large:** friendly Biological soldiers within 5 m of it can shelter behind it (half-cover).
+- **Mechanical:** can't sprint and is never in close range. **Heavy** is a new trait with no effect of its own yet.
+- Its footprint (radius 1.6 m) is smaller than the spread of its legs.
+
+#### Beasthunter Cavalry
+
+*Most Holy Army of The Rask Divine Collective · Specialist.* 1 **Rask Superior Rider** (leader) + 2 **Rask Riders**: a trio of Rask on motorcycles with wrist-mounted grenade launchers. *Using techniques originally developed for hunting megafauna this anti-tank cavalry has the firepower to crack armor and the mobility to stay alive.*
+
+| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon |
+|---|---|---|---|---|---|---|
+| Rask Superior Rider | 5 | 1 | 75% | **40 m (can't sprint)** | Biological, Swarm, **Cavalry** | Mag-grenade Launcher |
+| Rask Rider (×2) | 5 | 1 | 75% | **40 m (can't sprint)** | Biological, Swarm, **Cavalry** | Mag-grenade Launcher |
+
+- The Rask Rifleman's stats, but **Move 40 m** and **Cavalry**.
+- **Mag-grenade Launcher:** Damage 5, Shots 1, **Penetration 5**, +0% accuracy, Range 20 m, no keywords: 7 damage to an Armor 4 tank (150%), 5 to the Stinger's Armor 5.
+- A Specialist (an army can take more than one).
+
+#### Rask Blackhand
+
+*Most Holy Army of The Rask Divine Collective · Specialist.* One soldier: a Rask combat engineer with soot-black gauntlets, goggles, a tool pack and a wrench. The Rask Ultima's stats, but **Armor 1** and **no Officer** keyword.
+
+| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon | Equipment |
+|---|---|---|---|---|---|---|---|
+| Rask Blackhand | 10 | 1 | 75% | 20 m (sprint 40 m) | Biological, Solo | Solntse Laser Rifle | Repair Kit |
+
+- **Solntse Laser Rifle:** the Rask's Assault Rifle, Damage 6 for them: Damage 6, Shots 1, Penetration 1, Range 20 m.
+- **Repair Kit** (standard equipment): its action can restore **10 health** to a friendly **Mechanical** soldier within 5 m (e.g. the Stinger Heavy Robot or the Intimidator Medium Robot). Refused, with no action spent, on a soldier at full health.
+- A Specialist (an army can take more than one).
+
+#### Rask Redhand
+
+*Most Holy Army of The Rask Divine Collective · Specialist.* One soldier: a Rask field medic with red gauntlets and a white medic's pack marked with a red cross. The Rask Ultima's stats, but **Armor 1** and **no Officer** keyword.
+
+| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon | Equipment |
+|---|---|---|---|---|---|---|---|
+| Rask Redhand | 10 | 1 | 75% | 20 m (sprint 40 m) | Biological, Solo | Solntse Laser Rifle | Medkit |
+
+- **Solntse Laser Rifle:** Damage 6, Shots 1, Penetration 1, Range 20 m.
+- **Medkit** (standard equipment): its action can restore **5 health** to a friendly **Biological** soldier within 5 m (itself included). Refused, with no action spent, on a soldier at full health.
+- A Specialist (an army can take more than one).
+
+#### Rask Reliquary
+
+*Most Holy Army of The Rask Divine Collective · Specialist.* One soldier: a shrine on tracks. A low tracked chassis carries a stone altar under a gilded canopy on four gold pillars, with a glowing relic on the altar, candles at the front and banners at the back.
+
+| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon | Ability |
+|---|---|---|---|---|---|---|---|
+| Rask Reliquary | 10 | 2 | 75% | 20 m (can't sprint) | Mechanical, Large | — | Sanctifying Presence (passive) |
+
+- **No weapon:** it can't shoot; its action is to move.
+- **Sanctifying Presence** (passive aura): **other friendly Biological soldiers within 20 m** gain the status **Sanctified**: **+2 damage** and **+20% accuracy** with their weapons. Mechanical soldiers (vehicles and robots) and the Reliquary itself don't get it, and each soldier is checked on its own.
+- **Supply Cost 120:** the formula gives 20 (it doesn't count what an aura is worth), plus a **+100 surcharge** set on this unit.
+- **Mechanical:** can't sprint and is never in close range. Radius 1.4 m.
+- A Specialist (an army can take more than one).
 
 ### Starting kit
 

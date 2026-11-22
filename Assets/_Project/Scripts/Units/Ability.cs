@@ -132,6 +132,15 @@ namespace Eldoria.Units
         /// <summary>An attack on every soldier of a unit with a weapon (e.g. the Battle Mage's Firestorm).</summary>
         public bool IsUnitAttack => kind == AbilityKind.Active && targets == AbilityTarget.Unit && attackWeapon != null;
 
+        [Header("Warp")]
+        [Tooltip("Target: Unit. The player then picks a spot: the whole unit is moved there at once, keeping its formation " +
+                 "(the leader on the spot). Every soldier must have somewhere to stand, inside the battlefield, clear of others. " +
+                 "It isn't a move: the unit's own move and action this turn aren't affected.")]
+        public bool warpsTarget;
+
+        /// <summary>Moves a unit to a chosen spot (e.g. Psionic Warp): target a unit, then a spot.</summary>
+        public bool IsWarp => kind == AbilityKind.Active && targets == AbilityTarget.Unit && warpsTarget;
+
         [Header("Transport")]
         [Tooltip("Embark: a friendly unit within range boards this transport (target: Unit). Disembark: the unit aboard gets " +
                  "out and moves at once (target: Self).")]

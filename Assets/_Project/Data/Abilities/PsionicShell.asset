@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d19a61d1a0328e040abadba0dd86f72a, type: 3}
+  m_Name: PsionicShell
+  m_EditorClassIdentifier: Eldoria::Eldoria.Units.Ability
+  displayName: Psionic Shell
+  description: 'Active. Choose a friendly unit within 25 m (measured to its closest
+    soldier; her own too): every soldier in it gains Psionic Shell, +1 Armor Level,
+    until the start of her next turn.'
+  kind: 1
+  keywords: []
+  affects: 0
+  includeSelf: 1
+  grantsNearby: {fileID: 0}
+  radius: 15
+  auraMustHave: {fileID: 0}
+  targets: 1
+  range: 25
+  targetMustHave: {fileID: 0}
+  heal: 0
+  temporaryHealth: 0
+  temporaryHealthUntilNextTurn: 0
+  grantsKeyword: {fileID: 11400000, guid: 91124d34ba14f484785b9a3d7eb8ee14, type: 2}
+  grantUntilNextTurn: 1
+  usesPerTurn: 1
+  usesPerBattle: 0
+  areaRadius: 2.5
+  areaWeapon: {fileID: 0}
+  castSound: {fileID: 0}
+  detonatesUser: 0
+  attackWeapon: {fileID: 0}
+  nullifiesKeyword: {fileID: 0}
+  transport: 0

@@ -63,7 +63,7 @@ namespace Eldoria.Tests
         {
             var catalog = UnitCatalog.Load();
             Assert.That(catalog, Is.Not.Null);
-            Assert.That(catalog.Available.Select(u => u.displayName), Is.EqualTo(new[] { "Crown Princess X'tara", "Dragon Hierarch", "Dragonborn Exemplar", "Field Commander", "Marshal Command Tank", "Master Sergeant Jakoby", "Rask Ultima", "Dragonborn Squad", "Feral Kobolds", "ISF Rifle Squad", "Kobold Militia", "Rask Rifle Team", "Headtakers", "Heavy Weapons Team", "Intimidator Medium Robot", "Mortar Team", "Olympian Mech", "Sagittarius MBT", "Stinger Heavy Robot", "Tyrant Hover-tank", "Beasthunter Cavalry", "Dragonborn Skymaster Squad", "Fist of Mars", "ISF Boarding Team", "ISF Combat Engineer", "ISF Combat Medic", "ISF Ranger", "Kobold Heartstrike Spear Team", "Kobold Mechanist", "Kobold Zealot", "Rask Blackhand", "Rask Redhand", "Rask Reliquary", "Workhorse Transport" }), "Commanders, Infantry, Heavy Support, then Specialists");
+            Assert.That(catalog.Available.Select(u => u.displayName), Is.EqualTo(new[] { "Crown Princess X'tara", "Dragon Hierarch", "Dragonborn Exemplar", "Field Commander", "Marshal Command Tank", "Master Sergeant Jakoby", "Rask Ultima", "Sphinxian Lady of War", "Dragonborn Squad", "Feral Kobolds", "ISF Rifle Squad", "Kobold Militia", "Rask Rifle Team", "Sphinxian Adept Cohort", "Sphinxian Rifle Cohort", "Headtakers", "Heavy Weapons Team", "Intimidator Medium Robot", "Mortar Team", "Olympian Mech", "Sagittarius MBT", "Stinger Heavy Robot", "Tyrant Hover-tank", "Beasthunter Cavalry", "Dragonborn Skymaster Squad", "Fist of Mars", "ISF Boarding Team", "ISF Combat Engineer", "ISF Combat Medic", "ISF Ranger", "Kobold Heartstrike Spear Team", "Kobold Mechanist", "Kobold Zealot", "Rask Blackhand", "Rask Redhand", "Rask Reliquary", "Sphinxian Distruptrix", "Sphinxian Weaver", "Workhorse Transport" }), "Commanders, Infantry, Heavy Support, then Specialists");
             Assert.That(catalog.Factions.Select(f => f.displayName), Is.EqualTo(new[] { "International Space Force of Humanity", "Imperial Army of The Draconis Imperialis", "Most Holy Army of The Rask Divine Collective", "Sphinxian Republic" }));
             var factions = catalog.Factions.ToList();
             Assert.That(factions[0].Units.Select(u => u.displayName), Is.EquivalentTo(new[] { "Field Commander", "Master Sergeant Jakoby", "Marshal Command Tank", "ISF Rifle Squad", "Heavy Weapons Team", "Mortar Team", "Sagittarius MBT", "Olympian Mech", "ISF Ranger", "ISF Boarding Team", "ISF Combat Engineer", "ISF Combat Medic", "Workhorse Transport", "Fist of Mars" }));
@@ -72,8 +72,8 @@ namespace Eldoria.Tests
             Assert.That(catalog.defaultArmy, Is.Empty);
             Assert.That(catalog.primaryColorMaterial, Is.Not.Null, "still there for deploying units");
             Assert.That(catalog.leaderMarker, Is.Not.Null);
-            Assert.That(AssetDatabase.FindAssets("t:UnitTemplate", new[] { "Assets/_Project/Data/Units" }).Length, Is.EqualTo(34));
-            Assert.That(AssetDatabase.FindAssets("t:SoldierTemplate", new[] { "Assets/_Project/Data/Soldiers" }).Length, Is.EqualTo(48));
+            Assert.That(AssetDatabase.FindAssets("t:UnitTemplate", new[] { "Assets/_Project/Data/Units" }).Length, Is.EqualTo(39));
+            Assert.That(AssetDatabase.FindAssets("t:SoldierTemplate", new[] { "Assets/_Project/Data/Soldiers" }).Length, Is.EqualTo(55));
             Assert.That(AssetDatabase.FindAssets("t:Faction", new[] { "Assets/_Project/Data/Factions" }).Length, Is.EqualTo(4));
         }
 
@@ -111,8 +111,8 @@ namespace Eldoria.Tests
             Assert.That(builder.FactionStatus(builder.Factions[0]), Is.EqualTo("14 units available"));
             Assert.That(builder.FactionStatus(builder.Factions[1]), Is.EqualTo("12 units available"));
             Assert.That(builder.FactionStatus(builder.Factions[2]), Is.EqualTo("8 units available"));
-            Assert.That(builder.FactionStatus(builder.Factions[3]), Is.EqualTo("no units yet"), "the Sphinxian Republic: no units yet");
-            Assert.That(catalog.Factions.Select(f => ArmyBuilderScreen.FactionCanFieldArmy(catalog, f)), Is.EqualTo(new[] { true, true, true, false }), "the Sphinxian Republic has no Commander yet");
+            Assert.That(builder.FactionStatus(builder.Factions[3]), Is.EqualTo("5 units available"), "the Sphinxian Republic");
+            Assert.That(catalog.Factions.Select(f => ArmyBuilderScreen.FactionCanFieldArmy(catalog, f)), Is.EqualTo(new[] { true, true, true, true }), "every faction has a Commander");
             Assert.That(new ArmyBuilderScreen(null).CanFieldArmies, Is.False);
             var isf = catalog.Factions.First();
             for (int seed = 0; seed < 50; seed++)

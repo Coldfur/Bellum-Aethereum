@@ -8,7 +8,7 @@ namespace Eldoria.EditorTools
     /// <summary>
     /// Placeholder soldier models for Alliance races from Docs/Lore.md that have no units yet: the Skael and the Sphinxians.
     /// Each is a soldier prefab (Prefabs/Units) with a Soldier component, a body collider and the primary-colour material on
-    /// its gear (the faction's colour once deployed), but no soldier type: no unit uses them yet.
+    /// its gear (the faction's colour once deployed), but no soldier type. The Sphinxian Republic's soldiers are copies of the Sphinxian one.
     /// Menu: Ground Invasion > Build Alliance Models, or -executeMethod Eldoria.EditorTools.AllianceModels.Build. The unit catalog
     /// rebuild makes them if they're missing.
     /// </summary>

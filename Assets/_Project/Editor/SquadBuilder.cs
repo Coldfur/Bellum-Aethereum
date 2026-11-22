@@ -3516,6 +3516,545 @@ namespace Eldoria.EditorTools
             return prefab;
         }
 
+        // ------------------------------------------------------------------ Sphinxian Republic
+
+        /// <summary>Gauss Rifle: Damage 2, Shots 1, Penetration 4, +0% accuracy, Range 20 m; no keywords. The Sphinxians' standard issue.</summary>
+        public static WeaponTemplate EnsureGaussRifle()
+        {
+            EnsureFolder(DataDir, "Weapons");
+            return GetOrCreate<WeaponTemplate>($"{DataDir}/Weapons/GaussRifle.asset", w =>
+            {
+                w.displayName = "Gauss Rifle";
+                w.baseDamage = 2; w.shots = 1;
+                w.hasPenetration = true; w.penetration = 4;
+                w.accuracyBonus = 0;
+                w.range = 20f;
+                w.keywords = new List<Keyword>();
+            });
+        }
+
+        /// <summary>
+        /// Sphinxian Rifle Cohort (Infantry, Sphinxian Republic): 1 Sphinxian Matron (leader) + 9 Sphinxian Riflemaidens, all
+        /// Health 5, Armor 1, Accuracy 75%, Move 10 m; Biological, Psionic; a Gauss Rifle each. Sphinxians in royal purple
+        /// armor (the faction's colour). Existing assets keep their Inspector edits.
+        /// </summary>
+        public static UnitTemplate EnsureSphinxianRifleCohort(Faction faction, Dictionary<string, Keyword> keywords)
+        {
+            EnsureFolder(DataDir, "Soldiers");
+            EnsureFolder(DataDir, "Units");
+            var rifle = EnsureGaussRifle();
+
+            SoldierTemplate Sphinxian(string file, string name, bool matron)
+            {
+                var t = GetOrCreate<SoldierTemplate>($"{DataDir}/Soldiers/{file}.asset", k =>
+                {
+                    k.displayName = name;
+                    k.health = 5; k.armorLevel = 1; k.accuracy = 75; k.movementRange = 10f;
+                    k.keywords = new List<Keyword> { keywords["Biological"], keywords["Psionic"] };
+                    k.abilities = new List<Ability>();
+                    k.weapons = new List<WeaponTemplate> { rifle };
+                    k.primaryWeapon = rifle;
+                    k.radius = AllianceModels.SphinxianRadius;
+                    k.height = AllianceModels.SphinxianHeight;
+                });
+                if (t.prefab == null)
+                {
+                    t.prefab = BuildSphinxianSoldierPrefab(file, t, matron);
+                    EditorUtility.SetDirty(t);
+                }
+                return t;
+            }
+
+            var leader = Sphinxian("SphinxianMatron", "Sphinxian Matron", true);
+            var member = Sphinxian("SphinxianRiflemaiden", "Sphinxian Riflemaiden", false);
+            var unit = GetOrCreate<UnitTemplate>($"{DataDir}/Units/SphinxianRifleCohort.asset", u =>
+            {
+                u.displayName = "Sphinxian Rifle Cohort";
+                u.role = UnitRole.Infantry;
+                u.description = "Even without training a Sphinxian's psionic powers are deadly when used to power equipment such as their standard-issue gauss rifles. A Sphinxian Matron and nine Riflemaidens in royal purple armor (5 health, Armor Level 1, 75% accuracy each), moving 10 m a turn. Their Gauss Rifles hit lightly (2 damage) but at penetration 4, out to 20 m: 3 damage to anything with Armor 3 or less, and still the full 2 to Armor 4 tanks. Infantry can be taken more than once.";
+                u.leader = leader;
+                u.members = new List<UnitTemplate.Member> { new UnitTemplate.Member { soldier = member, count = 9 } };
+                u.deploymentSpacing = 1.2f;
+            });
+            if (!faction.units.Contains(unit))
+            {
+                faction.units.Add(unit);
+                EditorUtility.SetDirty(faction);
+            }
+            return unit;
+        }
+
+        /// <summary>Gauss Pistol: Damage 1, Shots 1, Penetration 4, +0% accuracy, Range 15 m; no keywords. The Lady of War's sidearm.</summary>
+        public static WeaponTemplate EnsureGaussPistol()
+        {
+            EnsureFolder(DataDir, "Weapons");
+            return GetOrCreate<WeaponTemplate>($"{DataDir}/Weapons/GaussPistol.asset", w =>
+            {
+                w.displayName = "Gauss Pistol";
+                w.baseDamage = 1; w.shots = 1;
+                w.hasPenetration = true; w.penetration = 4;
+                w.accuracyBonus = 0;
+                w.range = 15f;
+                w.keywords = new List<Keyword>();
+            });
+        }
+
+        /// <summary>
+        /// Sphinxian Lady of War (Commander, Sphinxian Republic): 1 Sphinxian Lady of War (Health 5, Armor 1, Accuracy 75%,
+        /// Move 10 m; Biological, Psionic) with a Gauss Pistol; passive Aura of Command (Lead from the front under the
+        /// Sphinxians' name: other friendly soldiers within 15 m get +15% accuracy) and active Psionic Guidance (a friendly unit
+        /// within 25 m is Psionically Guided: its next volley this turn always hits). A lone Sphinxian in armor holding a
+        /// pistol. Existing assets keep their Inspector edits.
+        /// </summary>
+        public static UnitTemplate EnsureSphinxianLadyOfWar(Faction faction, Dictionary<string, Keyword> keywords)
+        {
+            EnsureFolder(DataDir, "Soldiers");
+            EnsureFolder(DataDir, "Units");
+            EnsureFolder(DataDir, "Abilities");
+            var pistol = EnsureGaussPistol();
+            var lead = AssetDatabase.LoadAssetAtPath<Ability>($"{DataDir}/Abilities/LeadFromTheFront.asset");
+            // Lead from the front, under the Sphinxians' name: the same ability (same effect, radius and status).
+            var aura = GetOrCreate<Ability>($"{DataDir}/Abilities/AuraOfCommand.asset", a =>
+            {
+                EditorUtility.CopySerialized(lead, a);
+                a.name = "AuraOfCommand";
+                a.displayName = "Aura of Command";
+                a.description = lead.description + " (The Sphinxians' name for Lead from the front.)";
+            });
+            var guidance = GetOrCreate<Ability>($"{DataDir}/Abilities/PsionicGuidance.asset", a =>
+            {
+                a.displayName = "Psionic Guidance";
+                a.description = "Active. Choose a friendly unit within 25 m (her own too): its soldiers are Psionically Guided, so its next shooting volley this turn is guaranteed to hit. It wears off after that volley, or at the start of her next turn.";
+                a.kind = AbilityKind.Active;
+                a.keywords = new List<Keyword>();
+                a.targets = AbilityTarget.Unit;
+                a.affects = AuraAffects.Allies;
+                a.includeSelf = true;
+                a.range = 25f;
+                a.grantsKeyword = keywords["Psionically Guided"];
+                a.grantUntilNextTurn = true;
+                a.usesPerTurn = 1;
+                a.usesPerBattle = 0;
+            });
+            var lady = GetOrCreate<SoldierTemplate>($"{DataDir}/Soldiers/SphinxianLadyOfWar.asset", k =>
+            {
+                k.displayName = "Sphinxian Lady of War";
+                k.health = 5; k.armorLevel = 1; k.accuracy = 75; k.movementRange = 10f;
+                k.keywords = new List<Keyword> { keywords["Biological"], keywords["Psionic"] };
+                k.abilities = new List<Ability> { aura, guidance };
+                k.weapons = new List<WeaponTemplate> { pistol };
+                k.primaryWeapon = pistol;
+                k.radius = AllianceModels.SphinxianRadius;
+                k.height = AllianceModels.SphinxianHeight;
+            });
+            if (lady.prefab == null)
+            {
+                lady.prefab = BuildSphinxianSoldierPrefab("SphinxianLadyOfWar", lady, false, pistol: true);
+                EditorUtility.SetDirty(lady);
+            }
+            var unit = GetOrCreate<UnitTemplate>($"{DataDir}/Units/SphinxianLadyOfWar.asset", u =>
+            {
+                u.displayName = "Sphinxian Lady of War";
+                u.role = UnitRole.Commander;
+                u.description = "The Sphinxian field commander. the Lady of War uses her combat experience and psionic support to lead her forces to victory. A lone Sphinxian (5 health, Armor Level 1, 75% accuracy) with a Gauss Pistol (1 damage, penetration 4, 15 m). Aura of Command: other friendly soldiers within 15 m get +15% accuracy. Psionic Guidance: a friendly unit within 25 m makes its next volley this turn with every shot guaranteed to hit. A Commander: every army needs exactly one.";
+                u.leader = lady;
+                u.members = new List<UnitTemplate.Member>();
+            });
+            if (!faction.units.Contains(unit))
+            {
+                faction.units.Add(unit);
+                EditorUtility.SetDirty(faction);
+            }
+            return unit;
+        }
+
+        /// <summary>
+        /// Psionic Amplifier: Damage 5, Shots 1, no penetration value (Penetration X: full damage whatever the armor), +0%
+        /// accuracy, Range 10 m; Psi Weapon (only Biological targets). The Sphinxian Adepts' weapon, worn as a backpack.
+        /// </summary>
+        public static WeaponTemplate EnsurePsionicAmplifier(Dictionary<string, Keyword> keywords)
+        {
+            EnsureFolder(DataDir, "Weapons");
+            return GetOrCreate<WeaponTemplate>($"{DataDir}/Weapons/PsionicAmplifier.asset", w =>
+            {
+                w.displayName = "Psionic Amplifier";
+                w.baseDamage = 5; w.shots = 1;
+                w.hasPenetration = false;   // Penetration X
+                w.accuracyBonus = 0;
+                w.range = 10f;
+                w.keywords = new List<Keyword> { keywords["Psi Weapon"] };
+            });
+        }
+
+        /// <summary>
+        /// Sphinxian Adept Cohort (Infantry, Sphinxian Republic): 1 Sphinxian Instructrix (leader) + 9 Sphinxian Adepts, all
+        /// Health 5, Armor 0, Accuracy 100%, Move 10 m; Biological, Psionic; a Psionic Amplifier each. Adepts bare-chested in
+        /// ankle-length purple skirts; the Instructrix in a purple robe; all with an amplifier backpack. Existing assets keep
+        /// their Inspector edits.
+        /// </summary>
+        public static UnitTemplate EnsureSphinxianAdeptCohort(Faction faction, Dictionary<string, Keyword> keywords)
+        {
+            EnsureFolder(DataDir, "Soldiers");
+            EnsureFolder(DataDir, "Units");
+            var amp = EnsurePsionicAmplifier(keywords);
+
+            SoldierTemplate Sphinxian(string file, string name, bool instructrix)
+            {
+                var t = GetOrCreate<SoldierTemplate>($"{DataDir}/Soldiers/{file}.asset", k =>
+                {
+                    k.displayName = name;
+                    k.health = 5; k.armorLevel = 0; k.accuracy = 100; k.movementRange = 10f;
+                    k.keywords = new List<Keyword> { keywords["Biological"], keywords["Psionic"] };
+                    k.abilities = new List<Ability>();
+                    k.weapons = new List<WeaponTemplate> { amp };
+                    k.primaryWeapon = amp;
+                    k.radius = AllianceModels.SphinxianRadius;
+                    k.height = AllianceModels.SphinxianHeight;
+                });
+                if (t.prefab == null)
+                {
+                    t.prefab = BuildSphinxianAdeptPrefab(file, t, instructrix);
+                    EditorUtility.SetDirty(t);
+                }
+                return t;
+            }
+
+            var leader = Sphinxian("SphinxianInstructrix", "Sphinxian Instructrix", true);
+            var member = Sphinxian("SphinxianAdept", "Sphinxian Adept", false);
+            var unit = GetOrCreate<UnitTemplate>($"{DataDir}/Units/SphinxianAdeptCohort.asset", u =>
+            {
+                u.displayName = "Sphinxian Adept Cohort";
+                u.role = UnitRole.Infantry;
+                u.description = "Taking the first steps of psionic mastery these students of The Violet Temple are led by a master to apply their training to the republic's foes. An Instructrix and nine Adepts (5 health, no armor, but 100% accuracy), moving 10 m a turn. Their Psionic Amplifiers strike the mind: 5 damage whatever the armor, out to 10 m, but only against living (Biological) targets, so machines are beyond them. Infantry can be taken more than once.";
+                u.leader = leader;
+                u.members = new List<UnitTemplate.Member> { new UnitTemplate.Member { soldier = member, count = 9 } };
+                u.deploymentSpacing = 1.2f;
+            });
+            if (!faction.units.Contains(unit))
+            {
+                faction.units.Add(unit);
+                EditorUtility.SetDirty(faction);
+            }
+            return unit;
+        }
+
+        /// <summary>
+        /// Sphinxian Weaver (Specialist, Sphinxian Republic): 1 Sphinxian Weaver (Health 5, Armor 0, Accuracy 100%, Move 10 m;
+        /// Biological, Psionic) with a Psionic Amplifier and two active abilities: Psionic Revitalize (a friendly Biological
+        /// soldier within 25 m, herself too, restores 5 health) and Psionic Shell (a friendly unit within 25 m gains +1 Armor
+        /// Level until the start of her next turn, sparkling purple). A lone Sphinxian in white robes. Existing assets keep
+        /// their Inspector edits.
+        /// </summary>
+        public static UnitTemplate EnsureSphinxianWeaver(Faction faction, Dictionary<string, Keyword> keywords)
+        {
+            EnsureFolder(DataDir, "Soldiers");
+            EnsureFolder(DataDir, "Units");
+            EnsureFolder(DataDir, "Abilities");
+            var amp = EnsurePsionicAmplifier(keywords);
+            // Like the Medkit, out to 25 m: a soldier at full health (or not Biological) is refused with the error sound and
+            // the action isn't spent.
+            var revitalize = GetOrCreate<Ability>($"{DataDir}/Abilities/PsionicRevitalize.asset", a =>
+            {
+                a.displayName = "Psionic Revitalize";
+                a.description = "Active. Choose a friendly Biological soldier within 25 m (the Weaver herself too): they restore 5 health, not above their starting health. Can't be used on the dead or on a soldier at full health.";
+                a.kind = AbilityKind.Active;
+                a.keywords = new List<Keyword>();
+                a.targets = AbilityTarget.Soldier;
+                a.affects = AuraAffects.Allies;
+                a.includeSelf = true;
+                a.range = 25f;
+                a.targetMustHave = keywords["Biological"];
+                a.heal = 5;
+                a.usesPerTurn = 1;
+                a.usesPerBattle = 0;
+            });
+            var shell = GetOrCreate<Ability>($"{DataDir}/Abilities/PsionicShell.asset", a =>
+            {
+                a.displayName = "Psionic Shell";
+                a.description = "Active. Choose a friendly unit within 25 m (measured to its closest soldier; her own too): every soldier in it gains Psionic Shell, +1 Armor Level, until the start of her next turn.";
+                a.kind = AbilityKind.Active;
+                a.keywords = new List<Keyword>();
+                a.targets = AbilityTarget.Unit;
+                a.affects = AuraAffects.Allies;
+                a.includeSelf = true;
+                a.range = 25f;
+                a.grantsKeyword = keywords["Psionic Shell"];
+                a.grantUntilNextTurn = true;
+                a.usesPerTurn = 1;
+                a.usesPerBattle = 0;
+            });
+            var weaver = GetOrCreate<SoldierTemplate>($"{DataDir}/Soldiers/SphinxianWeaver.asset", k =>
+            {
+                k.displayName = "Sphinxian Weaver";
+                k.health = 5; k.armorLevel = 0; k.accuracy = 100; k.movementRange = 10f;
+                k.keywords = new List<Keyword> { keywords["Biological"], keywords["Psionic"] };
+                k.abilities = new List<Ability> { revitalize, shell };
+                k.weapons = new List<WeaponTemplate> { amp };
+                k.primaryWeapon = amp;
+                k.radius = AllianceModels.SphinxianRadius;
+                k.height = AllianceModels.SphinxianHeight;
+            });
+            if (weaver.prefab == null)
+            {
+                weaver.prefab = BuildSphinxianAdeptPrefab("SphinxianWeaver", weaver, true, whiteRobes: true);
+                EditorUtility.SetDirty(weaver);
+            }
+            var unit = GetOrCreate<UnitTemplate>($"{DataDir}/Units/SphinxianWeaver.asset", u =>
+            {
+                u.displayName = "Sphinxian Weaver";
+                u.role = UnitRole.Specialist;
+                u.description = "Sphinxian psionics can be used to mend wounds and project barriers to shield allies. A lone Sphinxian in white robes (5 health, no armor, 100% accuracy) with a Psionic Amplifier (5 damage whatever the armor, 10 m, living targets only). Psionic Revitalize: a friendly Biological soldier within 25 m, herself too, restores 5 health. Psionic Shell: every soldier in a friendly unit within 25 m gets +1 Armor Level until the start of her next turn. A Specialist, so you can field more than one.";
+                u.leader = weaver;
+                u.members = new List<UnitTemplate.Member>();
+            });
+            if (!faction.units.Contains(unit))
+            {
+                faction.units.Add(unit);
+                EditorUtility.SetDirty(faction);
+            }
+            return unit;
+        }
+
+        /// <summary>
+        /// Psionic Blades: Damage 5, Shots 2, Penetration X, +0% accuracy, Range 2 m; Melee, Psi Weapon. The Distruptrix's
+        /// blades of psionic force, from both wrists.
+        /// </summary>
+        public static WeaponTemplate EnsurePsionicBlades(Dictionary<string, Keyword> keywords)
+        {
+            EnsureFolder(DataDir, "Weapons");
+            return GetOrCreate<WeaponTemplate>($"{DataDir}/Weapons/PsionicBlades.asset", w =>
+            {
+                w.displayName = "Psionic Blades";
+                w.baseDamage = 5; w.shots = 2;
+                w.hasPenetration = false;   // Penetration X
+                w.accuracyBonus = 0;
+                w.range = 2f;
+                w.keywords = new List<Keyword> { keywords["Melee"], keywords["Psi Weapon"] };
+            });
+        }
+
+        /// <summary>
+        /// Sphinxian Distruptrix (Specialist, Sphinxian Republic): 1 Sphinxian Distruptrix (Health 5, Armor 0, Accuracy 100%,
+        /// Move 10 m; Biological, Psionic) with a Psionic Amplifier and Psionic Blades, and three active abilities:
+        /// Psionic Shock (an aimed attack on one enemy Biological soldier within 15 m: 15 damage that can't be mitigated),
+        /// Psionic Disruption (an enemy unit within 15 m: 3 damage to each Biological soldier, then −50% accuracy until her
+        /// next turn) and Psionic Warp (any unit within 15 m, hers too, friend or foe, moved to a valid spot anywhere). A lone
+        /// Sphinxian in a purple robe with a blindfold, the amplifier backpack and glowing blades from both wrists. Existing
+        /// assets keep their Inspector edits.
+        /// </summary>
+        public static UnitTemplate EnsureSphinxianDistruptrix(Faction faction, Dictionary<string, Keyword> keywords)
+        {
+            EnsureFolder(DataDir, "Soldiers");
+            EnsureFolder(DataDir, "Units");
+            EnsureFolder(DataDir, "Abilities");
+            EnsureFolder(DataDir, "Weapons");
+            var amp = EnsurePsionicAmplifier(keywords);
+            var blades = EnsurePsionicBlades(keywords);
+            // The abilities' weapons (not carried: used through the abilities).
+            var shockWeapon = GetOrCreate<WeaponTemplate>($"{DataDir}/Weapons/PsionicShock.asset", w =>
+            {
+                w.displayName = "Psionic Shock";
+                w.baseDamage = 15; w.shots = 1;
+                w.hasPenetration = false;   // Penetration X: armor doesn't matter
+                w.accuracyBonus = 0;
+                w.range = 15f;
+                w.keywords = new List<Keyword> { keywords["Psi Weapon"], keywords["Unmitigated"] };
+            });
+            var disruptionWeapon = GetOrCreate<WeaponTemplate>($"{DataDir}/Weapons/PsionicDisruption.asset", w =>
+            {
+                w.displayName = "Psionic Disruption";
+                w.baseDamage = 3; w.shots = 1;
+                w.hasPenetration = false;   // Penetration X
+                w.accuracyBonus = 0;
+                w.range = 15f;
+                w.keywords = new List<Keyword> { keywords["Psi Weapon"] };
+            });
+            var shock = GetOrCreate<Ability>($"{DataDir}/Abilities/PsionicShock.asset", a =>
+            {
+                a.displayName = "Psionic Shock";
+                a.description = "Active. An aimed attack on one enemy Biological soldier within 15 m she can see: 15 damage that can't be mitigated (armor and damage reduction don't apply). It rolls to hit like a shot.";
+                a.kind = AbilityKind.Active;
+                a.keywords = new List<Keyword>();
+                a.targets = AbilityTarget.Soldier;
+                a.affects = AuraAffects.Enemies;
+                a.includeSelf = false;
+                a.range = 15f;
+                a.attackWeapon = shockWeapon;
+                a.usesPerTurn = 1;
+                a.usesPerBattle = 0;
+            });
+            var disruption = GetOrCreate<Ability>($"{DataDir}/Abilities/PsionicDisruption.asset", a =>
+            {
+                a.displayName = "Psionic Disruption";
+                a.description = "Active. Choose an enemy unit within 15 m with Biological soldiers: each of them takes 3 damage (whatever the armor; no hit roll, no line of sight needed), and those left standing are Psionically Disrupted: −50% accuracy until the start of her next turn.";
+                a.kind = AbilityKind.Active;
+                a.keywords = new List<Keyword>();
+                a.targets = AbilityTarget.Unit;
+                a.affects = AuraAffects.Enemies;
+                a.includeSelf = false;
+                a.range = 15f;
+                a.targetMustHave = keywords["Biological"];
+                a.attackWeapon = disruptionWeapon;
+                a.grantsKeyword = keywords["Psionically Disrupted"];
+                a.grantUntilNextTurn = true;
+                a.usesPerTurn = 1;
+                a.usesPerBattle = 0;
+            });
+            var warp = GetOrCreate<Ability>($"{DataDir}/Abilities/PsionicWarp.asset", a =>
+            {
+                a.displayName = "Psionic Warp";
+                a.description = "Active. Choose any unit within 15 m (measured to its closest soldier), friend or foe, her own too, then any spot on the battlefield: the whole unit is moved there at once, keeping its formation. Every soldier must have somewhere to stand, inside the battlefield and clear of other soldiers. It isn't a move: the warped unit's own move and action aren't affected.";
+                a.kind = AbilityKind.Active;
+                a.keywords = new List<Keyword>();
+                a.targets = AbilityTarget.Unit;
+                a.affects = AuraAffects.Everyone;
+                a.includeSelf = true;
+                a.range = 15f;
+                a.warpsTarget = true;
+                a.usesPerTurn = 1;
+                a.usesPerBattle = 0;
+            });
+            var distruptrix = GetOrCreate<SoldierTemplate>($"{DataDir}/Soldiers/SphinxianDistruptrix.asset", k =>
+            {
+                k.displayName = "Sphinxian Distruptrix";
+                k.health = 5; k.armorLevel = 0; k.accuracy = 100; k.movementRange = 10f;
+                k.keywords = new List<Keyword> { keywords["Biological"], keywords["Psionic"] };
+                k.abilities = new List<Ability> { shock, disruption, warp };
+                k.weapons = new List<WeaponTemplate> { amp, blades };
+                k.primaryWeapon = amp;
+                k.radius = AllianceModels.SphinxianRadius;
+                k.height = AllianceModels.SphinxianHeight;
+            });
+            if (distruptrix.prefab == null)
+            {
+                distruptrix.prefab = BuildSphinxianAdeptPrefab("SphinxianDistruptrix", distruptrix, true, distruptrix: true);
+                EditorUtility.SetDirty(distruptrix);
+            }
+            var unit = GetOrCreate<UnitTemplate>($"{DataDir}/Units/SphinxianDistruptrix.asset", u =>
+            {
+                u.displayName = "Sphinxian Distruptrix";
+                u.role = UnitRole.Specialist;
+                u.description = "The Apex of Sphinxian psionics the Distruptrix is capable of incredible feats of psionic power and will not hesitate to use them. A lone blindfolded Sphinxian (5 health, no armor, 100% accuracy) with a Psionic Amplifier (5 damage whatever the armor, 10 m) and Psionic Blades for when an enemy is within 2 m (2 strikes of 5 damage whatever the armor); all of it only affects living (Biological) targets. Psionic Shock: an aimed attack on an enemy within 15 m for 15 damage that can't be mitigated. Psionic Disruption: an enemy unit within 15 m takes 3 damage per soldier and suffers −50% accuracy until her next turn. Psionic Warp: move any unit within 15 m, friend or foe, to any valid spot on the battlefield. A Specialist, so you can field more than one.";
+                u.leader = distruptrix;
+                u.members = new List<UnitTemplate.Member>();
+            });
+            if (!faction.units.Contains(unit))
+            {
+                faction.units.Add(unit);
+                EditorUtility.SetDirty(faction);
+            }
+            return unit;
+        }
+
+        /// <summary>
+        /// A Sphinxian Adept or Instructrix: the Sphinxian placeholder without its armor or rifle. Adepts are bare-chested,
+        /// in an ankle-length skirt; the Instructrix wears a robe with sleeves and a gold collar. Cloth in the primary colour
+        /// (the Republic's purple when deployed). Both carry the Psionic Amplifier as a backpack with a glowing coil.
+        /// </summary>
+        /// <param name="whiteRobes">The Weaver: the Instructrix's robe in white, which stays white whatever the faction's colour.</param>
+        /// <param name="distruptrix">The Distruptrix: also a dark blindfold and a glowing purple blade from each wrist.</param>
+        private static GameObject BuildSphinxianAdeptPrefab(string name, SoldierTemplate template, bool instructrix, bool whiteRobes = false, bool distruptrix = false)
+        {
+            AllianceModels.EnsureBuilt();
+            var source = AssetDatabase.LoadAssetAtPath<GameObject>(AllianceModels.SphinxianPrefab);
+            var cloth = whiteRobes
+                ? GetOrCreateMaterial("Weaver_White", new Color(0.94f, 0.93f, 0.9f))
+                : GetOrCreateMaterial("Player_Armor", new Color(0.18f, 0.32f, 0.62f));
+            var gold = GetOrCreateMaterial("Dragon_Gold", new Color(0.93f, 0.71f, 0.22f));
+            var metal = GetOrCreateMaterial("Weapon", new Color(0.22f, 0.22f, 0.24f));
+            var psionic = GetOrCreateMaterial("Psionic_Glow", new Color(0.78f, 0.45f, 1f));
+            var root = Object.Instantiate(source);
+            root.name = name;
+            var sso = new SerializedObject(root.GetComponent<Soldier>());
+            sso.FindProperty("template").objectReferenceValue = template;
+            sso.FindProperty("isSergeant").boolValue = instructrix;
+            sso.ApplyModifiedPropertiesWithoutUndo();
+            var model = root.transform.Find("Model").gameObject;
+
+            // No armor and no rifle.
+            var remove = new HashSet<string> { "Breastplate", "Backplate", "Pauldron", "Thigh Plate", "Greave", "Faulds", "Tabard", "Tabard Sign",
+                "Bracer", "Rifle", "Rifle Stock", "Rifle Sight" };
+            foreach (var t in model.GetComponentsInChildren<Transform>().Where(t => remove.Contains(t.name)).ToList())
+                Object.DestroyImmediate(t.gameObject);
+
+            // An ankle-length skirt from the gold belt down, flaring slightly.
+            // (Wide and deep enough to hide the legs: the thighs angle forward.)
+            Part(model, "Skirt", PrimitiveType.Cylinder, cloth, new Vector3(0f, 0.8f, 0.04f), new Vector3(0.46f, 0.24f, 0.4f));
+            Part(model, "Skirt Hem", PrimitiveType.Cylinder, cloth, new Vector3(0f, 0.34f, 0.05f), new Vector3(0.52f, 0.26f, 0.44f));
+            if (instructrix)
+            {
+                // The robe: a bodice up to the shoulders, sleeves down the arms and a gold collar.
+                Part(model, "Robe", PrimitiveType.Capsule, cloth, new Vector3(0f, 1.3f, 0f), new Vector3(0.36f, 0.26f, 0.26f));
+                foreach (float side in new[] { -1f, 1f })
+                {
+                    Part(model, "Sleeve", PrimitiveType.Capsule, cloth, new Vector3(side * 0.23f, 1.3f, 0.02f), new Vector3(0.12f, 0.16f, 0.12f));
+                    Part(model, "Cuff", PrimitiveType.Cylinder, cloth, new Vector3(side * 0.2f, 1.12f, 0.14f), new Vector3(0.11f, 0.08f, 0.11f), new Vector3(72f, 0f, 0f));
+                }
+                Part(model, "Robe Collar", PrimitiveType.Cylinder, gold, new Vector3(0f, 1.5f, 0.01f), new Vector3(0.2f, 0.02f, 0.2f));
+            }
+            // The Psionic Amplifier, worn as a backpack: a pack with a glowing coil on top and a glowing panel.
+            Part(model, "Backpack", PrimitiveType.Cube, metal, new Vector3(0f, 1.3f, -0.2f), new Vector3(0.26f, 0.32f, 0.13f));
+            Part(model, "Amplifier Panel", PrimitiveType.Cube, psionic, new Vector3(0f, 1.3f, -0.27f), new Vector3(0.14f, 0.18f, 0.01f));
+            Part(model, "Amplifier Coil", PrimitiveType.Cylinder, psionic, new Vector3(0f, 1.5f, -0.2f), new Vector3(0.08f, 0.05f, 0.08f));
+            foreach (float side in new[] { -1f, 1f })
+                Part(model, "Backpack Strap", PrimitiveType.Cube, metal, new Vector3(side * 0.09f, 1.36f, -0.02f), new Vector3(0.035f, 0.3f, 0.25f));
+            if (distruptrix)
+            {
+                // A blindfold over the eyes, and a psionic blade reaching forward from each wrist.
+                var blindfold = GetOrCreateMaterial("Blindfold", new Color(0.08f, 0.07f, 0.1f));
+                Part(model, "Blindfold", PrimitiveType.Cylinder, blindfold, new Vector3(0f, 1.73f, 0.025f), new Vector3(0.235f, 0.028f, 0.24f));
+                foreach (float side in new[] { -1f, 1f })
+                    Part(model, "Psionic Blade", PrimitiveType.Cube, psionic, new Vector3(side * 0.17f, 1.08f, 0.52f), new Vector3(0.018f, 0.07f, 0.5f));
+            }
+
+            var prefab = PrefabUtility.SaveAsPrefabAsset(root, $"{Root}/Prefabs/Units/{name}.prefab");
+            Object.DestroyImmediate(root);
+            return prefab;
+        }
+
+        /// <summary>
+        /// A Sphinxian soldier's model: a copy of the Sphinxian placeholder (Alliance Models), whose fitted armor is in the
+        /// primary colour, so it's the Republic's royal purple when deployed. A Matron also wears a gold crest on her circlet
+        /// and gold trims on her pauldrons.
+        /// </summary>
+        /// <param name="pistol">Holding a pistol in the right hand instead of the rifle (the Lady of War).</param>
+        private static GameObject BuildSphinxianSoldierPrefab(string name, SoldierTemplate template, bool matron, bool pistol = false)
+        {
+            AllianceModels.EnsureBuilt();
+            var source = AssetDatabase.LoadAssetAtPath<GameObject>(AllianceModels.SphinxianPrefab);
+            var gold = GetOrCreateMaterial("Dragon_Gold", new Color(0.93f, 0.71f, 0.22f));
+            var root = Object.Instantiate(source);
+            root.name = name;
+            var sso = new SerializedObject(root.GetComponent<Soldier>());
+            sso.FindProperty("template").objectReferenceValue = template;
+            sso.FindProperty("isSergeant").boolValue = matron;
+            sso.ApplyModifiedPropertiesWithoutUndo();
+            if (pistol)
+            {
+                var model = root.transform.Find("Model").gameObject;
+                foreach (var part in new[] { "Rifle", "Rifle Stock", "Rifle Sight" })
+                {
+                    var t = model.transform.Find(part);
+                    if (t != null) Object.DestroyImmediate(t.gameObject);
+                }
+                var metal = GetOrCreateMaterial("Weapon", new Color(0.22f, 0.22f, 0.24f));
+                var psionic = GetOrCreateMaterial("Psionic_Glow", new Color(0.78f, 0.45f, 1f));
+                Part(model, "Gauss Pistol", PrimitiveType.Cube, metal, new Vector3(0.16f, 1.1f, 0.36f), new Vector3(0.05f, 0.07f, 0.2f));
+                Part(model, "Pistol Grip", PrimitiveType.Cube, metal, new Vector3(0.16f, 1.05f, 0.29f), new Vector3(0.04f, 0.09f, 0.05f), new Vector3(15f, 0f, 0f));
+                Part(model, "Pistol Coil", PrimitiveType.Cylinder, psionic, new Vector3(0.16f, 1.1f, 0.47f), new Vector3(0.05f, 0.02f, 0.05f), new Vector3(90f, 0f, 0f));
+            }
+            if (matron)
+            {
+                var model = root.transform.Find("Model").gameObject;
+                Part(model, "Matron Crest", PrimitiveType.Cube, gold, new Vector3(0f, 1.86f, 0.0f), new Vector3(0.03f, 0.1f, 0.18f));
+                foreach (float side in new[] { -1f, 1f })
+                    Part(model, "Pauldron Trim", PrimitiveType.Cube, gold, new Vector3(side * 0.22f, 1.52f, 0f), new Vector3(0.17f, 0.02f, 0.17f));
+            }
+            var prefab = PrefabUtility.SaveAsPrefabAsset(root, $"{Root}/Prefabs/Units/{name}.prefab");
+            Object.DestroyImmediate(root);
+            return prefab;
+        }
+
         [MenuItem("Ground Invasion/Rebuild Unit Catalog")]
         public static void RebuildUnitCatalog()
         {
@@ -3562,6 +4101,11 @@ namespace Eldoria.EditorTools
             EnsureFeralKobolds(factions[1], keywords, xtara);   // after the Headtakers: led by a Headtaker
             EnsureKoboldZealot(factions[1], keywords, xtara);   // after the Feral Kobolds: has the Feral Kobold's stats
             EnsureBeasthunterCavalry(factions[2], keywords);   // after the Sagittarius MBT (Large, 50 m grenade): it copies its stats
+            EnsureSphinxianRifleCohort(factions[3], keywords);
+            EnsureSphinxianLadyOfWar(factions[3], keywords);
+            EnsureSphinxianAdeptCohort(factions[3], keywords);
+            EnsureSphinxianWeaver(factions[3], keywords);
+            EnsureSphinxianDistruptrix(factions[3], keywords);
             EnsureUniqueUnits(keywords);
             AssetDatabase.SaveAssets();
             var catalog = EnsureUnitCatalog();
@@ -3681,6 +4225,20 @@ namespace Eldoria.EditorTools
             Kw("Incendiary", "Incendiary", KeywordTarget.Weapon, "Only damages targets with the Biological keyword.");
             Kw("Robotic", "Robotic", KeywordTarget.Soldier, "A machine rather than a person. A trait for other rules to check.");
             Kw("Biological", "Biological", KeywordTarget.Soldier, "A living being. Every living soldier has this keyword.");
+            GetOrCreate<Keyword>($"{DataDir}/Keywords/PsiWeapon.asset", k =>
+            {
+                k.displayName = "Psi Weapon";
+                k.appliesTo = KeywordTarget.Weapon;
+                k.description = "A psionic attack on the mind: the target of the volley must be Biological. No effect on (and can't be aimed at) a target that isn't.";
+                k.interactions = new List<KeywordInteraction>
+                {
+                    new KeywordInteraction
+                    {
+                        party = KeywordParty.Target, condition = KeywordCondition.Lacks, keyword = AssetDatabase.LoadAssetAtPath<Keyword>($"{DataDir}/Keywords/Biological.asset"),
+                        effect = KeywordEffect.NoEffect
+                    }
+                };
+            });
             GetOrCreate<Keyword>($"{DataDir}/Keywords/Toxic.asset", k =>
             {
                 k.displayName = "Toxic";
@@ -3769,6 +4327,7 @@ namespace Eldoria.EditorTools
             Kw("SniperPrecision", "Sniper Precision", KeywordTarget.Soldier,
                 "When this soldier shoots, the player picks the specific enemy soldier they target instead of the closest one.");
             Kw("Deployed", "Deployed", KeywordTarget.Weapon, "This weapon can't be used in a volley if the soldier holding it has moved this turn.");
+            Kw("Psionic", "Psionic", KeywordTarget.Soldier, "Innately psionic (every Sphinxian is). A trait for other rules to check.");
             Kw("Cavalry", "Cavalry", KeywordTarget.Soldier, "Mounted (e.g. on motorcycles): this unit cannot sprint.");
             Kw("Swarm", "Swarm", KeywordTarget.Soldier,
                 "Expands the unit's cohesion radius to 10 m (normally 5 m): if the unit's leader has it, the rest of the unit may end a move up to 10 m from the leader.");
@@ -3857,6 +4416,55 @@ namespace Eldoria.EditorTools
                     }
                 };
             });
+            GetOrCreate<Keyword>($"{DataDir}/Keywords/PsionicallyGuided.asset", k =>
+            {
+                k.displayName = "Psionically Guided";
+                k.appliesTo = KeywordTarget.Soldier;
+                k.description = "Guided by a Lady of War's Psionic Guidance: this soldier's attacks always hit, until its unit's next attack (a shooting volley or an attack ability) this turn.";
+                k.interactions = new List<KeywordInteraction>
+                {
+                    new KeywordInteraction { role = KeywordRole.WhenAttacking, condition = KeywordCondition.Always, effect = KeywordEffect.AlwaysHits },
+                };
+            }, k => k.wearsOffAfterAttack = true);
+            GetOrCreate<Keyword>($"{DataDir}/Keywords/Unmitigated.asset", k =>
+            {
+                k.displayName = "Unmitigated";
+                k.appliesTo = KeywordTarget.Weapon;
+                k.description = "This attack's damage can't be mitigated: damage reduction doesn't apply (and with Penetration X, neither does armor).";
+                k.interactions = new List<KeywordInteraction>
+                {
+                    new KeywordInteraction { condition = KeywordCondition.Always, effect = KeywordEffect.IgnoresDamageReduction }
+                };
+            });
+            GetOrCreate<Keyword>($"{DataDir}/Keywords/PsionicallyDisrupted.asset", k =>
+            {
+                k.displayName = "Psionically Disrupted";
+                k.appliesTo = KeywordTarget.Soldier;
+                k.description = "Reeling from a Sphinxian Distruptrix's Psionic Disruption: −50% accuracy, until the start of the Distruptrix's next turn.";
+                k.interactions = new List<KeywordInteraction>
+                {
+                    new KeywordInteraction { role = KeywordRole.WhenAttacking, condition = KeywordCondition.Always, effect = KeywordEffect.AccuracyPenalty, amount = 50 }
+                };
+            });
+            GetOrCreate<Keyword>($"{DataDir}/Keywords/PsionicShell.asset", k =>
+            {
+                k.displayName = "Psionic Shell";
+                k.appliesTo = KeywordTarget.Soldier;
+                k.description = "Shielded by a Sphinxian Weaver's Psionic Shell: +1 Armor Level, until the start of the Weaver's next turn.";
+                k.interactions = new List<KeywordInteraction>
+                {
+                    new KeywordInteraction
+                    {
+                        role = KeywordRole.WhenDefending, condition = KeywordCondition.Always,
+                        effect = KeywordEffect.ArmorBonus, amount = 1
+                    }
+                };
+            }, k =>
+            {
+                // Shielded soldiers glitter purple while the shell lasts.
+                k.sparkles = true;
+                k.sparkleColor = new Color(0.72f, 0.35f, 1f, 1f);
+            });
             GetOrCreate<Keyword>($"{DataDir}/Keywords/Sanctified.asset", k =>
             {
                 k.displayName = "Sanctified";
@@ -3914,11 +4522,11 @@ namespace Eldoria.EditorTools
                 ["Officer"] = KeywordCategory.Trait, ["Solo"] = KeywordCategory.Trait, ["Magic"] = KeywordCategory.Trait,
                 ["Spell"] = KeywordCategory.Trait, ["Pistol"] = KeywordCategory.Trait, ["Deployed"] = KeywordCategory.Trait,
                 ["Mechanical"] = KeywordCategory.Trait, ["Tank"] = KeywordCategory.Trait, ["Manual Load"] = KeywordCategory.Trait, ["Melee"] = KeywordCategory.Trait, ["Sniper Precision"] = KeywordCategory.Trait,
-                ["Large"] = KeywordCategory.Trait, ["Unique"] = KeywordCategory.Trait, ["Heavy"] = KeywordCategory.Trait, ["Jump Pack"] = KeywordCategory.Trait, ["Hover"] = KeywordCategory.Trait, ["Transport"] = KeywordCategory.Trait, ["Natural"] = KeywordCategory.Trait, ["Swarm"] = KeywordCategory.Trait, ["Cavalry"] = KeywordCategory.Trait, ["In close range"] = KeywordCategory.Status,
+                ["Large"] = KeywordCategory.Trait, ["Unique"] = KeywordCategory.Trait, ["Heavy"] = KeywordCategory.Trait, ["Jump Pack"] = KeywordCategory.Trait, ["Hover"] = KeywordCategory.Trait, ["Transport"] = KeywordCategory.Trait, ["Natural"] = KeywordCategory.Trait, ["Swarm"] = KeywordCategory.Trait, ["Cavalry"] = KeywordCategory.Trait, ["Psionic"] = KeywordCategory.Trait, ["In close range"] = KeywordCategory.Status,
                 ["Divine Sanctuary"] = KeywordCategory.Status,
                 ["Moved"] = KeywordCategory.Status, ["In half-cover"] = KeywordCategory.Status,
                 ["In full cover"] = KeywordCategory.Status, ["Led from the front"] = KeywordCategory.Status, ["Empowered"] = KeywordCategory.Status, ["Sanctified"] = KeywordCategory.Status, ["Under Imperial Mandate"] = KeywordCategory.Status,
-                ["Chromashift"] = KeywordCategory.Status, ["Stimulated"] = KeywordCategory.Status, ["Adrenalized"] = KeywordCategory.Status,
+                ["Chromashift"] = KeywordCategory.Status, ["Stimulated"] = KeywordCategory.Status, ["Adrenalized"] = KeywordCategory.Status, ["Psionically Guided"] = KeywordCategory.Status, ["Psionic Shell"] = KeywordCategory.Status, ["Psionically Disrupted"] = KeywordCategory.Status, ["Unmitigated"] = KeywordCategory.Trait,
             };
             foreach (var guid in AssetDatabase.FindAssets("t:Keyword", new[] { $"{DataDir}/Keywords" }))
             {

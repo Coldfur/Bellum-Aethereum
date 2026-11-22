@@ -15,6 +15,11 @@ MonoBehaviour:
   displayName: Sphinxian Republic
   color: {r: 0.45, g: 0.25, b: 0.62, a: 1}
   flag: {fileID: 2800000, guid: 78afb7c4da7ba20418dc8743c4486034, type: 3}
-  units: []
+  units:
+  - {fileID: 11400000, guid: 78bc32dafee85c24499113679a0b6b73, type: 2}
+  - {fileID: 11400000, guid: 9c9ee824d3f6fc245a5c0775f33c2e39, type: 2}
+  - {fileID: 11400000, guid: 1b53bfec5d88c3f42881969028cd2e72, type: 2}
+  - {fileID: 11400000, guid: 927c68ac764d08342b0be107f9b647a1, type: 2}
+  - {fileID: 11400000, guid: 815b62c0a89afa94fb7e7a4990f4d4c7, type: 2}
   weaponAdjustments: []
   weaponNames: []

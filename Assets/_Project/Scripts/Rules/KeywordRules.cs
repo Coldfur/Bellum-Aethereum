@@ -24,6 +24,8 @@ namespace Eldoria.Rules
         public int PenetrationBonus;
         /// <summary>Taken off the damage after the armor/penetration test (not below 0), before any crit (e.g. a damage-reducing keyword).</summary>
         public int DamageReduction;
+        /// <summary>Damage reduction doesn't apply to this attack (e.g. Unmitigated): <see cref="DamageReduction"/> stays 0.</summary>
+        public bool IgnoresDamageReduction;
         public int DamageBonus;
         public int DamagePenalty;
         public readonly List<AccuracyModifier> AccuracyModifiers = new List<AccuracyModifier>();
@@ -98,6 +100,7 @@ namespace Eldoria.Rules
             Apply(parties[KeywordParty.Weapon], null, null, parties, outcome, context);
             Apply(parties[KeywordParty.Attacker], KeywordRole.WhenAttacking, attacker, parties, outcome, context);
             Apply(parties[KeywordParty.Target], KeywordRole.WhenDefending, target, parties, outcome, context);
+            if (outcome.IgnoresDamageReduction) outcome.DamageReduction = 0;
             return outcome;
         }
 
@@ -134,6 +137,7 @@ namespace Eldoria.Rules
                         case KeywordEffect.ArmorPenalty: outcome.ArmorModifier -= i.amount; break;
                         case KeywordEffect.PenetrationBonus: outcome.PenetrationBonus += i.amount; break;
                         case KeywordEffect.DamageReduction: outcome.DamageReduction += i.amount; break;
+                        case KeywordEffect.IgnoresDamageReduction: outcome.IgnoresDamageReduction = true; break;
                         case KeywordEffect.DamageBonus: outcome.DamageBonus += i.amount; break;
                         case KeywordEffect.DamagePenalty: outcome.DamagePenalty += i.amount; break;
                         case KeywordEffect.AccuracyBonus: outcome.AccuracyModifiers.Add(AccuracyModifier.Bonus(source, i.amount)); break;
@@ -144,6 +148,23 @@ namespace Eldoria.Rules
                     outcome.Applied.Add(i.Describe(owner));
                 }
             }
+        }
+
+        /// <summary>
+        /// After a unit attacks (a volley, or an aimed or unit-attack ability): its soldiers lose the keywords that are spent by
+        /// attacking (<see cref="Keyword.wearsOffAfterAttack"/>, e.g. Psionically Guided). Returns how many were removed.
+        /// </summary>
+        public static int SpendAfterAttack(Unit unit)
+        {
+            int removed = 0;
+            if (unit == null) return removed;
+            foreach (var s in unit.Soldiers)
+            {
+                if (s == null) continue;
+                foreach (var k in s.Keywords.Where(k => k != null && k.wearsOffAfterAttack).ToList())
+                    if (s.LoseKeyword(k)) removed++;
+            }
+            return removed;
         }
 
         /// <summary>

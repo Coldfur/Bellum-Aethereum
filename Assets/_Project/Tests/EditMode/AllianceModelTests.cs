@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace Eldoria.Tests
 {
-    /// <summary>Models for the Skael and the Sphinxians (Docs/Lore.md): soldier prefabs that no unit uses yet.</summary>
+    /// <summary>Models for the Skael and the Sphinxians (Docs/Lore.md): soldier prefabs (the Sphinxian one is the base of the Republic's soldiers).</summary>
     public class AllianceModelTests
     {
         private static GameObject Load(string name) => AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/_Project/Prefabs/Units/{name}.prefab");

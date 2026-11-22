@@ -83,7 +83,9 @@ namespace Eldoria.Units
         /// Reduces the damage the target takes, after the armor/penetration test (and before a crit doubles it), not below 0.
         /// Usually a "when defending" interaction.
         /// </summary>
-        DamageReduction
+        DamageReduction,
+        /// <summary>The attack's damage can't be reduced by damage reduction (e.g. Unmitigated: Psionic Shock).</summary>
+        IgnoresDamageReduction
     }
 
     /// <summary>
@@ -125,6 +127,7 @@ namespace Eldoria.Units
                 KeywordEffect.ArmorPenalty => $"−{amount} armor",
                 KeywordEffect.PenetrationBonus => $"+{amount} penetration",
                 KeywordEffect.DamageReduction => $"−{amount} damage taken (after armor)",
+                KeywordEffect.IgnoresDamageReduction => "ignores damage reduction",
                 _ => "always misses"
             };
             if (condition == KeywordCondition.Always) return $"{owner.displayName}: {what}{between}";
@@ -218,6 +221,10 @@ namespace Eldoria.Units
         [Tooltip("On terrain objects: instead of granting to soldiers within Grant Radius, the granted keyword applies to the target of an attack " +
                  "whenever this object is between the attacker and the target, at any distance from either (e.g. Full-cover -> In full cover).")]
         public bool grantsWhenBetween;
+
+        [Tooltip("A gained status that's spent by attacking: it wears off once the soldier's unit has made its next attack " +
+                 "(a shooting volley, or an aimed or unit-attack ability), e.g. Psionically Guided.")]
+        public bool wearsOffAfterAttack;
 
         [Header("Visuals")]
         [Tooltip("Soldiers with this keyword glitter with sparkles for as long as they have it (e.g. Divine Sanctuary).")]

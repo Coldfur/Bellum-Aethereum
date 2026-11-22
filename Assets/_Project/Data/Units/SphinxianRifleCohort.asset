@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3be3048eed6de9b48a1a9ab3da6b5b67, type: 3}
+  m_Name: SphinxianRifleCohort
+  m_EditorClassIdentifier: Eldoria::Eldoria.Units.UnitTemplate
+  displayName: Sphinxian Rifle Cohort
+  role: 0
+  description: 'Even without training a Sphinxian''s psionic powers are deadly when
+    used to power equipment such as their standard-issue gauss rifles. A Sphinxian
+    Matron and nine Riflemaidens in royal purple armor (5 health, Armor Level 1,
+    75% accuracy each), moving 10 m a turn. Their Gauss Rifles hit lightly (2 damage)
+    but at penetration 4, out to 20 m: 3 damage to anything with Armor 3 or less,
+    and still the full 2 to Armor 4 tanks. Infantry can be taken more than once.'
+  leader: {fileID: 11400000, guid: 2f962dc845c4eba4a9990ddee8cc22a3, type: 2}
+  members:
+  - soldier: {fileID: 11400000, guid: cc0cd0c57416af94b9dd6ca3c9cdda95, type: 2}
+    count: 9
+  equipmentSwapsForWholeUnit: 0
+  supplyCost: 95
+  supplyCostAdjustment: 0
+  onlyWithCommanders: []
+  deploymentSpacing: 1.2

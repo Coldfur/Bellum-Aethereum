@@ -78,6 +78,8 @@ namespace Eldoria.Gameplay
         // Active abilities: pick one, then click a target soldier/unit.
         private Ability abilityMode;
         private Soldier abilityUser;
+        /// <summary>A warp (e.g. Psionic Warp) in progress: the unit chosen, waiting for the spot to move it to.</summary>
+        private Unit warpUnit;
         private RangeRing abilityRing;
         // Where the last area attack (e.g. Frag Grenade) went off, shown briefly.
         private RangeRing blastRing;
@@ -800,7 +802,7 @@ namespace Eldoria.Gameplay
                 if (cancel)
                 {
                     // Esc (B) backs out one step: stop aiming first; otherwise leave the unit if it hasn't moved yet.
-                    if (shootMode || abilityMode != null) { shootMode = false; abilityMode = null; }
+                    if (shootMode || abilityMode != null) { shootMode = false; abilityMode = null; warpUnit = null; }
                     else CancelSelection();
                 }
                 if (activation == null) return;
@@ -816,6 +818,20 @@ namespace Eldoria.Gameplay
         {
             if (abilityMode != null)
             {
+                if (abilityMode.IsWarp)
+                {
+                    if (warpUnit != null && !warpUnit.IsDestroyed)
+                    {
+                        if (hasHover) UseAbility(abilityMode, abilityUser, null, warpUnit, hoverPoint);
+                        return;
+                    }
+                    if (hoverSoldier == null || hoverSoldier.Unit == null) { Flash($"Click a unit for {abilityMode.displayName} (Esc to cancel)."); return; }
+                    string why = ActiveAbilities.WhyCannotUse(abilityUser, abilityMode, targetUnit: hoverSoldier.Unit);
+                    if (why != null && why != ActiveAbilities.WarpChooseSpot) { Flash(why); CombatAudio.PlayError(); return; }
+                    warpUnit = hoverSoldier.Unit;
+                    Flash($"Now click where to move {warpUnit.DisplayName} (Esc to cancel).");
+                    return;
+                }
                 if (abilityMode.targets == AbilityTarget.Point)
                 {
                     if (hasHover) UseAbility(abilityMode, abilityUser, null, null, hoverPoint);
@@ -909,7 +925,12 @@ namespace Eldoria.Gameplay
                 float ringRadius = abilityMode.range + (abilityMode.transport == TransportAction.Embark ? abilityUser.Radius : 0f);
                 abilityRing.ShowCircle(abilityUser.Position, ringRadius, FollowColor);
                 // Aiming at the ground: preview the blast area under the cursor (red if out of range).
-                if (abilityMode.targets == AbilityTarget.Point && hasHover)
+                if (abilityMode.IsWarp && warpUnit != null && hasHover)
+                {
+                    bool ok = ActiveAbilities.WhyCannotUse(abilityUser, abilityMode, targetUnit: warpUnit, targetPoint: hoverPoint) == null;
+                    cursorRing.ShowCircle(hoverPoint, 1f, ok ? FollowColor : InvalidColor);
+                }
+                else if (abilityMode.targets == AbilityTarget.Point && hasHover)
                 {
                     bool ok = ActiveAbilities.WhyCannotUse(abilityUser, abilityMode, targetPoint: hoverPoint) == null;
                     cursorRing.ShowCircle(hoverPoint, abilityMode.areaRadius, ok ? BlastColor : InvalidColor);
@@ -1357,8 +1378,10 @@ namespace Eldoria.Gameplay
             }
             if (abilityMode != null)
                 GUILayout.Label($"{abilityMode.displayName.ToUpperInvariant()}: click " +
-                    (abilityMode.targets == AbilityTarget.Point ? $"a spot within the green ring ({abilityMode.areaRadius:0.#} m blast)"
-                        : abilityMode.targets == AbilityTarget.Unit ? "a friendly unit within the green ring" : "a friendly soldier within the green ring") +
+                    (abilityMode.IsWarp && warpUnit != null ? $"where to move {warpUnit.DisplayName}"
+                        : abilityMode.targets == AbilityTarget.Point ? $"a spot within the green ring ({abilityMode.areaRadius:0.#} m blast)"
+                        : $"{(abilityMode.affects == AuraAffects.Enemies ? "an enemy" : abilityMode.affects == AuraAffects.Everyone ? "a" : "a friendly")} " +
+                          $"{(abilityMode.targets == AbilityTarget.Unit ? "unit" : "soldier")} within the green ring") +
                     ". Esc to cancel.", title);
 
             if (shootMode)
@@ -1454,6 +1477,7 @@ namespace Eldoria.Gameplay
             shootMode = false;
             abilityUser = user;
             abilityMode = ability;
+            warpUnit = null;
             // An ability with no target (e.g. Disembark) is used straight away.
             if (ability != null && ability.targets == AbilityTarget.Self)
             {

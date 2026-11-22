@@ -141,6 +141,8 @@ namespace Eldoria.Rules
                 // Every weapon that fired in this volley has fired this turn (Manual Load: once a turn).
                 foreach (var w in result.Shots.Where(s => s.Attack != null).Select(s => s.Weapon).Distinct())
                     WeaponUse.MarkFired(w);
+                // Statuses spent by attacking (e.g. Psionically Guided) wear off once the volley is made.
+                if (result.AnyShotsFired) KeywordRules.SpendAfterAttack(attackers);
             }
             finally
             {

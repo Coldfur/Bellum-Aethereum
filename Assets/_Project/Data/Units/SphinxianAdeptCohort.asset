@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3be3048eed6de9b48a1a9ab3da6b5b67, type: 3}
+  m_Name: SphinxianAdeptCohort
+  m_EditorClassIdentifier: Eldoria::Eldoria.Units.UnitTemplate
+  displayName: Sphinxian Adept Cohort
+  role: 0
+  description: 'Taking the first steps of psionic mastery these students of The Violet
+    Temple are led by a master to apply their training to the republic''s foes. An
+    Instructrix and nine Adepts (5 health, no armor, but 100% accuracy), moving 10
+    m a turn. Their Psionic Amplifiers strike the mind: 5 damage whatever the armor,
+    out to 10 m, but only against living (Biological) targets, so machines are beyond
+    them. Infantry can be taken more than once.'
+  leader: {fileID: 11400000, guid: 5b5f8aa6697930346acb6e859ad5a8af, type: 2}
+  members:
+  - soldier: {fileID: 11400000, guid: 2ac3b425709b5ea409cb53a2192c808c, type: 2}
+    count: 9
+  equipmentSwapsForWholeUnit: 0
+  supplyCost: 175
+  supplyCostAdjustment: 0
+  onlyWithCommanders: []
+  deploymentSpacing: 1.2

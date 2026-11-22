@@ -67,7 +67,7 @@ namespace Eldoria.Tests
             Assert.That(weapons.Count, Is.GreaterThanOrEqualTo(8));
             foreach (var w in weapons)
             {
-                int expected = w.displayName == "Machine Gun" ? 5 : w.displayName == "Flamethrower" ? 3 : w.displayName == "Twin Raptor Pistols" ? 2 : w.displayName == "Twin Intimidator Machine Guns" ? 10 : w.displayName == "Sharp Claws" ? 4 : 1;
+                int expected = w.displayName == "Machine Gun" ? 5 : w.displayName == "Flamethrower" ? 3 : w.displayName == "Twin Raptor Pistols" || w.displayName == "Psionic Blades" ? 2 : w.displayName == "Twin Intimidator Machine Guns" ? 10 : w.displayName == "Sharp Claws" ? 4 : 1;
                 Assert.That(w.shots, Is.EqualTo(expected), w.displayName);
             }
             Assert.That(weapons.Select(w => w.displayName), Does.Contain("Machine Gun").And.Contain("Flamethrower"));

@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3be3048eed6de9b48a1a9ab3da6b5b67, type: 3}
+  m_Name: SphinxianDistruptrix
+  m_EditorClassIdentifier: Eldoria::Eldoria.Units.UnitTemplate
+  displayName: Sphinxian Distruptrix
+  role: 3
+  description: "The Apex of Sphinxian psionics the Distruptrix is capable of incredible
+    feats of psionic power and will not hesitate to use them. A lone blindfolded
+    Sphinxian (5 health, no armor, 100% accuracy) with a Psionic Amplifier (5 damage
+    whatever the armor, 10 m) and Psionic Blades for when an enemy is within 2 m
+    (2 strikes of 5 damage whatever the armor); all of it only affects living (Biological)
+    targets. Psionic Shock: an aimed attack on an enemy within 15 m for 15 damage
+    that can't be mitigated. Psionic Disruption: an enemy unit within 15 m takes
+    3 damage per soldier and suffers \u221250% accuracy until her next turn. Psionic
+    Warp: move any unit within 15 m, friend or foe, to any valid spot on the battlefield.
+    A Specialist, so you can field more than one."
+  leader: {fileID: 11400000, guid: 409369c9ee4c68f48876d8f1facd89b5, type: 2}
+  members: []
+  equipmentSwapsForWholeUnit: 0
+  supplyCost: 110
+  supplyCostAdjustment: 0
+  onlyWithCommanders: []
+  deploymentSpacing: 2

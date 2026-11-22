@@ -2,8 +2,8 @@
 
 Living record of the rules decided so far. **Status** shows what the code does today.
 
-> **This fork (Ground Invasion, of Eldoria) has its first three factions, and all three can field armies:** the ISF (Field
-> Commander, Master Sergeant Jakoby, Marshal Command Tank, ISF Rifle Squad, Heavy Weapons Team, Mortar Team, Sagittarius MBT, Olympian Mech, ISF Ranger, ISF Boarding Team, ISF Combat Engineer, ISF Combat Medic, Fist of Mars, Workhorse Transport), the Draconis Imperialis (Dragon Hierarch, Crown Princess X'tara, Dragonborn Exemplar, Dragonborn Squad, Kobold Militia, Dragonborn Skymaster Squad, Tyrant Hover-tank, Kobold Mechanist, Kobold Heartstrike Spear Team, Headtakers, Feral Kobolds, Kobold Zealot) and the Rask (Rask Ultima, Rask Rifle Team, Stinger Heavy Robot, Intimidator Medium Robot, Rask Blackhand, Rask Redhand, Rask Reliquary, Beasthunter Cavalry). The game
+> **This fork (Ground Invasion, of Eldoria) has four factions, and all four can field armies:** the ISF (Field
+> Commander, Master Sergeant Jakoby, Marshal Command Tank, ISF Rifle Squad, Heavy Weapons Team, Mortar Team, Sagittarius MBT, Olympian Mech, ISF Ranger, ISF Boarding Team, ISF Combat Engineer, ISF Combat Medic, Fist of Mars, Workhorse Transport), the Draconis Imperialis (Dragon Hierarch, Crown Princess X'tara, Dragonborn Exemplar, Dragonborn Squad, Kobold Militia, Dragonborn Skymaster Squad, Tyrant Hover-tank, Kobold Mechanist, Kobold Heartstrike Spear Team, Headtakers, Feral Kobolds, Kobold Zealot) and the Rask (Rask Ultima, Rask Rifle Team, Stinger Heavy Robot, Intimidator Medium Robot, Rask Blackhand, Rask Redhand, Rask Reliquary, Beasthunter Cavalry) and the Sphinxian Republic (Sphinxian Lady of War, Sphinxian Adept Cohort, Sphinxian Rifle Cohort, Sphinxian Weaver, Sphinxian Distruptrix). The game
 > systems below (army lists, factions, movement, terrain, shooting, keywords, abilities, turns, the AI, multiplayer) are
 > all in place. The weapons,
 > abilities, keywords and placeholder soldier models are kept as a starting kit for new units.
@@ -60,10 +60,10 @@ role) or **Transport**. It's shown in the HUD when the unit is selected, and the
 
 | Role | Units |
 |---|---|
-| **Infantry** | ISF Rifle Squad, Dragonborn Squad, Kobold Militia, Feral Kobolds, Rask Rifle Team |
-| **Commander** | Field Commander, Master Sergeant Jakoby, Marshal Command Tank, Dragon Hierarch, Crown Princess X'tara, Dragonborn Exemplar, Rask Ultima |
+| **Infantry** | ISF Rifle Squad, Dragonborn Squad, Kobold Militia, Feral Kobolds, Rask Rifle Team, Sphinxian Adept Cohort, Sphinxian Rifle Cohort |
+| **Commander** | Field Commander, Master Sergeant Jakoby, Marshal Command Tank, Dragon Hierarch, Crown Princess X'tara, Dragonborn Exemplar, Rask Ultima, Sphinxian Lady of War |
 | **Heavy Support** | Headtakers, Heavy Weapons Team, Mortar Team, Sagittarius MBT, Olympian Mech, Stinger Heavy Robot, Tyrant Hover-tank, Intimidator Medium Robot |
-| **Specialist** | ISF Ranger, ISF Boarding Team, ISF Combat Engineer, ISF Combat Medic, Fist of Mars, Dragonborn Skymaster Squad, Kobold Mechanist, Kobold Heartstrike Spear Team, Kobold Zealot, Rask Blackhand, Rask Redhand, Rask Reliquary, Beasthunter Cavalry |
+| **Specialist** | ISF Ranger, ISF Boarding Team, ISF Combat Engineer, ISF Combat Medic, Fist of Mars, Dragonborn Skymaster Squad, Kobold Mechanist, Kobold Heartstrike Spear Team, Kobold Zealot, Rask Blackhand, Rask Redhand, Rask Reliquary, Beasthunter Cavalry, Sphinxian Distruptrix, Sphinxian Weaver |
 | **Transport** | Workhorse Transport. Like every role but Commander, an army can take more than one. |
 
 **The role ecosystem** (design intent, used when designing and balancing units; not a rule in itself):
@@ -84,7 +84,7 @@ Every army belongs to a **faction**. The faction a player chooses at the start o
 | **Sphinxian Republic** | Sphinxians (Free Nations Alliance) | psionic violet |
 
 So far the ISF has the Field Commander, Master Sergeant Jakoby, the Marshal Command Tank, the ISF Rifle Squad, the Heavy Weapons Team, the Mortar Team, the Sagittarius MBT, the Olympian Mech, the ISF Ranger, the ISF Boarding Team, the ISF Combat Engineer, the ISF Combat Medic, the Fist of Mars and the Workhorse Transport, and the Draconis Imperialis has the Dragon Hierarch, Crown Princess X'tara, the Dragonborn Exemplar, the Dragonborn Squad, the Kobold Militia, the Dragonborn Skymaster Squad, the Tyrant Hover-tank, the Kobold Mechanist, the Kobold Heartstrike Spear Team, the Headtakers, the Feral Kobolds and the Kobold Zealot, and the Rask have the Rask Ultima, the Rask Rifle Team, the Stinger Heavy Robot, the Intimidator Medium Robot, the Rask Blackhand, the Rask Redhand, the Rask Reliquary and the Beasthunter Cavalry, so all three can field armies (the AI picks one of them).
-The **Sphinxian Republic** has **no units yet**: frail soldiers carrying powerful weapons, who manipulate the flow of battle with psionic abilities (its roster is being designed). Until it has a Commander, the faction choice shows it greyed out (*"no units yet"*), and the AI doesn't pick it.
+The **Sphinxian Republic** (in progress): frail soldiers carrying powerful weapons, who manipulate the flow of battle with psionic abilities. So far it has the **Sphinxian Lady of War** (its Commander), the **Sphinxian Adept Cohort**, the **Sphinxian Rifle Cohort**, the **Sphinxian Weaver** and the **Sphinxian Distruptrix**, so it can field an army (and the AI can pick it). A faction without a Commander is shown greyed out on the faction choice.
 
 A faction is an asset (Data/Factions) with a name, a colour, the units
 it can take, and any weapon changes and names (below). The army builder lists them in the order above. See
@@ -620,6 +620,74 @@ Units are listed **by faction**, and within each faction **in the army builder's
 - **Mechanical:** can't sprint and is never in close range. Radius 1.4 m.
 - A Specialist (an army can take more than one).
 
+### Sphinxian Republic
+
+#### Sphinxian Lady of War
+
+*Sphinxian Republic · Commander.* One soldier: a lone Sphinxian in armor holding a pistol. *The Sphinxian field commander. the Lady of War uses her combat experience and psionic support to lead her forces to victory.*
+
+| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon | Abilities |
+|---|---|---|---|---|---|---|---|
+| Sphinxian Lady of War | 5 | 1 | 75% | 10 m (sprint 20 m) | Biological, Psionic | Gauss Pistol | Aura of Command (passive), Psionic Guidance (active) |
+
+- **Gauss Pistol:** Damage 1, Shots 1, **Penetration 4**, +0% accuracy, Range 15 m, no keywords (so, unlike a Pistol, it can't be used in close range).
+- **Aura of Command** (passive): **Lead from the front** under the Sphinxians' name, the same ability: other friendly soldiers within 15 m are **Led from the front** (+15% accuracy).
+- **Psionic Guidance** (active, once a turn): choose a **friendly unit within 25 m** (her own too). Its soldiers are **Psionically Guided**: **their next shooting volley this turn always hits** (accuracy set to always hit). The status is spent by that volley (or by an attack ability), and wears off at the start of her next turn if unused.
+- A Commander: a Sphinxian army takes her.
+
+#### Sphinxian Adept Cohort
+
+*Sphinxian Republic · Infantry.* 1 **Sphinxian Instructrix** (leader) + 9 **Sphinxian Adepts**: the Adepts bare-chested in ankle-length purple skirts, the Instructrix in a purple robe, all with a backpack (the Psionic Amplifier). *Taking the first steps of psionic mastery these students of The Violet Temple are led by a master to apply their training to the republic's foes.*
+
+| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon |
+|---|---|---|---|---|---|---|
+| Sphinxian Instructrix | 5 | 0 | **100%** | 10 m (sprint 20 m) | Biological, Psionic | Psionic Amplifier |
+| Sphinxian Adept (×9) | 5 | 0 | **100%** | 10 m (sprint 20 m) | Biological, Psionic | Psionic Amplifier |
+
+- **Psionic Amplifier:** Damage 5, Shots 1, **Penetration X** (full damage whatever the armor), +0% accuracy, Range **10 m**, **Psi Weapon**.
+- **Psi Weapon** (weapon keyword): **the target of the volley must be Biological**. It has no effect on (and soldiers don't aim it at) machines; a volley at a unit with no Biological soldiers is refused.
+- Infantry (an army can take more than one).
+
+#### Sphinxian Rifle Cohort
+
+*Sphinxian Republic · Infantry.* 1 **Sphinxian Matron** (leader) + 9 **Sphinxian Riflemaidens**: Sphinxians in royal purple armor (the faction's colour); the Matron wears a gold crest. *Even without training a Sphinxian's psionic powers are deadly when used to power equipment such as their standard-issue gauss rifles.*
+
+| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon |
+|---|---|---|---|---|---|---|
+| Sphinxian Matron | 5 | 1 | 75% | 10 m (sprint 20 m) | Biological, Psionic | Gauss Rifle |
+| Sphinxian Riflemaiden (×9) | 5 | 1 | 75% | 10 m (sprint 20 m) | Biological, Psionic | Gauss Rifle |
+
+- **Gauss Rifle:** Damage 2, Shots 1, **Penetration 4**, +0% accuracy, Range 20 m, no keywords: 3 damage (150%) to anything with Armor 3 or less, the full 2 to Armor 4 tanks, 1 to the Stinger's Armor 5.
+- Infantry (an army can take more than one).
+
+#### Sphinxian Weaver
+
+*Sphinxian Republic · Specialist.* One soldier: a lone Sphinxian in white robes (they stay white whatever the faction's colour), with the amplifier backpack. *Sphinxian psionics can be used to mend wounds and project barriers to shield allies.*
+
+| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon | Abilities |
+|---|---|---|---|---|---|---|---|
+| Sphinxian Weaver | 5 | 0 | **100%** | 10 m (sprint 20 m) | Biological, Psionic | Psionic Amplifier | Psionic Revitalize (active), Psionic Shell (active) |
+
+- **Psionic Amplifier:** as the Adept Cohort's (Damage 5, Penetration X, 10 m, Psi Weapon: Biological targets only).
+- **Psionic Revitalize** (active, once a turn): choose a **friendly Biological soldier within 25 m** (the Weaver herself too). They **restore 5 health**, not above their starting health. The dead can't be healed. A soldier at full health, or one who isn't Biological, can't be chosen: the error sound plays, nothing happens, and the ability isn't used up, so the player can pick another target or do something else.
+- **Psionic Shell** (active, once a turn): choose a **friendly unit within 25 m** (measured to its closest soldier; her own too). Every soldier in it gains **Psionic Shell: +1 Armor Level**, until the start of the Weaver's next turn. Shielded soldiers are surrounded by **purple sparkles** until it wears off.
+- A Specialist (an army can take more than one).
+
+#### Sphinxian Distruptrix
+
+*Sphinxian Republic · Specialist.* One soldier: a lone Sphinxian in a purple robe (the faction's colour) with a blindfold, the amplifier backpack, and glowing purple blades extending from both wrists. *The Apex of Sphinxian psionics the Distruptrix is capable of incredible feats of psionic power and will not hesitate to use them.*
+
+| Soldier | Health | Armor | Accuracy | Move | Keywords | Weapons | Abilities |
+|---|---|---|---|---|---|---|---|
+| Sphinxian Distruptrix | 5 | 0 | **100%** | 10 m (sprint 20 m) | Biological, Psionic | Psionic Amplifier, Psionic Blades | Psionic Shock, Psionic Disruption, Psionic Warp (all active) |
+
+- **Psionic Amplifier:** as the Adept Cohort's (Damage 5, Penetration X, 10 m, Psi Weapon).
+- **Psionic Blades:** Damage 5, **Shots 2**, **Penetration X**, +0% accuracy, Range 2 m, **Melee**, **Psi Weapon**. Used instead of the amplifier when an enemy is within 2 m (close range).
+- **Psionic Shock** (active, once a turn): an **aimed attack on one enemy Biological soldier within 15 m**: **15 damage that can't be mitigated** (Penetration X, so armor doesn't matter, and the **Unmitigated** keyword: damage reduction doesn't apply either). It rolls to hit like a shot, with her 100% accuracy and the usual modifiers, and needs line of sight (not in full cover). Machines can't be chosen.
+- **Psionic Disruption** (active, once a turn): choose an **enemy unit within 15 m** (measured to its closest soldier) with Biological soldiers. **Each Biological soldier takes 3 damage** (Penetration X; no hit roll, no line of sight needed, like Firestorm), and those still standing are **Psionically Disrupted: −50% accuracy** until the start of her next turn (so through the enemy's turn).
+- **Psionic Warp** (active, once a turn): choose **any unit within 15 m** (measured to its closest soldier): friend or foe, her own too. Then click **any spot on the battlefield**: the whole unit is moved there at once, **keeping its formation**, with its leader on the spot. Every soldier must have somewhere to stand, inside the battlefield and clear of other soldiers; otherwise the spot is refused (the error sound plays) and the player can pick another. It isn't a move: the warped unit's own move and action this turn aren't affected. A unit aboard a transport, or a transport carrying one, can't be warped.
+- A Specialist (an army can take more than one).
+
 ### Starting kit
 
 Each unit is a Unit template (Data/Units) made of Soldier templates (Data/Soldiers). Kept from the original Eldoria:
@@ -651,6 +719,10 @@ Effects: **no effect** (the attack does nothing — no damage, no bonus effects)
 
 #### Keyword categories
 
+- **Psionic** (soldier, Trait): innately psionic; every Sphinxian has it. No effect on its own yet; other rules can check for it.
+- **Psionically Disrupted** (soldier, Status): from a Sphinxian Distruptrix's Psionic Disruption: **−50% accuracy** until the start of the Distruptrix's next turn.
+- **Unmitigated** (weapon, Trait): the attack's damage can't be mitigated: **damage reduction doesn't apply** (e.g. Combat Stimulants). Psionic Shock has it.
+- **Psionic Shell** (soldier, Status): from a Sphinxian Weaver's Psionic Shell: **+1 Armor Level** until the start of the Weaver's next turn; the soldier sparkles purple while it lasts.
 - **Cavalry** (soldier, Trait): mounted (e.g. on motorcycles): **this unit cannot sprint**, like a Mechanical one. The Beasthunter Cavalry have it.
 - **Swarm** (soldier, Trait): **expands the unit's cohesion radius to 10 m** (normally 5 m). If the unit's leader has it, the rest of the unit may end a move up to 10 m from the leader; the green cohesion ring and the gather order use 10 m. The Kobold Militia and the Rask Rifle Team have it.
 - **Unique** (soldier, Trait): **only one of this unit may appear in an army list** (see Army lists). The Fist of Mars, Master Sergeant Jakoby and Crown Princess X'tara have it.
@@ -661,7 +733,7 @@ Effects: **no effect** (the attack does nothing — no damage, no bonus effects)
 - **Heavy** (soldier, Trait): a heavy war machine, e.g. the Stinger Heavy Robot. No effect on its own yet; other rules can check for it.
 - **Natural** (weapon, Trait): a natural weapon such as claws or teeth, which **can't be disabled by Disarm**. *Disarm isn't in the game yet, so for now it has no effect.*
 
-Keywords are marked **Trait** (what a soldier or ability is: Biological, Robotic, Officer, Solo, Sniper Precision, Spell, Large, Heavy, Jump Pack, Hover, Transport, Natural, Swarm) or **Status** (a temporary state: Moved, In half-cover, In full cover, Led from the front, Chromashift).
+Keywords are marked **Trait** (what a soldier or ability is: Biological, Robotic, Officer, Solo, Sniper Precision, Spell, Large, Heavy, Jump Pack, Hover, Transport, Natural, Swarm) or **Status** (a temporary state: Moved, In half-cover, In full cover, Led from the front, Psionically Guided, Psionic Shell, Psionically Disrupted, Chromashift).
 
 - Some traits **do nothing on their own**: **Officer** and **Solo** only matter because other weapons and abilities check for them (e.g. something that only affects Officers, or has no effect on Solo soldiers) — done with keyword interactions such as *"if the target has / lacks Officer → …"*.
 

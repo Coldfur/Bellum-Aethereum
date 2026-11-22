@@ -1,8 +1,8 @@
 # Ground Invasion
 
-> **Three factions, all playable:** the International Space Force of Humanity
+> **Four factions, all playable:** the International Space Force of Humanity
 > (Field Commander, Master Sergeant Jakoby, Marshal Command Tank, ISF Rifle Squad, Heavy Weapons Team, Mortar Team, Sagittarius MBT, Olympian Mech, ISF Ranger, ISF Boarding Team, ISF Combat Engineer, ISF Combat Medic, Fist of Mars, Workhorse Transport), the Imperial Army of The Draconis Imperialis (Dragon
-> Hierarch, Crown Princess X'tara, Dragonborn Exemplar, Dragonborn Squad, Kobold Militia, Dragonborn Skymaster Squad, Tyrant Hover-tank, Kobold Mechanist, Kobold Heartstrike Spear Team, Headtakers, Feral Kobolds, Kobold Zealot) and the Most Holy Army of The Rask Divine Collective (Rask Ultima, Rask Rifle Team, Stinger Heavy Robot, Intimidator Medium Robot, Rask Blackhand, Rask Redhand, Rask Reliquary, Beasthunter Cavalry). Every game system is here (army lists and factions, movement,
+> Hierarch, Crown Princess X'tara, Dragonborn Exemplar, Dragonborn Squad, Kobold Militia, Dragonborn Skymaster Squad, Tyrant Hover-tank, Kobold Mechanist, Kobold Heartstrike Spear Team, Headtakers, Feral Kobolds, Kobold Zealot) and the Most Holy Army of The Rask Divine Collective (Rask Ultima, Rask Rifle Team, Stinger Heavy Robot, Intimidator Medium Robot, Rask Blackhand, Rask Redhand, Rask Reliquary, Beasthunter Cavalry) and the Sphinxian Republic (Sphinxian Lady of War, Sphinxian Adept Cohort, Sphinxian Rifle Cohort, Sphinxian Weaver, Sphinxian Distruptrix). Every game system is here (army lists and factions, movement,
 > terrain and cover, shooting, keywords, abilities, the AI, multiplayer, the seven maps and the menus). The weapons,
 > abilities, keywords and placeholder soldier models are kept as a starting kit for new units.
 
@@ -172,7 +172,7 @@ At a glance:
 | **International Space Force of Humanity** | Humanity (Free Nations Alliance) | grey (#aaaaaa) | navy over steel grey, a silver-rimmed shield bearing Terra in orbit under the Alliance star (humanity, the Shield Bearer) |
 | **Imperial Army of The Draconis Imperialis** | Dragons, Dragonborn and Kobolds | imperial crimson | crimson with a gold border, black dragon wings spread around a gold crown and lozenge |
 | **Most Holy Army of The Rask Divine Collective** | Rask (Alliance associate) | ochre/bronze | ochre with a brown hoist of three diamonds, a radiant halo around a gear, hammer and chisel (God the Craftsman) |
-| **Sphinxian Republic** | Sphinxians (Free Nations Alliance) | psionic violet | violet with a gold hoist, a green cat's eye ringed by psionic waves (no units yet) |
+| **Sphinxian Republic** | Sphinxians (Free Nations Alliance) | psionic violet | violet with a gold hoist, a green cat's eye ringed by psionic waves |
 
 A **faction** (Data/Factions) has a name, a colour, a flag, the units it can take and optional weapon changes. The three are
 created by **Ground Invasion > Rebuild Unit Catalog** (`SquadBuilder.FactionNames`), which keeps any edits made to them in the
@@ -208,6 +208,11 @@ threads to the brain caste's eye).
 | **Rask Redhand** | Most Holy Army of The Rask Divine Collective | Specialist | Rask Redhand (the Rask Ultima's stats with Armor 1 and no Officer; Solntse Laser Rifle; a Medkit as standard) |
 | **Rask Reliquary** | Most Holy Army of The Rask Divine Collective | Specialist | Rask Reliquary (a shrine on tracks: Health 10, Armor 2, Move 20; Mechanical, Large; no weapon; Sanctifying Presence: other friendly Biological soldiers within 20 m get +2 damage and +20% accuracy; Supply Cost 120, the formula + 100) |
 | **Beasthunter Cavalry** | Most Holy Army of The Rask Divine Collective | Specialist | Rask Superior Rider + 2 Rask Riders on motorcycles (the Rask Rifleman's stats but Move 40 m and Cavalry: can't sprint; wrist-mounted Mag-grenade Launcher: Damage 5, Penetration 5, 20 m) |
+| **Sphinxian Lady of War** | Sphinxian Republic | Commander | Sphinxian Lady of War (a lone Sphinxian in armor with a pistol: Health 5, Armor 1, Accuracy 75%, Move 10; Biological, Psionic; Gauss Pistol: Damage 1, Penetration 4, 15 m; Aura of Command: Lead from the front by another name; Psionic Guidance: a friendly unit within 25 m makes its next volley this turn with every shot hitting) |
+| **Sphinxian Adept Cohort** | Sphinxian Republic | Infantry | Sphinxian Instructrix + 9 Sphinxian Adepts (Health 5, Armor 0, Accuracy 100%, Move 10; Biological, Psionic; Psionic Amplifier: Damage 5, Penetration X, 10 m, Psi Weapon: only Biological targets) |
+| **Sphinxian Rifle Cohort** | Sphinxian Republic | Infantry | Sphinxian Matron + 9 Sphinxian Riflemaidens in royal purple armor (Health 5, Armor 1, Accuracy 75%, Move 10; Biological, Psionic; Gauss Rifle: Damage 2, Penetration 4, 20 m) |
+| **Sphinxian Weaver** | Sphinxian Republic | Specialist | Sphinxian Weaver (a lone Sphinxian in white robes: Health 5, Armor 0, Accuracy 100%, Move 10; Biological, Psionic; Psionic Amplifier; Psionic Revitalize: a friendly Biological soldier within 25 m, herself too, restores 5 health; Psionic Shell: a friendly unit within 25 m gets +1 Armor Level until her next turn, sparkling purple) |
+| **Sphinxian Distruptrix** | Sphinxian Republic | Specialist | Sphinxian Distruptrix (a lone blindfolded Sphinxian in a purple robe with glowing wrist blades: Health 5, Armor 0, Accuracy 100%, Move 10; Biological, Psionic; Psionic Amplifier; Psionic Blades: Damage 5, Shots 2, Penetration X, 2 m, Melee, Psi Weapon; Psionic Shock: aimed, 15 unmitigated damage to an enemy Biological soldier within 15 m; Psionic Disruption: 3 damage to each Biological soldier of an enemy unit within 15 m and −50% accuracy until her next turn; Psionic Warp: any unit within 15 m, friend or foe, moved to any valid spot) |
 | **Rask Rifle Team** | Most Holy Army of The Rask Divine Collective | Infantry | Rask Superior + 19 Rask Riflemen (the Kobold Militiaman's stats with Armor 1 and 75% accuracy; Solntse Laser Rifles: the Rask name for the Assault Rifle, Damage 6) |
 | **Intimidator Medium Robot** | Most Holy Army of The Rask Divine Collective | Heavy Support | Intimidator Medium Robot (a gorilla-like four-legged robot: Health 10, Armor 3, Accuracy 75%, Move 30; Mechanical, Robotic, Large; Stabilizers; Twin Intimidator Machine Guns: the Machine Gun with 10 shots, one on each shoulder) |
 | **Stinger Heavy Robot** | Most Holy Army of The Rask Divine Collective | Heavy Support | Stinger Heavy Robot (a six-legged beetle robot: Health 25, Armor 5, Accuracy 75%, Move 30; Mechanical, Heavy, Robotic, Large; Stabilizers; Plasma Mortar: an area attack once a turn, a 2.5 m blast up to 50 m away with the Mortar Launcher's stats) |
@@ -260,7 +265,7 @@ Assets/_Project/
 Docs/Rules.md     the rules
 ```
 
-**Editor menu (Ground Invasion):** Build Boxed in, Build Open Season, Build Ft Solstice, Build Polar Nonsense, Build Leisure Cruise, Build Desert Surprise, Build Untamed, Build Alliance Models (the Skael and Sphinxian soldier models, not used by any unit yet), Build Main Menu, Build Cube Room, Rebuild Unit Catalog, Build Game (Windows).
+**Editor menu (Ground Invasion):** Build Boxed in, Build Open Season, Build Ft Solstice, Build Polar Nonsense, Build Leisure Cruise, Build Desert Surprise, Build Untamed, Build Alliance Models (the Skael and Sphinxian soldier models; the Sphinxian one is the base of the Republic's soldiers), Build Main Menu, Build Cube Room, Rebuild Unit Catalog, Build Game (Windows).
 `SquadBuilder` keeps the keyword library and the unit catalog (Resources/UnitCatalog) in step with the assets in Data.
 
 **Tests** build their units from test-made ScriptableObjects (`Tests/PlayMode/TestArmies.cs`: stand-ins for an infantry
@@ -300,9 +305,10 @@ GroundInvasion.exe -batchmode -nographics -mpSmoke join -logFile join.log
 
 ## Status
 
-Three factions are playable (the ISF, the Draconis
-Imperialis and the Rask). **In progress: a fourth, the Sphinxian Republic**: frail soldiers carrying powerful weapons,
-who manipulate the flow of battle with psionic abilities. The faction and its flag are in; its roster is being designed. Every faction now has a dedicated anti-tank unit (the ISF's Rocket Launcher and tanks, the Draconis' Kobold Heartstrike
+Four factions are playable (the ISF, the Draconis
+Imperialis, the Rask and the Sphinxian Republic). **In progress: the Sphinxian Republic**: frail soldiers carrying powerful
+weapons, who manipulate the flow of battle with psionic abilities. So far it has the Sphinxian Lady of War (its Commander),
+the Sphinxian Adept Cohort, the Sphinxian Rifle Cohort, the Sphinxian Weaver and the Sphinxian Distruptrix. Every faction now has a dedicated anti-tank unit (the ISF's Rocket Launcher and tanks, the Draconis' Kobold Heartstrike
 Spear Team, the Rask's Beasthunter Cavalry). **Planned: the fourth faction, The Chrome Techno-democracy** (on hold: its models are too complex for placeholder
 models, so it waits until an artist is contracted). Every Chrome unit is
 unique and purpose built, with no shared soldier template; they share a common look of smooth lines and insectoid shapes,

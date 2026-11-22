@@ -23,5 +23,6 @@ MonoBehaviour:
   grantsNearby: {fileID: 11400000, guid: b97acd89e47dbf9409a4cc27cd9604f6, type: 2}
   grantRadius: 5
   grantsWhenBetween: 1
+  wearsOffAfterAttack: 0
   sparkles: 0
   sparkleColor: {r: 1, g: 0.82, b: 0.25, a: 1}

@@ -149,7 +149,50 @@ namespace Eldoria.Rules
             if (living.Min(s => Measure.Between(user, s)) > ability.range + Epsilon) return $"Out of range ({ability.range:0} m)";
             if (ability.IsUnitAttack && ability.targetMustHave != null && !living.Any(s => s.HasKeyword(ability.targetMustHave.displayName)))
                 return $"{targetUnit.DisplayName} has no {ability.targetMustHave.displayName} soldiers";
+            if (ability.IsWarp)
+            {
+                if (targetUnit.IsEmbarked) return $"{targetUnit.DisplayName} is aboard a transport";
+                if (targetUnit.Passenger != null) return $"{targetUnit.DisplayName} is carrying a unit";
+                if (!targetPoint.HasValue) return WarpChooseSpot;
+                WarpPlacements(targetUnit, targetPoint.Value, out var whyNot);
+                return whyNot;
+            }
             return null;
+        }
+
+        /// <summary>What <see cref="WhyCannotUse"/> says for a warp given a valid unit but no spot yet.</summary>
+        public const string WarpChooseSpot = "Choose a spot to move it to";
+
+        /// <summary>
+        /// Where each living soldier of a unit would stand if warped to a spot: the whole unit shifted so its leader stands on
+        /// the spot, keeping its formation, each soldier on the ground (or whatever it can stand on) there. Null, with a
+        /// reason, if any soldier would have nowhere to stand, be outside the battlefield or overlap another soldier.
+        /// </summary>
+        public static Dictionary<Soldier, Vector3> WarpPlacements(Unit unit, Vector3 point, out string reason)
+        {
+            reason = null;
+            var living = unit.LivingSoldiers.ToList();
+            var anchor = unit.Leader != null && unit.Leader.IsAlive ? unit.Leader : living.FirstOrDefault();
+            if (anchor == null) { reason = "Choose a unit"; return null; }
+            var shift = point - anchor.Position;
+            shift.y = 0f;
+            var measurer = Terrain.BattlefieldNavigation.Measurer ?? StraightLineMeasurer.Instance;
+            // Everyone else stays put; the warped soldiers are checked against them and each other.
+            var positions = Object.FindObjectsByType<Soldier>(FindObjectsInactive.Exclude, FindObjectsSortMode.None)
+                .Where(s => s.IsAlive && s.Unit != unit && (s.Unit == null || !s.Unit.IsEmbarked))
+                .ToDictionary(s => s, s => s.Position);
+            var placed = new Dictionary<Soldier, Vector3>();
+            foreach (var s in living.OrderBy(s => s == anchor ? 0 : 1))
+            {
+                var want = s.Position + shift;
+                if (!measurer.TryGetStandPoint(want, s.Radius, s.Height, out var stand, out var why))
+                { reason = $"Not a valid location: {s.name} {why?.ToLowerInvariant() ?? "has nowhere to stand"}"; return null; }
+                if (!MovementRules.IsInsideBattlefield(stand, s.Radius)) { reason = "Not a valid location: outside the battlefield"; return null; }
+                if (!MovementRules.IsSpaceFree(s, stand, positions)) { reason = "Not a valid location: the space is occupied"; return null; }
+                positions[s] = stand;
+                placed[s] = stand;
+            }
+            return placed;
         }
 
         /// <summary>The keyword that makes a soldier a transport (it gives Embark and Disembark).</summary>
@@ -237,9 +280,36 @@ namespace Eldoria.Rules
                 if (ability.IsAreaAttack) AreaAttack(user, ability, targetPoint.Value, result);
             }
             else if (ability.IsAimedAttack)
+            {
                 AimedAttack(user, ability, targetSoldier, result);
+                KeywordRules.SpendAfterAttack(user.Unit);   // e.g. Psionically Guided: spent on this attack
+            }
             else if (ability.IsUnitAttack)
+            {
                 UnitAttack(user, ability, targetUnit, result);
+                KeywordRules.SpendAfterAttack(user.Unit);
+                // A unit attack can also leave a status on those it hit and who survived (e.g. Psionic Disruption).
+                if (ability.grantsKeyword != null)
+                    foreach (var s in targetUnit.LivingSoldiers)
+                    {
+                        if (ability.targetMustHave != null && !s.HasKeyword(ability.targetMustHave.displayName)) continue;
+                        s.GainKeyword(ability.grantsKeyword, ability.grantUntilNextTurn ? Turns.NextTurnOf(user) : 0);
+                        result.Log.Add($"{user.name}'s {ability.displayName}: {s.name} gains {ability.grantsKeyword.displayName}.");
+                    }
+            }
+            else if (ability.IsWarp)
+            {
+                var placements = WarpPlacements(targetUnit, targetPoint.Value, out _);
+                foreach (var kv in placements)
+                {
+                    kv.Key.WalkingTo = null;
+                    kv.Key.transform.position = kv.Value;
+                }
+                result.TargetUnit = targetUnit;
+                result.Point = targetPoint;
+                result.Log.Add($"{user.name}'s {ability.displayName} moves {targetUnit.DisplayName} to the chosen spot.");
+                Terrain.NearbyKeywords.RefreshAll();
+            }
             else
             {
                 var affected = ability.targets == AbilityTarget.Soldier

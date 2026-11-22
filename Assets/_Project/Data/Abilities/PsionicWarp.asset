@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d19a61d1a0328e040abadba0dd86f72a, type: 3}
+  m_Name: PsionicWarp
+  m_EditorClassIdentifier: Eldoria::Eldoria.Units.Ability
+  displayName: Psionic Warp
+  description: 'Active. Choose any unit within 15 m (measured to its closest soldier),
+    friend or foe, her own too, then any spot on the battlefield: the whole unit
+    is moved there at once, keeping its formation. Every soldier must have somewhere
+    to stand, inside the battlefield and clear of other soldiers. It isn''t a move:
+    the warped unit''s own move and action aren''t affected.'
+  kind: 1
+  keywords: []
+  affects: 2
+  includeSelf: 1
+  grantsNearby: {fileID: 0}
+  radius: 15
+  auraMustHave: {fileID: 0}
+  targets: 1
+  range: 15
+  targetMustHave: {fileID: 0}
+  heal: 0
+  temporaryHealth: 0
+  temporaryHealthUntilNextTurn: 0
+  grantsKeyword: {fileID: 0}
+  grantUntilNextTurn: 1
+  usesPerTurn: 1
+  usesPerBattle: 0
+  areaRadius: 2.5
+  areaWeapon: {fileID: 0}
+  castSound: {fileID: 0}
+  detonatesUser: 0
+  attackWeapon: {fileID: 0}
+  nullifiesKeyword: {fileID: 0}
+  warpsTarget: 1
+  transport: 0

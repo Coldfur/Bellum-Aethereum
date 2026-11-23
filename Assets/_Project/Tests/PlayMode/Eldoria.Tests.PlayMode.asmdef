@@ -3,6 +3,7 @@
     "rootNamespace": "Eldoria.Tests",
     "references": [
         "Eldoria",
+        "Unity.InputSystem",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],

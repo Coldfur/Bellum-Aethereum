@@ -185,6 +185,8 @@ namespace Eldoria.Rules
             foreach (var s in living.OrderBy(s => s == anchor ? 0 : 1))
             {
                 var want = s.Position + shift;
+                // Off the edge of the map first, so the player is told that rather than "nothing to stand on".
+                if (!MovementRules.IsInsideBattlefield(want, s.Radius)) { reason = "Not a valid location: outside the battlefield"; return null; }
                 if (!measurer.TryGetStandPoint(want, s.Radius, s.Height, out var stand, out var why))
                 { reason = $"Not a valid location: {s.name} {why?.ToLowerInvariant() ?? "has nowhere to stand"}"; return null; }
                 if (!MovementRules.IsInsideBattlefield(stand, s.Radius)) { reason = "Not a valid location: outside the battlefield"; return null; }

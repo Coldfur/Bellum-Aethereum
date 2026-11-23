@@ -350,16 +350,16 @@ namespace Eldoria.Tests
         {
             var catalog = UnitCatalog.Load();
             UnitTemplate Real(string name) => catalog.Available.Single(u => u.displayName == name);
-            var ultima = Real("Rask Ultima");          // 12
-            var rifles = Real("Rask Rifle Team");      // 220
+            var ultima = Real("Rask Ultima");
+            var rifles = Real("Rask Rifle Team");      // 250
             Assert.That(ArmyRules.SupplyCap, Is.EqualTo(750));
-            var army = new List<UnitTemplate> { ultima, rifles, rifles, rifles };   // 672
-            Assert.That(ArmyRules.SupplyOf(army), Is.EqualTo(ultima.supplyCost + 3 * rifles.supplyCost));
+            var army = new List<UnitTemplate> { ultima, rifles, rifles };
+            Assert.That(ArmyRules.SupplyOf(army), Is.EqualTo(ultima.supplyCost + 2 * rifles.supplyCost));
             Assert.That(ArmyRules.IsValid(army), Is.True, "under the cap");
             Assert.That(ArmyRules.WhyCannotAdd(army, rifles), Does.Contain("Over the Supply Cap"));
             Assert.That(ArmyRules.WhyCannotAdd(army, ultima), Does.Contain("Commander"), "and still one Commander");
             army.Add(rifles);
-            Assert.That(ArmyRules.Problems(army).Single(), Does.Contain($"Over the Supply Cap: {ultima.supplyCost + 4 * rifles.supplyCost} of 750"));
+            Assert.That(ArmyRules.Problems(army).Single(), Does.Contain($"Over the Supply Cap: {ultima.supplyCost + 3 * rifles.supplyCost} of 750"));
         }
 
         [Test]

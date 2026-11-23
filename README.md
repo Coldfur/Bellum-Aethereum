@@ -158,6 +158,8 @@ At a glance:
   an enemy nobody else is aiming at if it can (the closest first), and only doubles up once every target is covered. The dead are removed when the volley ends.
 - **Cover matters.** Half-cover costs the shooter 25% accuracy. A Full-cover object between shooter and target blocks the
   shot entirely.
+- **Armor:** a weapon whose Penetration is 2 or more below the target's armor only does 25% of its damage (at least 1),
+  so small arms can chip at a tank but only just.
 - **Keywords drive the interactions**, such as Biological, Toxic, Incendiary, Deployed, Solo, Spell and Sniper Precision.
 - **Temporary health** can sit on top of a soldier's health ("5/5 +3"): damage takes it first, healing doesn't restore
   it, it doesn't stack, and it lasts until used up or until the user's next turn. Abilities can give it to a soldier or a
@@ -186,7 +188,7 @@ threads to the brain caste's eye).
 
 | Unit | Faction | Role | Made of |
 |---|---|---|---|
-| **Field Commander** | International Space Force of Humanity | Commander | Field Commander (Health 10, Armor 2, Pistol, Lead from the front) |
+| **Field Commander** | International Space Force of Humanity | Commander | Field Commander (Health 10, Armor 2, Pistol, Lead from the front; can take a Target Designator: Target Designation marks an enemy unit in sight at any range, +25% accuracy for friendly units firing at it until the Commander's next turn) |
 | **Marshal Command Tank** | International Space Force of Humanity | Commander | Marshal Command Tank (the Sagittarius MBT's stats plus Officer: Health 20, Armor 4, Move 30; 100mm Cannon; Frag Grenade every turn, thrown up to 50 m; Large; the Sagittarius model with antennae and a satellite dish) |
 | **Master Sergeant Jakoby** | International Space Force of Humanity | Commander | Master Sergeant Jakoby (Unique; the Field Commander's stats without Lead from the front; Shotgun; two Frag Grenades as standard; wears a beret) |
 | **Mortar Team** | International Space Force of Humanity | Heavy Support | ISF Mortar Specialist (Mortar Launcher, Assault Rifle) + ISF Rifleman (Assault Rifle; Anti-infantry Mortar: the Frag Grenade fired up to 50 m); Armor 2 |
@@ -194,7 +196,7 @@ threads to the brain caste's eye).
 | **Olympian Mech** | International Space Force of Humanity | Heavy Support | Olympian Mech (Health 15, Armor 3, Machine Gun, Iron Claw, Stabilizers) |
 | **Workhorse Transport** | International Space Force of Humanity | Transport | Workhorse Transport (a six-wheeled armored truck: Health 10, Armor 3, Move 40; Transport: carries one unit of Biological soldiers; Mechanical; Stabilizers; Machine Gun) |
 | **ISF Boarding Team** | International Space Force of Humanity | Specialist | Boarding Sergeant + 4 Boarding Specialists (the ISF Rifleman's stats; Shotgun; a Combat Shield carried as standard, so Armor 3) |
-| **ISF Ranger** | International Space Force of Humanity | Specialist | ISF Ranger (Armor 1, Accuracy 100%, Sniper Rifle, Anti-Materiel Rifle or Shotgun, Sniper Precision; Chromashift Textiles: −25% to anyone aiming at it) |
+| **ISF Ranger** | International Space Force of Humanity | Specialist | ISF Ranger (Armor 1, Accuracy 100%, Psionic, Sniper Rifle, Anti-Materiel Rifle or Shotgun, Sniper Precision; Chromashift Textiles: −25% to anyone aiming at it) |
 | **ISF Combat Engineer** | International Space Force of Humanity | Specialist | ISF Combat Engineer (the ISF Rifleman's stats; Solo; Assault Rifle; Repair Kit: repairs a friendly Mechanical soldier within 5 m for 10) |
 | **ISF Combat Medic** | International Space Force of Humanity | Specialist | ISF Combat Medic (the ISF Rifleman's stats; Solo; Assault Rifle; Medkit: heals a friendly Biological soldier within 5 m for 5) |
 | **Fist of Mars** | International Space Force of Humanity | Specialist | Fist of Mars (the Sagittarius MBT's stats with Accuracy 125% and Unique: only one per army; the Sagittarius model with a red Symbol of Mars on both sides of the turret) |
@@ -220,7 +222,7 @@ threads to the brain caste's eye).
 | **Dragonborn Exemplar** | Imperial Army of The Draconis Imperialis | Commander | Dragonborn Exemplar (the Dragonborn Footman's stats with double the health, Solo and Officer; Raptor Pistol and Ceremonial Blade, the Draconis Broadsword; Empowering Presence: other friendly soldiers within 15 m get +2 damage) |
 | **Dragonborn Skymaster Squad** | Imperial Army of The Draconis Imperialis | Specialist | Dragonborn Skylord + 4 Dragonborn Skymasters (the Dragonborn Footman's stats with Move 40 and Jump Pack: climbing costs no movement; Twin Raptor Pistols: Damage 4, 2 shots, Penetration 1, 20 m, Pistol) |
 | **Kobold Mechanist** | Imperial Army of The Draconis Imperialis | Specialist | Kobold Mechanist (the Kobold Militiaman's stats with Armor 1 and Solo; Fang Caster; a Repair Kit as standard) |
-| **Kobold Heartstrike Spear Team** | Imperial Army of The Draconis Imperialis | Specialist | Kobold Sergeant + 4 Kobold Riflemen (the Kobold Militiaman's stats; anti-tank mines on rods; Heartstrike Spear: Damage 5, Penetration 6, 30 m) |
+| **Kobold Heartstrike Spear Team** | Imperial Army of The Draconis Imperialis | Specialist | Kobold Sergeant + 4 Kobold Riflemen (the Kobold Militiaman's stats; anti-tank mines on rods; Heartstrike Spear: Damage 2, Penetration 6, 10 m) |
 | **Tyrant Hover-tank** | Imperial Army of The Draconis Imperialis | Heavy Support | Tyrant Hover-tank (a dagger-shaped hover-tank with a Kobold pilot: Health 15, Armor 4, Accuracy 100%, Move 30; Mechanical, Unstable, Large, Hover: terrain can't reduce its movement; Tyrant Railgun: Damage 5, Penetration 7, 50 m, Manual Load) |
 | **Dragonborn Squad** | Imperial Army of The Draconis Imperialis | Infantry | Dragonborn Sergeant + 4 Dragonborn Footmen (Health 10, Armor 2; Dragon Glaive: a 20 m rifle and a 2 m Melee blade) |
 | **ISF Rifle Squad** | International Space Force of Humanity | Infantry | ISF Rifleman Sergeant + 9 ISF Riflemen (Armor 2, Assault Rifles, Frag Grenades, each swappable for a Medkit or Repair Kit) |
@@ -236,7 +238,7 @@ unit): the army builder hides it until one of those Commanders is in the list.
 
 Kept as a starting kit: weapons (Assault Rifle, Pistol, SMG, Machine Gun, Flamethrower, Sniper Rifle, 100mm Cannon,
 Rocket Launcher, Broadsword, Iron Claw, the new Anti-Materiel Rifle: Damage 10, Penetration X, 50 m, Deployed; and the new Mortar Launcher:
-Damage 5, Penetration 3, 50 m, Deployed, Manual Load, Explosive; and the new Shotgun: Damage 10, Penetration 1, 10 m; and the new Plasma Mortar: the Mortar Launcher's stats), equipment (Combat Shield: +1 Armor, carried as standard by the ISF Boarding Team; Frag Grenade: gives the Frag Grenade ability; Medkit: gives the Medkit ability, healing a friendly Biological soldier within 5 m for 5; Repair Kit: gives the Repair Kit ability, repairing a friendly Mechanical soldier within 5 m for 10), with soldier types able to carry equipment as standard, abilities (Frag Grenade, Lead from the front, Divine Healing, Divine Sanctuary,
+Damage 5, Penetration 3, 50 m, Deployed, Manual Load, Explosive; and the new Shotgun: Damage 10, Penetration 1, 10 m; and the new Plasma Mortar: the Mortar Launcher's stats), equipment (Combat Shield: +1 Armor, carried as standard by the ISF Boarding Team; Frag Grenade: gives the Frag Grenade ability; Medkit: gives the Medkit ability, healing a friendly Biological soldier within 5 m for 5; Repair Kit: gives the Repair Kit ability, repairing a friendly Mechanical soldier within 5 m for 10; Target Designator: gives Target Designation, marking an enemy unit in sight at any range so friendly units firing at it get +25% accuracy), with soldier types able to carry equipment as standard, abilities (Frag Grenade, Lead from the front, Divine Healing, Divine Sanctuary,
 Fireball, Firestorm, Rocket Launcher, Iron Claw, Stabilizers), every keyword, and the placeholder soldier models in
 Prefabs/Units.
 

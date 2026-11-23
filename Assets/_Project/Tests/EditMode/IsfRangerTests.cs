@@ -40,7 +40,7 @@ namespace Eldoria.Tests
             var r = Ranger.leader;
             Assert.That(r.displayName, Is.EqualTo("ISF Ranger"));
             Assert.That((r.health, r.armorLevel, r.accuracy, r.movementRange), Is.EqualTo((5, 1, 100, 15f)));
-            Assert.That(r.keywords.Select(k => k.displayName), Is.EqualTo(new[] { "Biological", "Sniper Precision", "Solo" }));
+            Assert.That(r.keywords.Select(k => k.displayName), Is.EqualTo(new[] { "Biological", "Psionic", "Sniper Precision", "Solo" }));
             Assert.That(r.abilities.Select(a => a.displayName), Is.EqualTo(new[] { "Chromashift Textiles" }));
             Assert.That(r.HasOptions, Is.True, "it can swap its rifle");
             Assert.That(r.prefab, Is.Not.Null, "the old Sniper model");

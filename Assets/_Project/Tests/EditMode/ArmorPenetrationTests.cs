@@ -32,12 +32,24 @@ namespace Eldoria.Tests
         [TestCase(0, 2)]
         [TestCase(1, 3)]
         [TestCase(0, 9)]
-        public void TwoOrMoreBelowArmorDealsNothingAndStopsBonusEffects(int pen, int armor)
+        public void TwoOrMoreBelowArmorDealsAQuarterAndStopsBonusEffects(int pen, int armor)
         {
             var o = ArmorPenetration.Resolve(8, pen, armor);
             Assert.That(o.Result, Is.EqualTo(PenetrationResult.Blocked));
-            Assert.That(o.Damage, Is.EqualTo(0));
+            Assert.That(o.Multiplier, Is.EqualTo(0.25f));
+            Assert.That(o.Damage, Is.EqualTo(2), "25% of 8");
             Assert.That(o.BonusEffectsApply, Is.False);
+        }
+
+        [TestCase(1, 1)]
+        [TestCase(3, 1)]
+        [TestCase(4, 1)]
+        [TestCase(5, 1)]
+        [TestCase(10, 2)]
+        public void ABlockedAttackStillDoesAtLeast1Damage(int damage, int expected)
+        {
+            Assert.That(ArmorPenetration.Resolve(damage, 0, 4).Damage, Is.EqualTo(expected));
+            Assert.That(ArmorPenetration.Resolve(0, 0, 4).Damage, Is.EqualTo(0), "no damage stays no damage");
         }
 
         [TestCase(3, 2)]
@@ -74,7 +86,7 @@ namespace Eldoria.Tests
 
             var o = ArmorPenetration.Resolve(6, new Weapon(rifleT), target);
             Assert.That(o.Result, Is.EqualTo(PenetrationResult.Blocked));
-            Assert.That(o.Damage, Is.EqualTo(0));
+            Assert.That(o.Damage, Is.EqualTo(1), "25% of 6, rounded down");
 
             foreach (var c in created) Object.DestroyImmediate(c);
         }

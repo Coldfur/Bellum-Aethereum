@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: HeartstrikeSpear
   m_EditorClassIdentifier: Eldoria::Eldoria.Units.WeaponTemplate
   displayName: Heartstrike Spear
-  baseDamage: 5
+  baseDamage: 2
   shots: 1
   hasPenetration: 1
   penetration: 6
-  range: 30
+  range: 10
   accuracyBonus: 0
   keywords: []

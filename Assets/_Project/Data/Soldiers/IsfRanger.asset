@@ -20,6 +20,7 @@ MonoBehaviour:
   movementRange: 15
   keywords:
   - {fileID: 11400000, guid: c01a98b6c27aa3e43a9643e77709b2b7, type: 2}
+  - {fileID: 11400000, guid: c0bcc261c234a0e4080cb25fbc5b700f, type: 2}
   - {fileID: 11400000, guid: e1424d6bea58765409abd35e1189ad26, type: 2}
   - {fileID: 11400000, guid: 22da05080ef4f7647937e5e7cc999c21, type: 2}
   abilities:

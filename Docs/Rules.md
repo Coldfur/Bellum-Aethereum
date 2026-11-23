@@ -118,14 +118,14 @@ Before a battle, the player chooses the **map** (Boxed in, Open Season, the Sieg
 > **Supply Cost = 3 × Firepower + ½ × Durability + 20 × active abilities + 10 × passive abilities + armor tax**, **rounded to the nearest multiple of 5** (halves up: 112.5 → 115)
 
 - **Firepower:** the damage the unit can expect to do in a turn. Its action is either a **volley** or an **ability**, so it's the higher of:
-  - a volley: every soldier's best weapon (counting weapons the army builder can give them), each worth **Damage × Shots × hit chance × penetration factor**, added up;
+  - a volley: **every weapon each soldier carries** (their own and their standard equipment's), each worth **Damage × Shots × hit chance × penetration factor**, all added up. A soldier with a gun and a melee weapon (e.g. a Dragonborn Footman) counts both. A weapon the army builder can swap counts as the best of its choices;
   - its best ability attack against one target: the ability weapon's Damage × Shots × penetration factor, × the user's hit chance for an aimed attack (area and unit attacks don't roll to hit).
   - **Hit chance:** the soldier's Accuracy (with standard equipment) + the weapon's accuracy bonus, capped at 100%. Weapons use the faction's stats (e.g. the Rask's +2 Damage). No other bonuses (crits, auras, cover).
-  - **Penetration factor:** the weapon's average damage multiplier against Armor 0 to 4 under the penetration rules, so anti-armor weapons count for more than small arms that can't hurt armor:
+  - **Penetration factor:** the weapon's average damage multiplier against Armor 0 to 4 under the penetration rules (a blocked attack still does 25%), so anti-armor weapons count for more than small arms that barely scratch armor:
 
     | Penetration | 0 | 1 | 2 | 3 | 4 | 5+ | X |
     |---|---|---|---|---|---|---|---|
-    | Factor | 0.3 | 0.6 | 0.9 | 1.2 | 1.4 | 1.5 | 1.0 |
+    | Factor | 0.45 | 0.7 | 0.95 | 1.2 | 1.4 | 1.5 | 1.0 |
 - **Durability:** every soldier's Health × (1 + Armor ÷ 4), with standard equipment (e.g. a Combat Shield), added up. It counts at **half weight**: what a unit can do counts for more than how long it lasts.
 - **Abilities:** each different ability in the unit (its soldiers' own, and those their standard equipment and keywords give, e.g. a Transport's Embark and Disembark) counts once, however many soldiers have it. Equipment the army builder can swap in (e.g. a Medkit for a Frag Grenade) doesn't change the cost.
 - **Armor tax**, once per unit, by its best-armored soldier: **+100** for **Armor 4 or higher** (Sagittarius MBT, Marshal Command Tank, Tyrant Hover-tank, Stinger Heavy Robot); **+50** for **Armor 3** (Olympian Mech, Intimidator Medium Robot, ISF Boarding Team, Workhorse Transport). It discourages tank spam without limiting how many tanks an army takes.
@@ -141,13 +141,14 @@ Before a battle, the player chooses the **map** (Boxed in, Open Season, the Sieg
 - **Equipment swaps:** a soldier type can also offer to swap a piece of its **standard equipment** for another (e.g. the ISF Riflemen's *Frag Grenade → Medkit or Repair Kit*). The new item replaces the old one, with everything it gives. Swaps are sent to the other player in multiplayer. A unit can make its equipment swaps **one choice for the whole unit** (every soldier type with that swap takes it together, e.g. the ISF Rifle Squad); otherwise each soldier type chooses for itself.
 - **Equipment** can give **keywords**, **abilities**, **extra weapons** (carried as well, not as the primary) and **stat changes** (Health, Armor Level, Accuracy, Movement; added to the soldier's own). The list shows a short summary of a unit's choices.
 - Choices are kept with your last army, and applied when your army deploys. The AI's armies don't customize.
-- *So far only the ISF Heavy Weapons (Machine Gun → Rocket Launcher or Flamethrower), the ISF Ranger (Sniper Rifle → Anti-Materiel Rifle or Shotgun) and the ISF Rifleman and ISF Rifleman Sergeant (Frag Grenade → Medkit or Repair Kit; in the ISF Rifle Squad, and the Rifleman in the Mortar Team) have options; options are set on each soldier's data (Weapon Options, Equipment Options).*
+- *So far only the ISF Heavy Weapons (Machine Gun → Rocket Launcher or Flamethrower), the ISF Ranger (Sniper Rifle → Anti-Materiel Rifle or Shotgun), the ISF Rifleman and ISF Rifleman Sergeant (Frag Grenade → Medkit or Repair Kit; in the ISF Rifle Squad, and the Rifleman in the Mortar Team) and the Field Commander (a Target Designator) have options; options are set on each soldier's data (Weapon Options, Equipment Options).*
 - **Standard equipment:** a soldier type can also carry equipment **as standard** (Equipment, on the soldier's data), always applied, without any army builder choice. Its stat changes are included in the unit's stats in the army builder.
 - **Equipment in the game** (Data/Equipment):
   - **Combat Shield:** adds **1** to the soldier's Armor Level. Carried as standard by the ISF Boarding Team.
   - **Frag Grenade:** gives the active ability **Frag Grenade** (a 2.5 m blast, thrown as the unit's action; no limit per battle). Carried twice as standard by Master Sergeant Jakoby.
   - **Medkit:** gives the active ability **Medkit**: choose **one friendly Biological soldier within 5 m** (the medic too) and they restore **5 health** (not above their maximum). Like any healing ability, it **can't be used on a soldier at full health**: the game plays the error sound and the unit keeps its action, so you can pick another target. Not a Spell, so it works after sprinting. Carried as standard by the Rask Redhand.
   - **Repair Kit:** gives the active ability **Repair Kit**: choose **one friendly Mechanical soldier within 5 m** (the user too, if Mechanical) and they restore **10 health** (not above their maximum). Like the Medkit, it **can't be used on a soldier at full health** (error sound; the unit keeps its action) and works after sprinting. Carried as standard by the Kobold Mechanist and the Rask Blackhand.
+  - **Target Designator:** gives the active ability **Target Designation**: choose **one enemy unit the soldier can see** (at least one of its soldiers in line of sight), at **any range**. Until the start of the soldier's next turn, its soldiers are **Designated**: **every friendly unit firing at them gets +25% accuracy** (volleys and aimed attacks). It's the soldier's action for the turn, like any ability. The Field Commander can take one in the army builder (**Customize**). The AI uses it when at least two of its other units could fire at the enemy unit it marks.
 - **Duplicate equipment stacks:** each copy a soldier carries counts (stat changes add up). For an ability limited per battle, each copy (and the soldier type's own ability, if it has it) would add that many uses; no ability is limited per battle at the moment.
 
 **The AI's army:** the AI picks a **random faction** (of those that have a Commander, so it can field an army) and builds its own **random valid army** from that faction's units each battle under the same rules, always filling all 6 slots: 1 Commander, then random units.
@@ -167,7 +168,7 @@ Units are listed **by faction**, and within each faction **in the army builder's
 | Field Commander | 10 | 2 | 75% | 10 m | Biological, Officer, Solo | Pistol | Lead from the front |
 
 - **Lead from the front** (passive aura): other friendly soldiers within 15 m gain **Led from the front**, +15% accuracy when attacking. The Field Commander doesn't benefit.
-- The ISF's only Commander so far, and what lets the ISF field an army.
+- **Equipment option:** in the army builder (**Customize**), the Field Commander can take a **Target Designator** (see Equipment): as its action, mark an enemy unit it can see, at any range, so every friendly unit firing at it gets **+25% accuracy** until the Commander's next turn.
 
 #### Marshal Command Tank
 
@@ -322,7 +323,7 @@ Units are listed **by faction**, and within each faction **in the army builder's
 
 | Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon |
 |---|---|---|---|---|---|---|
-| ISF Ranger | 5 | 1 | 100% | 15 m | Biological, Sniper Precision, Solo | Sniper Rifle, *or* Anti-Materiel Rifle, *or* Shotgun |
+| ISF Ranger | 5 | 1 | 100% | 15 m | Biological, Psionic, Sniper Precision, Solo | Sniper Rifle, *or* Anti-Materiel Rifle, *or* Shotgun |
 
 - **Chromashift Textiles** (passive ability): **attacks against the Ranger take −25% accuracy.** It gives the Ranger the **Chromashift** status (a keyword whose effect, when defending, is −25% to the attacker's accuracy), the same way cover works; it adds to any cover penalty, and Indirect fire ignores it like every accuracy modifier. Only the Ranger itself has it, not soldiers near it.
 
@@ -371,7 +372,7 @@ Units are listed **by faction**, and within each faction **in the army builder's
 
 - **Dragon Claw:** Damage 5, Shots 1, Penetration 1, Accuracy Bonus 0, Range **2 m**; **Melee** (usable in close range) and **Natural** (can't be disabled by Disarm).
 - **Footprint:** the model is about 6 m long and 3.6 m tall, but the dragon stands on a circle of **1 m radius** (it needs room for that along its route, like other wide soldiers). Reach is measured between soldiers' centres, so with a 2 m claw it can hit a soldier standing right next to it (1.35 m apart for a person); a wider footprint couldn't reach anyone.
-- Against its Armor 2, Assault Rifles and the Machine Gun (Penetration 1) do half damage, Pistols and SMGs (Penetration 0) do none, and the Rocket Launcher (Penetration 5) does 150%; the Flamethrower (no penetration value) does full damage.
+- Against its Armor 2, Assault Rifles and the Machine Gun (Penetration 1) do half damage, Pistols and SMGs (Penetration 0) only do 25% (at least 1), and the Rocket Launcher (Penetration 5) does 150%; the Flamethrower (no penetration value) does full damage.
 - **Dragonborn Honorguard:** the Dragonborn Footman's stats and Dragon Glaives (see the Dragonborn Squad), but **95% accuracy**.
 - The dragon leads the unit's move; the Honorguard then follow it, ending within 5 m of it (cohesion), however far it went.
 - The Draconis Imperialis's Commander, so every Draconis army has one.
@@ -485,7 +486,7 @@ Units are listed **by faction**, and within each faction **in the army builder's
 | Kobold Sergeant | 5 | 0 | 50% | 20 m (sprint 40 m) | Biological, Swarm | Heartstrike Spear |
 | Kobold Rifleman (×4) | 5 | 0 | 50% | 20 m (sprint 40 m) | Biological, Swarm | Heartstrike Spear |
 
-- **Heartstrike Spear:** Damage 5, Shots 1, **Penetration 6**, +0% accuracy, Range 30 m, no keywords. Penetration 6 is higher than any armor so far, so it does **150% damage (7)** to every tank, the Stinger's Armor 5 included.
+- **Heartstrike Spear:** Damage 2, Shots 1, **Penetration 6**, +0% accuracy, Range **10 m**, no keywords. Penetration 6 is higher than any armor so far, so it does **150% damage (3)** to every tank, the Stinger's Armor 5 included. The team has to get within 10 m.
 - The Kobold Militiaman's stats: no armor and 5 health each, so rifles cut them down; Swarm lets them spread up to 10 m from the Sergeant.
 - A Specialist (an army can take more than one).
 
@@ -699,7 +700,7 @@ Each unit is a Unit template (Data/Units) made of Soldier templates (Data/Soldie
 - **Raptor Pistol** (the Dragonborn Exemplar's): the Twin Raptor Pistols' stats with 1 shot: Damage 4, Shots 1, Penetration 1, +0% accuracy, Range 20 m; Pistol.
 - **Tyrant Railgun** (on the Tyrant Hover-tank): Damage 5, Shots 1, Penetration 7, +0% accuracy, Range 50 m; Manual Load.
 - **Twin Raptor Pistols** (carried by the Dragonborn Skymaster Squad): Damage 4, Shots 2, Penetration 1, +0% accuracy, Range 20 m; Pistol.
-- **Heartstrike Spear** (the Kobold Heartstrike Spear Team's): an anti-tank mine on a rod: Damage 5, Shots 1, Penetration 6, +0% accuracy, Range 30 m, no keywords.
+- **Heartstrike Spear** (the Kobold Heartstrike Spear Team's): an anti-tank mine on a rod: Damage 2, Shots 1, Penetration 6, +0% accuracy, Range 10 m, no keywords.
 - **Shotgun** (an option for the ISF Ranger): Damage 10, Shots 1, Penetration 1, +0% accuracy, Range 10 m, no keywords.
 - **Anti-Materiel Rifle** (an option for the ISF Ranger): the Sniper Rifle's stats but **Damage 10**, **no penetration value** and **no accuracy bonus**: Damage 10, Shots 1, Penetration X (full damage whatever the armor), +0% accuracy, Range 50 m, **Deployed**.
 - **Abilities** (Data/Abilities): Sanctifying Presence (aura: +2 damage and +20% accuracy to Biological soldiers within 20 m), Empowering Presence (aura: +2 damage), Medkit (heals a friendly Biological soldier within 5 m for 5), Repair Kit (repairs a friendly Mechanical soldier within 5 m for 10), Frag Grenade (no limit per battle), a tank's Frag Grenade (the same, kept as its own ability) and the Mortar Team's Frag Grenade (the same, but 50 m), Lead from the front (aura), Divine Healing and Divine Sanctuary (spells), Fireball and Firestorm (spells), Rocket Launcher (aimed attack), Iron Claw (aimed strike), Stabilizers (passive).
@@ -722,6 +723,7 @@ Effects: **no effect** (the attack does nothing — no damage, no bonus effects)
 - **Psionic** (soldier, Trait): innately psionic; every Sphinxian has it. No effect on its own yet; other rules can check for it.
 - **Psionically Disrupted** (soldier, Status): from a Sphinxian Distruptrix's Psionic Disruption: **−50% accuracy** until the start of the Distruptrix's next turn.
 - **Unmitigated** (weapon, Trait): the attack's damage can't be mitigated: **damage reduction doesn't apply** (e.g. Combat Stimulants). Psionic Shock has it.
+- **Designated** (soldier, Status): marked by a Target Designator's Target Designation: **attacks against this soldier get +25% accuracy** until the start of the designating soldier's next turn.
 - **Psionic Shell** (soldier, Status): from a Sphinxian Weaver's Psionic Shell: **+1 Armor Level** until the start of the Weaver's next turn; the soldier sparkles purple while it lasts.
 - **Cavalry** (soldier, Trait): mounted (e.g. on motorcycles): **this unit cannot sprint**, like a Mechanical one. The Beasthunter Cavalry have it.
 - **Swarm** (soldier, Trait): **expands the unit's cohesion radius to 10 m** (normally 5 m). If the unit's leader has it, the rest of the unit may end a move up to 10 m from the leader; the green cohesion ring and the gather order use 10 m. The Kobold Militia and the Rask Rifle Team have it.
@@ -733,7 +735,7 @@ Effects: **no effect** (the attack does nothing — no damage, no bonus effects)
 - **Heavy** (soldier, Trait): a heavy war machine, e.g. the Stinger Heavy Robot. No effect on its own yet; other rules can check for it.
 - **Natural** (weapon, Trait): a natural weapon such as claws or teeth, which **can't be disabled by Disarm**. *Disarm isn't in the game yet, so for now it has no effect.*
 
-Keywords are marked **Trait** (what a soldier or ability is: Biological, Robotic, Officer, Solo, Sniper Precision, Spell, Large, Heavy, Jump Pack, Hover, Transport, Natural, Swarm) or **Status** (a temporary state: Moved, In half-cover, In full cover, Led from the front, Psionically Guided, Psionic Shell, Psionically Disrupted, Chromashift).
+Keywords are marked **Trait** (what a soldier or ability is: Biological, Robotic, Officer, Solo, Sniper Precision, Spell, Large, Heavy, Jump Pack, Hover, Transport, Natural, Swarm) or **Status** (a temporary state: Moved, In half-cover, In full cover, Led from the front, Psionically Guided, Psionic Shell, Psionically Disrupted, Designated, Chromashift).
 
 - Some traits **do nothing on their own**: **Officer** and **Solo** only matter because other weapons and abilities check for them (e.g. something that only affects Officers, or has no effect on Solo soldiers) — done with keyword interactions such as *"if the target has / lacks Officer → …"*.
 
@@ -876,6 +878,7 @@ A battle started from the menu (or a multiplayer lobby) begins with a **deployme
 ## Turns and the AI opponent — *implemented*
 
 - **Turn order:** the **player** activates their units, then presses **End turn**; then the **AI** activates all of its units; then the player's next turn starts.
+- **Your-turn bell:** a bell rings when **your** turn starts, not the opponent's: against the AI, at the start of each turn; in multiplayer, each player hears it when their own part of the turn starts (the north player when the south player ends their turn).
 - **Rounds of play:** a **round** starts at the start of the turn of the player who moves **first** (against the AI, the player; in multiplayer, the south player), and lasts through the other player's turn. So round 1 is the first player's first turn followed by the second player's first turn; round 2 starts when the first player's second turn does. The HUD shows the round number ("Round 3"). Each player has one turn per round.
 - **Concede:** the HUD has a **Concede** button (no hotkey), on either side's turn. It asks first (**Concede the battle?** with **Concede** and **Keep playing**; no hotkeys); confirming ends the battle at once in the other side's favour (**Defeat. You conceded.**). In multiplayer the other player is told and sees **Victory! The enemy conceded.**
 - **End turn asks first** if any of the player's units **haven't moved yet** this turn (not destroyed, and not the selected unit once it has finished its move): a box lists them, with **End turn (N or Enter)** and **Keep playing (Esc)**. If every unit has moved, the turn ends straight away. Running out of time on the turn timer doesn't ask.
@@ -1043,10 +1046,11 @@ When shooting, the weapon's **Penetration** is compared with the target's **Armo
 | Higher (by any amount) | 150% | Apply |
 | Equal | 100% | Apply |
 | 1 lower | 50% | Apply |
-| 2 or more lower | 0% | **Do not apply** |
+| 2 or more lower | 25%, **at least 1** | **Do not apply** |
 | **No penetration value** (not a number, or none listed) | **100%, regardless of armor** | Apply |
 
-- Fractions are **rounded down** (50% of 5 = 2; 150% of 5 = 7).
+- Fractions are **rounded down** (50% of 5 = 2; 150% of 5 = 7; 25% of 10 = 2).
+- An attack the armor blocks (2 or more lower) still does **25% of its damage, never less than 1** (unless its damage was already 0): small arms can chip at a tank, but only just. Its bonus effects (keywords, a **crit**) don't apply.
 
 ### Accuracy — *implemented*
 
@@ -1080,9 +1084,9 @@ A miss can never crit.
 3. **Damage reduction:** keywords with the *damage reduction* effect (usually when defending; an ability can give one) take their amount off the damage from step 2, **not below 0**. Several add together. The Headtakers' **Combat Stimulants** give damage reduction 1; the Feral Kobolds' **Adrenal Implant**, 2.
 4. **Crit:** adds a bonus equal to **100% of the damage from step 3**.
 
-Example: 6 damage, penetration beats armor → 9, crit → +9 = **18**. If armor blocks the attack (0 damage), a crit adds nothing. With a damage reduction of 2: 9 − 2 = 7, crit → +7 = **14**.
+Example: 6 damage, penetration beats armor → 9, crit → +9 = **18**. If armor blocks the attack (25%: 1 damage), a crit adds nothing. With a damage reduction of 2: 9 − 2 = 7, crit → +7 = **14**.
 
-Damage reduction applies to every kind of attack: volleys, aimed abilities (e.g. the Rocket Launcher), unit attacks and blasts (grenades, mortars, explosions). It counts for **no wasted volleys**: a soldier won't shoot a target whose armor plus damage reduction would stop the shot completely.
+Damage reduction applies to every kind of attack: volleys, aimed abilities (e.g. the Rocket Launcher), unit attacks and blasts (grenades, mortars, explosions). It counts for **no wasted volleys**: a soldier won't shoot a target whose damage reduction would stop the shot completely (armor alone never does: a blocked attack still does at least 1).
 
 ### Temporary health — *implemented (no unit uses it yet)*
 
@@ -1131,7 +1135,7 @@ Under normal circumstances, shooting follows this order:
 3. The player **declares** the unit will shoot.
 4. The player **selects an enemy unit**.
 5. **Line of sight:** the attacking unit must be able to see the defending unit (at least one attacking soldier can see at least one defending soldier). Any **objects in the lines of sight** are noted.
-   **No wasted volleys:** if none of the unit's soldiers could hurt any soldier of the enemy unit (their armor would stop every shot), the order is refused with a message (*"…'s armor would stop every shot … can make"*) and the unit's action isn't spent. The AI doesn't pick such targets either.
+   **No wasted volleys:** if none of the unit's soldiers could hurt any soldier of the enemy unit (e.g. damage reduction would soak every shot; armor alone can't, since a blocked attack still does at least 1), the order is refused with a message (*"…'s armor would stop every shot … can make"*) and the unit's action isn't spent. The AI doesn't pick such targets either.
 
 **Shots:** every weapon has a **Shots** value: in a volley, a soldier shoots that many times. **Every shot runs through steps 6–13**, including picking a target afresh. The volley is resolved in **rounds**: first, everyone whose weapon has **Shots 1 or more** fires one shot (steps 6–13 for all of them); then everyone with **Shots 2 or more** fires a shot; then **3 or more**; and so on, until no one has shots left.
 - Each round's picks are made after the previous round has been resolved, so soldiers **killed in an earlier round aren't picked again** (they stay on the battlefield until the volley ends, as usual). If no valid target is left, the soldier doesn't take that shot.
@@ -1140,9 +1144,9 @@ Under normal circumstances, shooting follows this order:
 - "When targeted" triggers still fire **only once per volley**, however many shots pick the soldier.
 - Every weapon has **Shots 1**, except the **Flamethrower (3)** and the **Machine Gun (5)**.
 6. **Targets:** the attacking soldiers pick one at a time, and **spread their fire**: each picks a valid target (one they can target) that **no other soldier of their unit is aiming at yet**. If every valid target is already taken, they pick one that **only 1** soldier is aiming at; if there's none, one with **2**, and so on. Among equally-aimed-at targets they pick the **closest**. So several soldiers only share a target once every valid target has someone on it. If the target has keywords **triggered by being targeted**, shooting pauses, the trigger is resolved, and shooting resumes (so its effects apply to that attack).
-7. **Prevented?** If keywords prevent the attack (e.g. a **Toxic** weapon against a target without **Biological**), or **the target's armor would stop it completely** (penetration against armor leaves no damage, e.g. an Assault Rifle, penetration 1, against Armor 4: see Penetration vs armor), the soldier **goes back to step 6** with the next soldier in that order, and repeats steps 6–7 through **every enemy soldier** it can shoot until it finds a valid target. If there is none, it **doesn't shoot this turn**. The target picked at the end of step 7 is final.
+7. **Prevented?** If keywords prevent the attack (e.g. a **Toxic** weapon against a target without **Biological**), or **the attack would do no damage at all** (e.g. damage reduction soaking it; armor alone never stops an attack completely: see Penetration vs armor), the soldier **goes back to step 6** with the next soldier in that order, and repeats steps 6–7 through **every enemy soldier** it can shoot until it finds a valid target. If there is none, it **doesn't shoot this turn**. The target picked at the end of step 7 is final.
 8. **Damage** is calculated: Base Damage − keyword penalties (not below 0) + keyword bonuses.
-9. **Armor penetration** modifies that damage (×1.5 / ×1 / ×0.5 / ×0, rounded down).
+9. **Armor penetration** modifies that damage (×1.5 / ×1 / ×0.5 / ×0.25 but at least 1, rounded down).
 10. **Accuracy** is calculated, then the **hit roll**.
 11. **Crit roll** if accuracy is over 100%: a crit adds 100% of the post-penetration damage. Otherwise skipped.
 12. **Damage is applied.** At 0 Health a soldier dies (and leadership passes on if they led the unit). A soldier who picked a target that has since died **still shoots at it** (the shot does nothing).

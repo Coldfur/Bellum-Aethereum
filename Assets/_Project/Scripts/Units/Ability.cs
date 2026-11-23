@@ -132,6 +132,12 @@ namespace Eldoria.Units
         /// <summary>An attack on every soldier of a unit with a weapon (e.g. the Battle Mage's Firestorm).</summary>
         public bool IsUnitAttack => kind == AbilityKind.Active && targets == AbilityTarget.Unit && attackWeapon != null;
 
+        [Header("Targeting")]
+        [Tooltip("Target: Unit or Soldier. No range limit (the range is ignored).")]
+        public bool unlimitedRange;
+        [Tooltip("Target: Unit. The user must be able to see at least one of the unit's soldiers (as for shooting).")]
+        public bool needsLineOfSight;
+
         [Header("Warp")]
         [Tooltip("Target: Unit. The player then picks a spot: the whole unit is moved there at once, keeping its formation " +
                  "(the leader on the spot). Every soldier must have somewhere to stand, inside the battlefield, clear of others. " +

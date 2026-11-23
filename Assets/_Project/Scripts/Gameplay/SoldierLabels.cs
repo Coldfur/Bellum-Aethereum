@@ -102,7 +102,10 @@ namespace Eldoria.Gameplay
                 string text = $"<color={nameColour}>{shownName}</color>{(roomy ? "  " : " ")}<color={healthColour}>{s.Health}/{s.MaxHealth}</color>" +
                               (s.TemporaryHealth > 0 ? $"<color=#7fe0ff>{TempText(s)}</color>" : "");   // temporary health in light blue
 
-                var rect = new Rect(screen.x - 90f, Screen.height - screen.y - 10f, 180f, 20f);
+                // As wide as the text needs (long names such as "Marshal Command Tank" with their health), never cut off.
+                var size = style.CalcSize(new GUIContent(plain));
+                float width = Mathf.Max(180f, size.x + 12f), height = Mathf.Max(20f, size.y + 2f);
+                var rect = new Rect(screen.x - width / 2f, Screen.height - screen.y - height / 2f, width, height);
                 // A dark offset copy behind the text keeps it readable over any background.
                 var shadow = new Rect(rect.x + 1f, rect.y + 1f, rect.width, rect.height);
                 GUI.Label(shadow, $"<color=#000000cc>{plain}</color>", style);

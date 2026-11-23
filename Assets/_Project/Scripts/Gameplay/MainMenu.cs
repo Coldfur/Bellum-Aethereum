@@ -362,10 +362,19 @@ namespace Eldoria.Gameplay
             var heading = new GUIStyle(titleStyle) { fontSize = 36 };
             GUILayout.Label("CHOOSE A BATTLEFIELD", heading);
             GUILayout.Space(16f);
-            mapScroll = GUILayout.BeginScrollView(mapScroll);
+            mapScroll = GUILayout.BeginScrollView(mapScroll, false, true);
+            // Each button's height is worked out here: the layout would measure the 24 pt title line at the body's 16 pt
+            // and cut off the end of the description. (Room is left for the scroll bar.)
+            float buttonWidth = w - 30f;
+            var titleStyle24 = new GUIStyle(mapButtonStyle) { fontSize = 24, fontStyle = FontStyle.Bold };
+            var pad = mapButtonStyle.padding;
             foreach (var map in Battlefields.All)
             {
-                if (GUILayout.Button($"<size=24><b>{map.Name}</b></size>\n{map.Description}", mapButtonStyle, GUILayout.MinHeight(110f)))
+                float titleHeight = titleStyle24.CalcHeight(new GUIContent(map.Name), buttonWidth) - pad.vertical;
+                float bodyHeight = mapButtonStyle.CalcHeight(new GUIContent(map.Description), buttonWidth) - pad.vertical;
+                float height = Mathf.Max(110f, titleHeight + bodyHeight + pad.vertical + 8f);
+                if (GUILayout.Button($"<size=24><b>{map.Name}</b></size>\n{map.Description}", mapButtonStyle,
+                        GUILayout.Width(buttonWidth), GUILayout.Height(height)))
                     ChooseMap(map);
                 GUILayout.Space(10f);
             }

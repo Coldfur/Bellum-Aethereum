@@ -202,6 +202,8 @@ namespace Eldoria.EditorTools
             EnsureFolder(DataDir, "Units");
             var pistol = AssetDatabase.LoadAssetAtPath<WeaponTemplate>($"{DataDir}/Weapons/Pistol.asset");
             var lead = AssetDatabase.LoadAssetAtPath<Ability>($"{DataDir}/Abilities/LeadFromTheFront.asset");
+            EnsureEquipment();
+            var designator = AssetDatabase.LoadAssetAtPath<Equipment>($"{DataDir}/Equipment/TargetDesignator.asset");
 
             var commander = GetOrCreate<SoldierTemplate>($"{DataDir}/Soldiers/FieldCommander.asset", s =>
             {
@@ -212,6 +214,10 @@ namespace Eldoria.EditorTools
                 s.weapons = new List<WeaponTemplate> { pistol };
                 s.primaryWeapon = pistol;
                 s.prefab = AssetDatabase.LoadAssetAtPath<GameObject>($"{Root}/Prefabs/Units/FieldCommander.prefab");
+            }, s =>
+            {
+                // Added later: the army builder can give the Field Commander a Target Designator (once).
+                if (designator != null && !s.equipmentOptions.Contains(designator)) s.equipmentOptions.Add(designator);
             });
             var unit = GetOrCreate<UnitTemplate>($"{DataDir}/Units/FieldCommander.asset", u =>
             {
@@ -405,7 +411,7 @@ namespace Eldoria.EditorTools
             {
                 s.displayName = "ISF Ranger";
                 s.health = 5; s.armorLevel = 1; s.accuracy = 100; s.movementRange = 15f;
-                s.keywords = new List<Keyword> { keywords["Biological"], keywords["Sniper Precision"], keywords["Solo"] };
+                s.keywords = new List<Keyword> { keywords["Biological"], keywords["Psionic"], keywords["Sniper Precision"], keywords["Solo"] };
                 s.abilities = new List<Ability> { chromashift };
                 s.weapons = new List<WeaponTemplate> { rifle };
                 s.primaryWeapon = rifle;
@@ -413,6 +419,8 @@ namespace Eldoria.EditorTools
                 s.prefab = AssetDatabase.LoadAssetAtPath<GameObject>($"{Root}/Prefabs/Units/Sniper.prefab");
             }, s =>
             {
+                // Added later: the Ranger is Psionic (once).
+                if (!s.keywords.Contains(keywords["Psionic"])) s.keywords.Insert(Mathf.Min(1, s.keywords.Count), keywords["Psionic"]);
                 // Added later: an existing Ranger gets Chromashift Textiles too (once).
                 if (!s.abilities.Contains(chromashift)) s.abilities.Add(chromashift);
                 // Added later: the Shotgun as another choice for the Sniper Rifle (once).
@@ -1346,7 +1354,7 @@ namespace Eldoria.EditorTools
         }
 
         /// <summary>
-        /// Heartstrike Spear: an anti-tank mine on a rod. Damage 5, Shots 1, Penetration 6, +0% accuracy, Range 30 m; no
+        /// Heartstrike Spear: an anti-tank mine on a rod. Damage 2, Shots 1, Penetration 6, +0% accuracy, Range 10 m; no
         /// keywords. Carried by the Kobold Heartstrike Spear Team.
         /// </summary>
         public static WeaponTemplate EnsureHeartstrikeSpear()
@@ -1355,11 +1363,16 @@ namespace Eldoria.EditorTools
             return GetOrCreate<WeaponTemplate>($"{DataDir}/Weapons/HeartstrikeSpear.asset", w =>
             {
                 w.displayName = "Heartstrike Spear";
-                w.baseDamage = 5; w.shots = 1;
+                w.baseDamage = 2; w.shots = 1;
                 w.hasPenetration = true; w.penetration = 6;
                 w.accuracyBonus = 0;
-                w.range = 30f;
+                w.range = 10f;
                 w.keywords = new List<Keyword>();
+            }, w =>
+            {
+                // Changed later: Damage 5 → 2, Range 30 → 10 m (once).
+                if (w.baseDamage == 5) w.baseDamage = 2;
+                if (w.range == 30f) w.range = 10f;
             });
         }
 
@@ -1405,7 +1418,7 @@ namespace Eldoria.EditorTools
                 u.leader = sergeant;
                 u.members = new List<UnitTemplate.Member> { new UnitTemplate.Member { soldier = rifleman, count = 4 } };
                 u.deploymentSpacing = 1.2f;
-            }, u => { if (!u.description.Contains("Specialist")) u.description = HeartstrikeDescription; });
+            }, u => { if (!u.description.Contains("Specialist") || u.description.Contains("30 m")) u.description = HeartstrikeDescription; });
             if (!faction.units.Contains(unit))
             {
                 faction.units.Add(unit);
@@ -1414,7 +1427,7 @@ namespace Eldoria.EditorTools
             return unit;
         }
 
-        private const string HeartstrikeDescription = "An anti-tank squad of kobolds conditioned for suicidal bravery. While this team can clear almost any tank in the galaxy their frail nature makes them vulnerable to any infantry coordinating with armor. Each of the five kobolds carries a Heartstrike Spear (5 damage, penetration 6, 30 m), enough to do 7 damage to any tank, but with 5 health and no armor they fall to rifle fire. A Specialist, so you can field more than one.";
+        private const string HeartstrikeDescription = "An anti-tank squad of kobolds conditioned for suicidal bravery. While this team can clear almost any tank in the galaxy their frail nature makes them vulnerable to any infantry coordinating with armor. Each of the five kobolds carries a Heartstrike Spear (2 damage, penetration 6, 10 m), enough to do 3 damage to any tank, so they must get close; but with 5 health and no armor they fall to rifle fire. A Specialist, so you can field more than one.";
 
         /// <summary>
         /// Kobold Mechanist (Specialist, Draconis Imperialis): 1 Kobold Mechanist with the Kobold Militiaman's stats but Armor 1
@@ -3088,6 +3101,33 @@ namespace Eldoria.EditorTools
                 e.abilities = new List<Ability> { medkit };
             });
 
+            // Target Designator: gives Target Designation. Choose an enemy unit the soldier can see, at any range: until
+            // the start of the soldier's next turn, every friendly unit firing at it gets +25% accuracy.
+            var designated = AssetDatabase.LoadAssetAtPath<Keyword>($"{DataDir}/Keywords/Designated.asset");
+            var designation = GetOrCreate<Ability>($"{DataDir}/Abilities/TargetDesignation.asset", a =>
+            {
+                a.displayName = "Target Designation";
+                a.description = "Active. Choose an enemy unit this soldier can see, at any range: until the start of this soldier's next turn, every friendly unit firing at it gets +25% accuracy.";
+                a.kind = AbilityKind.Active;
+                a.keywords = new List<Keyword>();
+                a.targets = AbilityTarget.Unit;
+                a.affects = AuraAffects.Enemies;
+                a.includeSelf = false;
+                a.range = 0f;
+                a.unlimitedRange = true;
+                a.needsLineOfSight = true;
+                a.grantsKeyword = designated;
+                a.grantUntilNextTurn = true;
+                a.usesPerTurn = 1;
+                a.usesPerBattle = 0;
+            });
+            GetOrCreate<Equipment>($"{DataDir}/Equipment/TargetDesignator.asset", e =>
+            {
+                e.displayName = "Target Designator";
+                e.description = "Gives the soldier the active ability Target Designation: an enemy unit they can see, at any range, is Designated: every friendly unit firing at it gets +25% accuracy until the start of the soldier's next turn.";
+                e.abilities = new List<Ability> { designation };
+            });
+
             // Repair Kit: the Medkit for machines. One friendly Mechanical soldier within 5 m (the user too, if Mechanical)
             // restores 10 health; a soldier at full health is refused (error sound, the action isn't spent).
             var mechanical = AssetDatabase.LoadAssetAtPath<Keyword>($"{DataDir}/Keywords/Mechanical.asset");
@@ -4426,6 +4466,20 @@ namespace Eldoria.EditorTools
                     new KeywordInteraction { role = KeywordRole.WhenAttacking, condition = KeywordCondition.Always, effect = KeywordEffect.AlwaysHits },
                 };
             }, k => k.wearsOffAfterAttack = true);
+            GetOrCreate<Keyword>($"{DataDir}/Keywords/Designated.asset", k =>
+            {
+                k.displayName = "Designated";
+                k.appliesTo = KeywordTarget.Soldier;
+                k.description = "Marked by a Target Designator: attacks against this soldier get +25% accuracy, until the start of the designator's next turn.";
+                k.interactions = new List<KeywordInteraction>
+                {
+                    new KeywordInteraction
+                    {
+                        role = KeywordRole.WhenDefending, party = KeywordParty.Target, condition = KeywordCondition.Always,
+                        effect = KeywordEffect.AccuracyBonus, amount = 25
+                    }
+                };
+            });
             GetOrCreate<Keyword>($"{DataDir}/Keywords/Unmitigated.asset", k =>
             {
                 k.displayName = "Unmitigated";
@@ -4526,7 +4580,7 @@ namespace Eldoria.EditorTools
                 ["Divine Sanctuary"] = KeywordCategory.Status,
                 ["Moved"] = KeywordCategory.Status, ["In half-cover"] = KeywordCategory.Status,
                 ["In full cover"] = KeywordCategory.Status, ["Led from the front"] = KeywordCategory.Status, ["Empowered"] = KeywordCategory.Status, ["Sanctified"] = KeywordCategory.Status, ["Under Imperial Mandate"] = KeywordCategory.Status,
-                ["Chromashift"] = KeywordCategory.Status, ["Stimulated"] = KeywordCategory.Status, ["Adrenalized"] = KeywordCategory.Status, ["Psionically Guided"] = KeywordCategory.Status, ["Psionic Shell"] = KeywordCategory.Status, ["Psionically Disrupted"] = KeywordCategory.Status, ["Unmitigated"] = KeywordCategory.Trait,
+                ["Chromashift"] = KeywordCategory.Status, ["Stimulated"] = KeywordCategory.Status, ["Adrenalized"] = KeywordCategory.Status, ["Psionically Guided"] = KeywordCategory.Status, ["Psionic Shell"] = KeywordCategory.Status, ["Psionically Disrupted"] = KeywordCategory.Status, ["Designated"] = KeywordCategory.Status, ["Unmitigated"] = KeywordCategory.Trait,
             };
             foreach (var guid in AssetDatabase.FindAssets("t:Keyword", new[] { $"{DataDir}/Keywords" }))
             {

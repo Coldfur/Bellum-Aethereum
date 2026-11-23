@@ -191,8 +191,8 @@ namespace Eldoria.Tests
             blessed.GainKeyword(sanctuary, Turns.NextTurn);
 
             var r = ActiveAbilities.Use(squad.Leader, frag, targetPoint: spot);
-            Assert.That(blessed.Health, Is.EqualTo(5), "armor 2 vs penetration 0: blocked");
-            Assert.That(r.AreaHits.Single().damage, Is.EqualTo(0));
+            Assert.That(blessed.Health, Is.EqualTo(4), "armor 2 vs penetration 0: blocked, so 25% (at least 1)");
+            Assert.That(r.AreaHits.Single().damage, Is.EqualTo(1));
         }
 
         [Test]

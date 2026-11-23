@@ -35,7 +35,7 @@ namespace Eldoria.Tests
         public void ACritCantGetThroughArmorThatBlocksTheAttack()
         {
             var d = Damage.Resolve(10, penetration: 0, armorLevel: 3, crit: true);
-            Assert.That(d.Total, Is.EqualTo(0));
+            Assert.That(d.Total, Is.EqualTo(2), "25% of 10, and no crit bonus");
             Assert.That(d.BonusEffectsApply, Is.False);
         }
     }

@@ -63,7 +63,7 @@ namespace Eldoria.Tests
         public void ANumericPenetrationOf0IsStillComparedWithArmor()
         {
             Assert.That(ArmorPenetration.Resolve(4, 0, 1).Damage, Is.EqualTo(2), "0 is a value: 1 below armor → 50%");
-            Assert.That(ArmorPenetration.Resolve(4, 0, 2).Damage, Is.EqualTo(0));
+            Assert.That(ArmorPenetration.Resolve(4, 0, 2).Damage, Is.EqualTo(1), "2 below: 25% of 4");
         }
 
         [Test]

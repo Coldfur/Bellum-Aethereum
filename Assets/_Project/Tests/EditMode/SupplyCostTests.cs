@@ -40,9 +40,10 @@ namespace Eldoria.Tests
         [Test]
         public void PenetrationFactorsAverageTheRulesOverArmor0To4()
         {
-            Assert.That(SupplyCost.PenetrationFactor(0), Is.EqualTo(0.3).Within(1e-6));
-            Assert.That(SupplyCost.PenetrationFactor(1), Is.EqualTo(0.6).Within(1e-6));
-            Assert.That(SupplyCost.PenetrationFactor(2), Is.EqualTo(0.9).Within(1e-6));
+            // A blocked attack (2 or more below the armor) still does 25%.
+            Assert.That(SupplyCost.PenetrationFactor(0), Is.EqualTo(0.45).Within(1e-6));
+            Assert.That(SupplyCost.PenetrationFactor(1), Is.EqualTo(0.7).Within(1e-6));
+            Assert.That(SupplyCost.PenetrationFactor(2), Is.EqualTo(0.95).Within(1e-6));
             Assert.That(SupplyCost.PenetrationFactor(3), Is.EqualTo(1.2).Within(1e-6));
             Assert.That(SupplyCost.PenetrationFactor(4), Is.EqualTo(1.4).Within(1e-6));
             Assert.That(SupplyCost.PenetrationFactor(5), Is.EqualTo(1.5).Within(1e-6));
@@ -63,20 +64,22 @@ namespace Eldoria.Tests
         [Test]
         public void TheIsfRifleSquad()
         {
-            // Firepower: 10 Assault Rifles × (4 damage × 75% × 0.6 for Penetration 1) = 18 (the grenade: 5 × 0.3 = 1.5).
-            // Durability: 10 × 5 health × 1.5 (Armor 2) = 75. Cost: 3 × 18 + ½ × 75 + the Frag Grenade 20 = 111.5 → 110.
+            // Firepower: every weapon carried counts. 10 Assault Rifles × (4 damage × 75% × 0.7 for Penetration 1) = 21, plus
+            // the Sergeant's Pistol (2 × 75% × 0.45 = 0.675): 21.675. Durability: 10 × 5 health × 1.5 (Armor 2) = 75.
+            // Cost: 3 × 21.675 + ½ × 75 + the Frag Grenade 20 = 122.525 → 125.
             var p = Parts("ISF Rifle Squad");
-            Assert.That(p.Firepower, Is.EqualTo(18).Within(1e-6));
+            Assert.That(p.Firepower, Is.EqualTo(21.675).Within(1e-6));
             Assert.That(p.Durability, Is.EqualTo(75).Within(1e-6));
-            Assert.That((p.ActiveAbilities, p.PassiveAbilities, p.ArmorTax, p.Total), Is.EqualTo((1, 0, 0, 110)));
+            Assert.That((p.ActiveAbilities, p.PassiveAbilities, p.ArmorTax, p.Total), Is.EqualTo((1, 0, 0, 125)));
         }
 
         [Test]
         public void TheFieldCommander()
         {
-            // Pistol: 2 × 75% × 0.3 = 0.45; 10 health × 1.5 = 15; Lead from the front (passive). 1.35 + 7.5 + 10 = 18.85 → 20.
+            // Pistol: 2 × 75% × 0.45 = 0.675; 10 health × 1.5 = 15; Lead from the front (passive). 2.025 + 7.5 + 10 = 19.525 → 20.
+            // (The Target Designator is an army builder option, so it doesn't change the cost.)
             var p = Parts("Field Commander");
-            Assert.That(p.Firepower, Is.EqualTo(0.45).Within(1e-6));
+            Assert.That(p.Firepower, Is.EqualTo(0.675).Within(1e-6));
             Assert.That(p.Total, Is.EqualTo(20));
         }
 
@@ -94,32 +97,49 @@ namespace Eldoria.Tests
         [Test]
         public void TheRaskRifleTeamAt75PercentAccuracy()
         {
-            // 20 Solntse Laser Rifles × (6 × 75% × 0.6) = 54; 20 × 5 health × 1.25 (Armor 1) = 125. 162 + 62.5 = 224.5 → 225.
+            // 20 Solntse Laser Rifles × (6 × 75% × 0.7) = 63; 20 × 5 health × 1.25 (Armor 1) = 125. 189 + 62.5 = 251.5 → 250.
             var p = Parts("Rask Rifle Team");
-            Assert.That(p.Firepower, Is.EqualTo(54).Within(1e-6));
+            Assert.That(p.Firepower, Is.EqualTo(63).Within(1e-6));
             Assert.That(p.Durability, Is.EqualTo(125).Within(1e-6));
-            Assert.That(p.Total, Is.EqualTo(225));
+            Assert.That(p.Total, Is.EqualTo(250));
         }
 
         [Test]
         public void TheKoboldMilitia()
         {
-            // 20 Fang Casters × (4 × 50% × 0.6) = 24; 20 × 5 health (Armor 0) = 100. 72 + 50 = 122 → 120.
+            // 20 Fang Casters × (4 × 50% × 0.7) = 28; 20 × 5 health (Armor 0) = 100. 84 + 50 = 134 → 135.
             var p = Parts("Kobold Militia");
-            Assert.That(p.Firepower, Is.EqualTo(24).Within(1e-6));
+            Assert.That(p.Firepower, Is.EqualTo(28).Within(1e-6));
             Assert.That(p.Durability, Is.EqualTo(100).Within(1e-6));
-            Assert.That(p.Total, Is.EqualTo(120));
+            Assert.That(p.Total, Is.EqualTo(135));
         }
 
         [Test]
         public void TheHeavyWeaponsTeamCountsItsBestWeaponOption()
         {
             // The Flamethrower option (10 × 3 shots × 75% × 1 for Penetration X = 22.5) beats the Machine Gun (5 × 5 × 75% ×
-            // 0.6 = 11.25) and the Rocket Launcher (5 × 75% × 1.5 = 5.625). With the Sergeant's Pistol (0.45) and 3 Assault
-            // Rifles (5.4): 28.35. Durability 25 × 1.5 = 37.5. 85.05 + 18.75 = 103.8 → 105.
+            // 0.7 = 13.125) and the Rocket Launcher (5 × 75% × 1.5 = 5.625). Every weapon carried counts: the Sergeant's
+            // Pistol (2 × 75% × 0.45 = 0.675) and 3 Riflemen with an Assault Rifle (2.1) and a Pistol (0.675) each (8.325):
+            // 31.5. Durability 25 × 1.5 = 37.5. 94.5 + 18.75 = 113.25 → 115.
             var p = Parts("Heavy Weapons Team");
-            Assert.That(p.Firepower, Is.EqualTo(28.35).Within(1e-6));
-            Assert.That(p.Total, Is.EqualTo(105));
+            Assert.That(p.Firepower, Is.EqualTo(31.5).Within(1e-6));
+            Assert.That(p.Total, Is.EqualTo(115));
+        }
+
+        [Test]
+        public void EveryWeaponASoldierCarriesCounts()
+        {
+            // A soldier with a gun and a melee weapon counts both: a Dragonborn Footman's ranged weapon and blade add up.
+            var catalog = UnitCatalog.Load();
+            var squad = catalog.Available.Single(u => u.displayName == "Dragonborn Squad");
+            var footman = squad.Roster().Last();
+            Assert.That(footman.weapons.Count, Is.GreaterThan(1), "shoots and fights in melee");
+            var faction = catalog.Factions.First(f => f.Has(squad));
+            double each = footman.weapons.Sum(w => SupplyCost.WeaponValue(footman, w, faction));
+            double best = footman.weapons.Max(w => SupplyCost.WeaponValue(footman, w, faction));
+            Assert.That(each, Is.GreaterThan(best));
+            double expected = squad.Roster().Sum(s => s.weapons.Sum(w => SupplyCost.WeaponValue(s, w, faction)));
+            Assert.That(Parts("Dragonborn Squad").Firepower, Is.EqualTo(expected).Within(1e-6));
         }
 
         [Test]

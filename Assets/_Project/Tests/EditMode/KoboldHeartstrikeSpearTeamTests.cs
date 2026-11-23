@@ -55,7 +55,7 @@ namespace Eldoria.Tests
         public void TheHeartstrikeSpearHasTheGivenStats()
         {
             var spear = Team.leader.PrimaryWeapon;
-            Assert.That((spear.baseDamage, spear.shots, spear.PenetrationValue, spear.accuracyBonus, spear.range), Is.EqualTo((5, 1, (int?)6, 0, 30f)));
+            Assert.That((spear.baseDamage, spear.shots, spear.PenetrationValue, spear.accuracyBonus, spear.range), Is.EqualTo((2, 1, (int?)6, 0, 10f)));
             Assert.That(spear.keywords, Is.Empty);
         }
 
@@ -67,7 +67,7 @@ namespace Eldoria.Tests
             foreach (var tank in new[] { "Sagittarius MBT", "Marshal Command Tank", "Stinger Heavy Robot", "Tyrant Hover-tank" })
             {
                 int armor = UnitNamed(tank).leader.armorLevel;
-                Assert.That(ArmorPenetration.Resolve(spear.baseDamage, spear.PenetrationValue, armor).Damage, Is.EqualTo(7), tank);
+                Assert.That(ArmorPenetration.Resolve(spear.baseDamage, spear.PenetrationValue, armor).Damage, Is.EqualTo(3), tank);   // 150% of 2
             }
             var kobold = Team.leader;
             Assert.That((kobold.health, kobold.armorLevel), Is.EqualTo((5, 0)), "frail: rifles hurt them fully");

@@ -29,5 +29,8 @@ MonoBehaviour:
   primaryWeapon: {fileID: 11400000, guid: 91a661bd5ba10cb459f504ddde841782, type: 2}
   radius: 0.35
   height: 1.8
+  equipment: []
   weaponOptions: []
-  equipmentOptions: []
+  equipmentSwaps: []
+  equipmentOptions:
+  - {fileID: 11400000, guid: 62a3ec946adc6b14eac29e536837310c, type: 2}

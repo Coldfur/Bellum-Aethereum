@@ -25,7 +25,7 @@ MonoBehaviour:
   leader: {fileID: 11400000, guid: f7659299c77ca9543a59752811c53323, type: 2}
   members: []
   equipmentSwapsForWholeUnit: 0
-  supplyCost: 170
+  supplyCost: 180
   supplyCostAdjustment: 0
   onlyWithCommanders: []
   deploymentSpacing: 4

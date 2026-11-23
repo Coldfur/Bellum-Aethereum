@@ -192,6 +192,9 @@ namespace Eldoria.AI
             var buff = ChooseUnitBuff(unit);
             if (buff != null) return buff;
 
+            var designation = ChooseDesignation(unit);
+            if (designation != null) return designation;
+
             // A unit that only has Sniper Precision soldiers (e.g. the Sniper) shoots a soldier, not a unit: pick the
             // soldier from every enemy unit, then shoot at their unit.
             if (unit.LivingSoldiers.All(s => s.HasKeyword(UnitShooting.SniperPrecisionKeyword)))
@@ -336,6 +339,40 @@ namespace Eldoria.AI
                     {
                         Kind = AIActionKind.Ability, Ability = ability, User = user, TargetUnit = best,
                         Reason = $"{best.DisplayName} is in sight of {bestSeen} enemy soldier(s)"
+                    };
+            }
+            return null;
+        }
+
+        /// <summary>
+        /// A status put on an enemy unit to help the rest of the army (e.g. Target Designation): the enemy unit, in sight,
+        /// that the most other friendly units could shoot. Only worth it if at least two could; null otherwise.
+        /// </summary>
+        private static AIAction ChooseDesignation(Unit unit)
+        {
+            foreach (var (user, ability) in ActiveAbilities.UnitAbilities(unit))
+            {
+                if (user == null || ability.targets != AbilityTarget.Unit || ability.grantsKeyword == null
+                    || ability.attackWeapon != null || ability.affects != AuraAffects.Enemies) continue;
+                var friends = Object.FindObjectsByType<Unit>(FindObjectsInactive.Exclude, FindObjectsSortMode.None)
+                    .Where(u => u.Side == unit.Side && u != unit && !u.IsDestroyed && !u.IsEmbarked).ToList();
+                Unit best = null;
+                int bestShooters = 1;
+                foreach (var enemy in Object.FindObjectsByType<Unit>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+                {
+                    if (enemy.Side == unit.Side || enemy.IsDestroyed) continue;
+                    if (ActiveAbilities.WhyCannotUse(user, ability, targetUnit: enemy) != null) continue;
+                    var targets = enemy.LivingSoldiers.ToList();
+                    if (targets.All(s => s.HasKeyword(ability.grantsKeyword.displayName))) continue;   // already marked
+                    int shooters = friends.Count(f => f.LivingSoldiers.Any(s =>
+                        s.WeaponFor(null) is Weapon w && targets.Any(t => UnitShooting.IsValidTarget(s, w, t))));
+                    if (shooters > bestShooters) { best = enemy; bestShooters = shooters; }
+                }
+                if (best != null)
+                    return new AIAction
+                    {
+                        Kind = AIActionKind.Ability, Ability = ability, User = user, TargetUnit = best,
+                        Reason = $"{bestShooters} friendly units can fire at {best.DisplayName}"
                     };
             }
             return null;

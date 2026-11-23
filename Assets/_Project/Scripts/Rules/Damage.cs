@@ -48,7 +48,8 @@ namespace Eldoria.Rules
         public static DamageResult Resolve(int finalDamage, int? penetration, int armorLevel, bool crit, int reduction = 0)
         {
             var pen = ArmorPenetration.Resolve(finalDamage, penetration, armorLevel);
-            int critBonus = crit ? DamageResult.Reduce(pen.Damage, reduction) : 0;
+            // A crit is a bonus effect: an attack the armor blocks (25% damage) doesn't get it.
+            int critBonus = crit && pen.BonusEffectsApply ? DamageResult.Reduce(pen.Damage, reduction) : 0;
             return new DamageResult(finalDamage, pen, crit, critBonus, reduction);
         }
 

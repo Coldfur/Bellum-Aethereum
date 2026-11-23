@@ -40,7 +40,7 @@ namespace Eldoria.Tests
             Assert.That(Damage(2), Is.EqualTo(7), "Armor 2 (ISF Riflemen, Dragonborn, Dragon Hierarch): 150%");
             Assert.That(Damage(3), Is.EqualTo(5), "equal: 100%");
             Assert.That(Damage(4), Is.EqualTo(2), "1 lower: 50%");
-            Assert.That(Damage(5), Is.EqualTo(0), "2 or more lower: nothing");
+            Assert.That(Damage(5), Is.EqualTo(1), "2 or more lower: 25%, at least 1");
         }
 
         [Test]

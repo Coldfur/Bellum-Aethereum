@@ -39,5 +39,7 @@ MonoBehaviour:
   detonatesUser: 0
   attackWeapon: {fileID: 0}
   nullifiesKeyword: {fileID: 0}
+  unlimitedRange: 0
+  needsLineOfSight: 0
   warpsTarget: 0
   transport: 0

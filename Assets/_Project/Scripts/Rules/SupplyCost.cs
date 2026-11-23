@@ -15,14 +15,15 @@ namespace Eldoria.Rules
     /// <list type="bullet">
     /// <item><b>Firepower</b>: the damage the unit can expect to do in a turn. Its action is either a volley or an ability,
     /// so it's the higher of:
-    ///   - a volley: for every soldier, their best weapon (counting weapons the army builder can give them) worth
-    ///     Damage × Shots × hit chance × penetration factor, added up;
+    ///   - a volley: for every soldier, every weapon they carry (a weapon the army builder can swap counts as the best of
+    ///     its choices), each worth Damage × Shots × hit chance × penetration factor, all added up (a soldier with a
+    ///     gun and a melee weapon counts both);
     ///   - its best ability attack, against one target: the ability weapon's Damage × Shots × penetration factor, times the
     ///     user's hit chance for an aimed attack (area and unit attacks don't roll to hit).
     ///   Hit chance = the soldier's Accuracy (with standard equipment) + the weapon's accuracy bonus, capped at 100%.
     ///   Weapons use the faction's stats (e.g. the Rask's +2 Damage). No other bonuses (crits, auras, cover).</item>
     /// <item><b>Penetration factor</b>: the weapon's average damage multiplier against Armor 0 to 4 under the penetration
-    /// rules (<see cref="ArmorPenetration"/>): 0.3 for Penetration 0, 0.6 for 1, 0.9 for 2, 1.2 for 3, 1.4 for 4, 1.5 for
+    /// rules (<see cref="ArmorPenetration"/>): 0.45 for Penetration 0, 0.7 for 1, 0.95 for 2, 1.2 for 3, 1.4 for 4, 1.5 for
     /// 5 or more, 1 for X. So anti-armor weapons are worth more than small arms that can't hurt armor.</item>
     /// <item><b>Durability</b>: every soldier's Health × (1 + Armor ÷ 4), with standard equipment, added up. At half weight:
     /// what a unit can do counts for more than how long it lasts.</item>
@@ -118,7 +119,7 @@ namespace Eldoria.Rules
                 int armor = Math.Max(0, s.armorLevel + gear.Sum(e => e.armorLevel));
                 parts.BestArmor = Math.Max(parts.BestArmor, armor);
                 parts.Durability += (s.health + gear.Sum(e => e.health)) * (1 + armor * ArmorDurabilityPerPoint);
-                volley += WeaponsAvailableTo(s, gear).Select(w => WeaponValue(s, w, faction)).DefaultIfEmpty(0).Max();
+                volley += WeaponsCarried(s, gear).Sum(choices => choices.Select(w => WeaponValue(s, w, faction)).DefaultIfEmpty(0).Max());
             }
             parts.ArmorTax = ArmorTaxFor(parts.BestArmor);   // once per unit
 
@@ -141,10 +142,13 @@ namespace Eldoria.Rules
         private static IEnumerable<Equipment> Gear(SoldierTemplate s) =>
             s.equipment != null ? s.equipment.Where(e => e != null) : Enumerable.Empty<Equipment>();
 
-        /// <summary>The soldier's weapons, their standard equipment's, and any they can swap to in the army builder.</summary>
-        private static IEnumerable<WeaponTemplate> WeaponsAvailableTo(SoldierTemplate s, List<Equipment> gear) =>
-            s.weapons.Concat(gear.SelectMany(e => e.weapons))
-                .Concat(s.weaponOptions.Where(o => o != null).SelectMany(o => o.alternatives))
-                .Where(w => w != null).Distinct();
+        /// <summary>
+        /// Every weapon the soldier carries (their own and their standard equipment's), each as its choices: the weapon
+        /// itself plus anything the army builder can swap it for.
+        /// </summary>
+        private static IEnumerable<List<WeaponTemplate>> WeaponsCarried(SoldierTemplate s, List<Equipment> gear) =>
+            s.weapons.Concat(gear.SelectMany(e => e.weapons)).Where(w => w != null).Distinct()
+                .Select(w => new[] { w }.Concat(s.weaponOptions.Where(o => o != null && o.weapon == w).SelectMany(o => o.alternatives))
+                    .Where(x => x != null).Distinct().ToList());
     }
 }

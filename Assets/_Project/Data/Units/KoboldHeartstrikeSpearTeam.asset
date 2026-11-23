@@ -17,15 +17,15 @@ MonoBehaviour:
   description: An anti-tank squad of kobolds conditioned for suicidal bravery. While
     this team can clear almost any tank in the galaxy their frail nature makes them
     vulnerable to any infantry coordinating with armor. Each of the five kobolds
-    carries a Heartstrike Spear (5 damage, penetration 6, 30 m), enough to do 7 damage
-    to any tank, but with 5 health and no armor they fall to rifle fire. A Specialist,
-    so you can field more than one.
+    carries a Heartstrike Spear (2 damage, penetration 6, 10 m), enough to do 3 damage
+    to any tank, so they must get close; but with 5 health and no armor they fall
+    to rifle fire. A Specialist, so you can field more than one.
   leader: {fileID: 11400000, guid: ce471b9e0e599684ea5c544d34e2a909, type: 2}
   members:
   - soldier: {fileID: 11400000, guid: b2803d3db6e95564c85e32a35878da38, type: 2}
     count: 4
   equipmentSwapsForWholeUnit: 0
-  supplyCost: 70
+  supplyCost: 35
   supplyCostAdjustment: 0
   onlyWithCommanders: []
   deploymentSpacing: 1.2

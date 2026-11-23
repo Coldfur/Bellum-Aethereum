@@ -1,4 +1,5 @@
 using Eldoria.Rules;
+using Eldoria.Units;
 using UnityEngine;
 
 namespace Eldoria.Gameplay
@@ -8,7 +9,8 @@ namespace Eldoria.Gameplay
     ///  - Gunshot (Resources/Audio/Gunshot) when a unit finishes a volley in which at least one soldier fired,
     ///    for any unit, player or AI.
     ///  - An ability's cast sound (e.g. the Battle Priest's spells: Hallelujah) when it is used successfully.
-    ///  - A bell when the player's turn starts (Resources/Audio/Bell if present, otherwise a synthesised bell).
+    ///  - A bell when the player's turn starts (Resources/Audio/Bell if present, otherwise a synthesised bell): the turn of
+    ///    the side this computer plays (<see cref="LocalSide"/>), so in multiplayer each player hears it on their own turn.
     ///  - Error sound when an order is refused, e.g. Divine Healing on a soldier at full health
     ///    (Resources/Audio/Error if present, otherwise a short synthesised "denied" buzz).
     /// </summary>
@@ -31,6 +33,9 @@ namespace Eldoria.Gameplay
         public static int CastSoundsPlayed { get; private set; }
         /// <summary>The last ability cast sound played (for tests).</summary>
         public static AudioClip LastCastSound { get; private set; }
+        /// <summary>The side this computer's player commands (set by the battle; the south side unless playing north in multiplayer).</summary>
+        public static Side LocalSide { get; set; } = Side.Player;
+
         /// <summary>How many times the your-turn bell has rung (for tests).</summary>
         public static int BellsPlayed { get; private set; }
         /// <summary>How many times the error sound has been played (for tests).</summary>
@@ -65,7 +70,7 @@ namespace Eldoria.Gameplay
             bellSound = Resources.Load<AudioClip>(BellSoundPath);
             if (bellSound == null) bellSound = SynthesiseBell();
             UnitShooting.VolleyFinished += OnVolleyFinished;
-            Turns.TurnStarted += OnTurnStarted;
+            Turns.SideTurnStarted += OnSideTurnStarted;
             ActiveAbilities.AbilityUsed += OnAbilityUsed;
         }
 
@@ -73,7 +78,7 @@ namespace Eldoria.Gameplay
         {
             UnitShooting.VolleyFinished -= OnVolleyFinished;
             ActiveAbilities.AbilityUsed -= OnAbilityUsed;
-            Turns.TurnStarted -= OnTurnStarted;
+            Turns.SideTurnStarted -= OnSideTurnStarted;
             if (instance == this) instance = null;
         }
 
@@ -92,9 +97,10 @@ namespace Eldoria.Gameplay
             LastCastSound = ability.castSound;
         }
 
-        /// <summary>The player goes first every turn, so a new turn means it's the player's turn: ring the bell.</summary>
-        private void OnTurnStarted(int turn)
+        /// <summary>A side's turn starts: if it's this player's, ring the bell (not for the opponent's or the AI's turn).</summary>
+        private void OnSideTurnStarted(Side side)
         {
+            if (side != LocalSide) return;
             source.PlayOneShot(bellSound, 0.8f);
             BellsPlayed++;
         }

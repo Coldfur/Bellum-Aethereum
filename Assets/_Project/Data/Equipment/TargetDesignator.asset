@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b77744f63fc029947b00810f7702ea43, type: 3}
+  m_Name: TargetDesignator
+  m_EditorClassIdentifier: Eldoria::Eldoria.Units.Equipment
+  displayName: Target Designator
+  description: 'Gives the soldier the active ability Target Designation: an enemy
+    unit they can see, at any range, is Designated: every friendly unit firing at
+    it gets +25% accuracy until the start of the soldier''s next turn.'
+  keywords: []
+  abilities:
+  - {fileID: 11400000, guid: a71cfbbfed4c0904a81619de7ff8a318, type: 2}
+  weapons: []
+  health: 0
+  armorLevel: 0
+  accuracy: 0
+  movement: 0

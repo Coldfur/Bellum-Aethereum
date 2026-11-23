@@ -133,7 +133,7 @@ namespace Eldoria.Rules
                     if (KeywordRules.Evaluate(user, weapon, targetSoldier).NoEffect) return $"{weapon.Name} would have no effect on {targetSoldier.name}";
                     return null;
                 }
-                if (Measure.Between(user, targetSoldier) > ability.range + Epsilon) return $"Out of range ({ability.range:0} m)";
+                if (!ability.unlimitedRange && Measure.Between(user, targetSoldier) > ability.range + Epsilon) return $"Out of range ({ability.range:0} m)";
                 if (ability.targetMustHave != null && !targetSoldier.HasKeyword(ability.targetMustHave.displayName))
                     return $"Target must be {ability.targetMustHave.displayName}";
                 // A purely healing ability (e.g. Divine Healing) would do nothing to a soldier at full health.
@@ -146,7 +146,9 @@ namespace Eldoria.Rules
             var living = targetUnit.LivingSoldiers.ToList();
             if (!SideOk(ability, user, living[0])) return $"{targetUnit.DisplayName} isn't a valid target";
             if (targetUnit == user.Unit && !ability.includeSelf) return "Can't target its own unit";
-            if (living.Min(s => Measure.Between(user, s)) > ability.range + Epsilon) return $"Out of range ({ability.range:0} m)";
+            if (!ability.unlimitedRange && living.Min(s => Measure.Between(user, s)) > ability.range + Epsilon) return $"Out of range ({ability.range:0} m)";
+            if (ability.needsLineOfSight && !living.Any(s => LineOfSight.CanSee(user, s)))
+                return $"{user.name} can't see {targetUnit.DisplayName}";
             if (ability.IsUnitAttack && ability.targetMustHave != null && !living.Any(s => s.HasKeyword(ability.targetMustHave.displayName)))
                 return $"{targetUnit.DisplayName} has no {ability.targetMustHave.displayName} soldiers";
             if (ability.IsWarp)

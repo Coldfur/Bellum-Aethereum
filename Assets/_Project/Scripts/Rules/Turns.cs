@@ -42,6 +42,9 @@ namespace Eldoria.Rules
         /// <summary>Raised after a turn has started and expired keywords have been removed.</summary>
         public static event Action<int> TurnStarted;
 
+        /// <summary>Raised when a side's part of the turn starts (the first side's at the start of each turn, then the other's).</summary>
+        public static event Action<Side> SideTurnStarted;
+
         /// <summary>Starts the next turn (the player's side goes first).</summary>
         public static int StartNextTurn()
         {
@@ -49,6 +52,7 @@ namespace Eldoria.Rules
             ActiveSide = Side.Player;
             BeginPhase(removeDead: true);
             TurnStarted?.Invoke(Current);
+            SideTurnStarted?.Invoke(Side.Player);
             return Current;
         }
 
@@ -60,6 +64,7 @@ namespace Eldoria.Rules
         {
             ActiveSide = side;
             BeginPhase(removeDead: false);
+            SideTurnStarted?.Invoke(side);
         }
 
         private static void BeginPhase(bool removeDead)

@@ -125,17 +125,16 @@ namespace Eldoria.Tests
         // ------------------------------------------------------------------ No wasted volleys
 
         [Test]
-        public void AUnitWontShootATargetItsWeaponsCantHurt()
+        public void SmallArmsStillChipAtHeavyArmor()
         {
+            // Penetration 2 or more below the armor: 25% of the damage, but at least 1. So rifles can always hurt a tank a
+            // little, and a volley at one isn't refused as wasted.
             var rifles = Spawn("ISF Rifle Squad", Side.Player, new Vector3(-10f, 0f, 0f), Isf);
             var tank = Spawn("Tyrant Hover-tank", Side.AI, new Vector3(5f, 0f, 0f), Draconis);
-            var rats = Spawn("Rask Rifle Team", Side.AI, new Vector3(-10f, 0f, 15f), Rask);
             var rifleman = rifles.LivingSoldiers.First();
-            Assert.That(Attack.MaxDamage(rifleman, rifleman.WeaponFor(null), tank.Leader), Is.EqualTo(0), "penetration 1 against Armor 5");
-            Assert.That(UnitShooting.SoldiersAbleToShoot(rifles, tank), Is.EqualTo(0));
-            Assert.That(UnitShooting.ArmorStopsEveryShot(rifles, tank), Is.True, "in range and sight, but armor stops every shot");
-            Assert.That(UnitShooting.SoldiersAbleToShoot(rifles, rats), Is.GreaterThan(0), "lightly armored rats can be hurt");
-            Assert.That(UnitShooting.ArmorStopsEveryShot(rifles, rats), Is.False);
+            Assert.That(Attack.MaxDamage(rifleman, rifleman.WeaponFor(null), tank.Leader), Is.EqualTo(1), "penetration 1 against Armor 5: at least 1");
+            Assert.That(UnitShooting.SoldiersAbleToShoot(rifles, tank), Is.GreaterThan(0));
+            Assert.That(UnitShooting.ArmorStopsEveryShot(rifles, tank), Is.False);
         }
 
         [Test]

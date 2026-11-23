@@ -29,7 +29,7 @@ MonoBehaviour:
   - soldier: {fileID: 11400000, guid: 9d323bbbd7983b1469104574e81ce003, type: 2}
     count: 9
   equipmentSwapsForWholeUnit: 1
-  supplyCost: 110
+  supplyCost: 125
   supplyCostAdjustment: 0
   onlyWithCommanders: []
   deploymentSpacing: 2

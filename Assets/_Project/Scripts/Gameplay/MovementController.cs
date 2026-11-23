@@ -175,6 +175,7 @@ namespace Eldoria.Gameplay
             // Multiplayer: this game's player commands the side the host rolled for them.
             session = MultiplayerSession.Active != null && MultiplayerSession.Active.BattleStarted ? MultiplayerSession.Active : null;
             if (session != null) playerSide = session.LocalSide;
+            CombatAudio.LocalSide = playerSide;   // the your-turn bell rings on this player's turns
             playerUnits.Clear();
             remoteUnits.Clear();
             unitsById.Clear();
@@ -923,7 +924,8 @@ namespace Eldoria.Gameplay
                 foreach (var r in new[] { moveRing, sprintRing, followRing, cursorRing, pathLine }.Concat(cohesionRings)) r.Hide();
                 // (Embark is measured from the transport's hull, so its ring is that much wider.)
                 float ringRadius = abilityMode.range + (abilityMode.transport == TransportAction.Embark ? abilityUser.Radius : 0f);
-                abilityRing.ShowCircle(abilityUser.Position, ringRadius, FollowColor);
+                if (abilityMode.unlimitedRange) abilityRing.Hide();   // anywhere on the battlefield
+                else abilityRing.ShowCircle(abilityUser.Position, ringRadius, FollowColor);
                 // Aiming at the ground: preview the blast area under the cursor (red if out of range).
                 if (abilityMode.IsWarp && warpUnit != null && hasHover)
                 {
@@ -1381,7 +1383,8 @@ namespace Eldoria.Gameplay
                     (abilityMode.IsWarp && warpUnit != null ? $"where to move {warpUnit.DisplayName}"
                         : abilityMode.targets == AbilityTarget.Point ? $"a spot within the green ring ({abilityMode.areaRadius:0.#} m blast)"
                         : $"{(abilityMode.affects == AuraAffects.Enemies ? "an enemy" : abilityMode.affects == AuraAffects.Everyone ? "a" : "a friendly")} " +
-                          $"{(abilityMode.targets == AbilityTarget.Unit ? "unit" : "soldier")} within the green ring") +
+                          $"{(abilityMode.targets == AbilityTarget.Unit ? "unit" : "soldier")}" +
+                          (abilityMode.unlimitedRange ? (abilityMode.needsLineOfSight ? $" {abilityUser.name} can see" : "") : " within the green ring")) +
                     ". Esc to cancel.", title);
 
             if (shootMode)
@@ -1468,7 +1471,7 @@ namespace Eldoria.Gameplay
                 return user.Unit != null && user.Unit.Passenger != null ? $"{ability.displayName} — {user.Unit.Passenger.DisplayName}" : $"{ability.displayName} — nobody aboard";
             if (ability.transport == TransportAction.Embark && user.Unit != null && user.Unit.Passenger != null)
                 return $"{ability.displayName} — carrying {user.Unit.Passenger.DisplayName}";
-            return $"{ability.displayName}{spell} — {ability.range:0.#} m{perBattle}";
+            return $"{ability.displayName}{spell} — {(ability.unlimitedRange ? "unlimited range" : $"{ability.range:0.#} m")}{perBattle}";
         }
 
         /// <summary>Picks an ability to use (the HUD button): the next click chooses its target.</summary>

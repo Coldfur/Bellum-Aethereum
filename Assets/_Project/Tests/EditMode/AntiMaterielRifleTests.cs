@@ -41,8 +41,8 @@ namespace Eldoria.Tests
                 Assert.That(outcome.BonusEffectsApply, Is.True, $"Armor {armor}");
             }
             var sniper = Load("SniperRifle");
-            Assert.That(ArmorPenetration.Resolve(sniper.baseDamage, sniper.PenetrationValue, 4).Damage, Is.EqualTo(0),
-                "the Sniper Rifle (Penetration 1) does nothing to Armor 4");
+            Assert.That(ArmorPenetration.Resolve(sniper.baseDamage, sniper.PenetrationValue, 4).Damage, Is.EqualTo(2),
+                "the Sniper Rifle (Penetration 1) only does 25% to Armor 4");
         }
 
         [Test]

@@ -17,7 +17,7 @@ namespace Eldoria.EditorTools
     /// movement) fill everything but the trails (7 m wide: three from each deployment strip to the central clearing, and
     /// cross trails through two glades on each side), so the fighting is close. Cover on the open ground: an ancient
     /// shrine and boulders (Full-cover), fallen trees and ferns (Half-cover). The shape comes from <see cref="JungleLayout"/>.
-    /// Menu: Ground Invasion > Build Untamed.
+    /// Menu: Bellum Aethereum > Build Untamed.
     /// </summary>
     public static class JungleMapBuilder
     {
@@ -30,7 +30,7 @@ namespace Eldoria.EditorTools
 
         private static Material loam, thicket, canopy, stone, bark, fern, moss;
 
-        [MenuItem("Ground Invasion/Build Untamed")]
+        [MenuItem("Bellum Aethereum/Build Untamed")]
         public static void Build()
         {
             UrbanMapBuilder.PrepareShared();

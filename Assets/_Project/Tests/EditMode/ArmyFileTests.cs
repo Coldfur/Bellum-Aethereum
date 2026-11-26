@@ -22,7 +22,7 @@ namespace Eldoria.Tests
         [SetUp]
         public void SetUp()
         {
-            folder = Path.Combine(Path.GetTempPath(), "GroundInvasionArmyTests_" + System.Guid.NewGuid().ToString("N"));
+            folder = Path.Combine(Path.GetTempPath(), "BellumAethereumArmyTests_" + System.Guid.NewGuid().ToString("N"));
             ArmyFiles.Folder = folder;
 
             plating = ScriptableObject.CreateInstance<Equipment>();

@@ -1,4 +1,4 @@
-# Ground Invasion
+# Bellum Aethereum
 
 > **Four factions, all playable:** the International Space Force of Humanity
 > (Field Commander, Master Sergeant Jakoby, Marshal Command Tank, ISF Rifle Squad, Heavy Weapons Team, Mortar Team, Sagittarius MBT, Olympian Mech, ISF Ranger, ISF Boarding Team, ISF Combat Engineer, ISF Combat Medic, Fist of Mars, Workhorse Transport), the Imperial Army of The Draconis Imperialis (Dragon
@@ -6,7 +6,7 @@
 > terrain and cover, shooting, keywords, abilities, the AI, multiplayer, the seven maps and the menus). The weapons,
 > abilities, keywords and placeholder soldier models are kept as a starting kit for new units.
 
-Ground Invasion is a space opera turn-based strategy game focused on company-level warfare across a variety of
+Bellum Aethereum is a space opera turn-based strategy game focused on company-level warfare across a variety of
 battlefields. Its tone sits between Star Trek and Warhammer 40k. The Free Nations Alliance (humanity, the Skael, the
 Chrome, the Sphinxians, and associates such as the Rask and the Hive) faces Draconis Imperialis, the empire of the
 Dragons and their bred Kobold and Drakkin castes, across an uneasy cease-fire. The setting and its races are
@@ -21,10 +21,10 @@ getting the rules right.
 
 ## Play it
 
-1. Download [`Ground-Invasion-Windows.zip`](Ground-Invasion-Windows.zip) from this repo.
-2. Unzip it anywhere and run `Ground Invasion/GroundInvasion.exe` (Windows 64-bit).
+1. Download [`Bellum-Aethereum-Windows.zip`](Bellum-Aethereum-Windows.zip) from this repo.
+2. Unzip it anywhere and run `Bellum Aethereum/BellumAethereum.exe` (Windows 64-bit).
 
-Or build the game yourself (see **Windows build** below) and run `Builds/GroundInvasion/GroundInvasion.exe`. The main menu has **Play**,
+Or build the game yourself (see **Windows build** below) and run `Builds/BellumAethereum/BellumAethereum.exe`. The main menu has **Play**,
 **Multiplayer**, **Quit**, the turn timer option (off by default, 10 minutes per turn) and the **AI difficulty** (Easy, Normal
 or Hard: each faction has its own battle plan at each difficulty, twelve in all; Easy plans are simple and make mistakes,
 Normal plans build an army for the plan and play soundly, Hard plans add focus fire, firing angles and pressing an advantage).
@@ -36,7 +36,7 @@ After **Play**, you'll:
 3. **Build your army:** units whose Supply Costs add up to no more than 750, with exactly 1 Commander (any other unit can be taken more than once). Units whose soldiers
    have weapon or equipment options can be customized. Then press **Confirm army**. **Save army** keeps the list (units
    and loadouts) in a file under a name of your choice; **Load army** (also on the faction choice) brings a saved one
-   back. Army files live in `%USERPROFILE%\AppData\LocalLow\Ground Invasion\Ground Invasion\Armies` (**Open folder**
+   back. Army files live in `%USERPROFILE%\AppData\LocalLow\Bellum Aethereum\Bellum Aethereum\Armies` (**Open folder**
    in the Load panel opens it) and can be shared: copy one into that folder to load it.
 
 The seven maps:
@@ -84,7 +84,7 @@ Two players can play each other over a network. On the main menu, pick **Multipl
 
 Things to check:
 
-- **Firewall:** the first time you host, Windows asks whether to let Ground Invasion through the firewall. Allow it, at least on
+- **Firewall:** the first time you host, Windows asks whether to let Bellum Aethereum through the firewall. Allow it, at least on
   private networks.
 - **Same network (LAN):** use the address the host's game shows (usually `192.168.x.x` or `10.x.x.x`).
 - **Over the internet:** the host's router must forward **TCP port 7777** to the host's computer, and the other player
@@ -179,7 +179,7 @@ At a glance:
 | **Sphinxian Republic** | Sphinxians (Free Nations Alliance) | psionic violet | violet with a gold hoist, a green cat's eye ringed by psionic waves |
 
 A **faction** (Data/Factions) has a name, a colour, a flag, the units it can take and optional weapon changes. The three are
-created by **Ground Invasion > Rebuild Unit Catalog** (`SquadBuilder.FactionNames`), which keeps any edits made to them in the
+created by **Bellum Aethereum > Rebuild Unit Catalog** (`SquadBuilder.FactionNames`), which keeps any edits made to them in the
 Inspector. Flags are 600 × 400 PNGs in `Textures/Flags`, named after the faction's asset (e.g. `Rask.png`); the rebuild
 assigns one to any faction without a flag, and `FlagTextureImporter` keeps them at their own size. The army builder shows
 each faction's flag (a square of its colour if it has none). Flags for the planned factions are ready too, for when
@@ -231,7 +231,7 @@ threads to the brain caste's eye).
 | **Heavy Weapons Team** | International Space Force of Humanity | Heavy Support | ISF Rifleman Sergeant (Pistol) + 3 ISF Riflemen (Assault Rifles) + ISF Heavy Weapons (Machine Gun, Rocket Launcher or Flamethrower); Armor 2 |
 
 A **unit** (Data/Units) is a leader soldier plus other soldiers; each **soldier** (Data/Soldiers) has stats, keywords,
-weapons, abilities and a model. After adding them, run **Ground Invasion > Rebuild Unit Catalog** so the army builder lists
+weapons, abilities and a model. After adding them, run **Bellum Aethereum > Rebuild Unit Catalog** so the army builder lists
 them (and add each unit to its faction's unit list). They're created in code
 (`SquadBuilder.EnsureFieldCommander`, `EnsureIsfRifleSquad`, `EnsureHeavyWeaponsTeam`, `EnsureIsfRanger`, `EnsureIsfBoardingTeam`, `EnsureMasterSergeantJakoby`, `EnsureMarshalCommandTank`, `EnsureWorkhorseTransport`, `EnsureMortarTeam`, `EnsureSagittariusMbt`, `EnsureOlympianMech`, `EnsureDragonHierarch`,
 `EnsureDrakkinSquad`, `EnsureDrakkinSkymasterSquad`, `EnsureDrakkinExemplar`, `EnsureTyrantHoverTank`, `EnsureKoboldMechanist`, `EnsureKoboldMilitia`, `EnsureRaskUltima`, `EnsureRaskRifleTeam`, `EnsureStingerHeavyRobot`, `EnsureIntimidatorMediumRobot`, `EnsureRaskBlackhand`, `EnsureRaskRedhand`, `EnsureRaskReliquary`; the dragon and Drakkin placeholder models are built from primitives the first time), keeping any Inspector edits. Every unit has a role: Commander, Infantry, Heavy Support,
@@ -269,7 +269,7 @@ Assets/_Project/
 Docs/Rules.md     the rules
 ```
 
-**Editor menu (Ground Invasion):** Build Boxed in, Build Open Season, Build Ft Solstice, Build Polar Nonsense, Build Leisure Cruise, Build Desert Surprise, Build Untamed, Build Alliance Models (the Skael and Sphinxian soldier models; the Sphinxian one is the base of the Republic's soldiers), Build Main Menu, Build Cube Room, Rebuild Unit Catalog, Build Game (Windows).
+**Editor menu (Bellum Aethereum):** Build Boxed in, Build Open Season, Build Ft Solstice, Build Polar Nonsense, Build Leisure Cruise, Build Desert Surprise, Build Untamed, Build Alliance Models (the Skael and Sphinxian soldier models; the Sphinxian one is the base of the Republic's soldiers), Build Main Menu, Build Cube Room, Rebuild Unit Catalog, Build Game (Windows).
 `SquadBuilder` keeps the keyword library and the unit catalog (Resources/UnitCatalog) in step with the assets in Data.
 
 **Tests** build their units from test-made ScriptableObjects (`Tests/PlayMode/TestArmies.cs`: stand-ins for an infantry
@@ -286,13 +286,13 @@ Unity.exe -batchmode -projectPath . -runTests -testPlatform EditMode -testResult
 Unity.exe -batchmode -projectPath . -runTests -testPlatform PlayMode -testResults play.xml
 ```
 
-**Windows build:** use **Ground Invasion > Build Game (Windows)**, or run it in batch mode:
+**Windows build:** use **Bellum Aethereum > Build Game (Windows)**, or run it in batch mode:
 
 ```bash
 Unity.exe -batchmode -quit -projectPath . -executeMethod Eldoria.EditorTools.GameBuilder.BuildWindows
 ```
 
-The game is written to `Builds/GroundInvasion/`. Run `GroundInvasion.exe -smokeTest` to have it build an ISF army, start a battle on the
+The game is written to `Builds/BellumAethereum/`. Run `BellumAethereum.exe -smokeTest` to have it build an ISF army, start a battle on the
 Open Season, play a few AI turns on its own and report whether everything loaded.
 
 To test multiplayer, run two copies on one computer, starting the host first. They connect over `127.0.0.1` and the
@@ -300,11 +300,11 @@ host's map choice reaches the other game; they play three turns against each oth
 the battle after every order:
 
 ```bash
-GroundInvasion.exe -batchmode -nographics -mpSmoke host -logFile host.log
+BellumAethereum.exe -batchmode -nographics -mpSmoke host -logFile host.log
 ```
 
 ```bash
-GroundInvasion.exe -batchmode -nographics -mpSmoke join -logFile join.log
+BellumAethereum.exe -batchmode -nographics -mpSmoke join -logFile join.log
 ```
 
 ## Status
@@ -327,7 +327,7 @@ models attached at equip points** (so a weapon or kit swap in the army builder c
 
 ## Audience and business model
 
-Ground Invasion is aimed at players aged 16 to 40, mostly male, who play strategy games competitively. The pitch to them:
+Bellum Aethereum is aimed at players aged 16 to 40, mostly male, who play strategy games competitively. The pitch to them:
 *"With this game you can play more matches of our strategy game in a night than you could play physically in a year."*
 
 There are three planned revenue streams:

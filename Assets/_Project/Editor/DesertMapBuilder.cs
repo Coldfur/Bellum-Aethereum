@@ -16,7 +16,7 @@ namespace Eldoria.EditorTools
     /// is also at (−x, −z), turned round), for armor and long-range fire. Long sightlines across a nearly bare flat, a few
     /// low dunes for hull-down positions, sparse cover (rock outcrops and wrecks: Full-cover; scrub and cairns:
     /// Half-cover), and the surprise: a dry wadi on each side, a sunken channel from near each deployment strip to the
-    /// centre, out of sight of the flat. The shape comes from <see cref="DesertLayout"/>. Menu: Ground Invasion > Build
+    /// centre, out of sight of the flat. The shape comes from <see cref="DesertLayout"/>. Menu: Bellum Aethereum > Build
     /// Desert Surprise.
     /// </summary>
     public static class DesertMapBuilder
@@ -28,7 +28,7 @@ namespace Eldoria.EditorTools
 
         private static Material sand, rock, wreck, rust, scrub, cairn;
 
-        [MenuItem("Ground Invasion/Build Desert Surprise")]
+        [MenuItem("Bellum Aethereum/Build Desert Surprise")]
         public static void Build()
         {
             UrbanMapBuilder.PrepareShared();

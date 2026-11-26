@@ -8,31 +8,31 @@ using UnityEditor.Build;
 namespace Eldoria.EditorTools
 {
     /// <summary>
-    /// Builds the playable Windows game: Builds/GroundInvasion/GroundInvasion.exe (with its GroundInvasion_Data folder next to it), opening on the
+    /// Builds the playable Windows game: Builds/BellumAethereum/BellumAethereum.exe (with its BellumAethereum_Data folder next to it), opening on the
     /// main menu. Needs no Unity install to run.
-    /// Menu: Ground Invasion > Build Game (Windows), or -executeMethod Eldoria.EditorTools.GameBuilder.BuildWindows
+    /// Menu: Bellum Aethereum > Build Game (Windows), or -executeMethod Eldoria.EditorTools.GameBuilder.BuildWindows
     /// (batchmode exits with code 1 if the build fails).
     /// </summary>
     public static class GameBuilder
     {
-        public const string OutputDir = "Builds/GroundInvasion";
-        public const string ExeName = "GroundInvasion.exe";
+        public const string OutputDir = "Builds/BellumAethereum";
+        public const string ExeName = "BellumAethereum.exe";
 
         /// <summary>Shaders the game loads by name at runtime (so the build must keep them).</summary>
         private static readonly string[] RuntimeShaders = { "Sprites/Default", "Universal Render Pipeline/Unlit" };
 
-        [MenuItem("Ground Invasion/Build Game (Windows)")]
+        [MenuItem("Bellum Aethereum/Build Game (Windows)")]
         public static void BuildWindows()
         {
             ProjectScenes.Apply();
             var scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray();
             if (scenes.Length == 0 || !scenes[0].EndsWith("MainMenu.unity"))
-                Fail("The main menu must be the first scene in the build (run Ground Invasion > Build Main Menu).");
+                Fail("The main menu must be the first scene in the build (run Bellum Aethereum > Build Main Menu).");
 
             EnsureShadersIncluded();
 
-            PlayerSettings.companyName = "Ground Invasion";
-            PlayerSettings.productName = "Ground Invasion";
+            PlayerSettings.companyName = "Bellum Aethereum";
+            PlayerSettings.productName = "Bellum Aethereum";
             PlayerSettings.fullScreenMode = FullScreenMode.Windowed;
             PlayerSettings.defaultScreenWidth = 1600;
             PlayerSettings.defaultScreenHeight = 900;

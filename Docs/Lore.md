@@ -1,4 +1,4 @@
-# Ground Invasion: Setting and Lore
+# Bellum Aethereum: Setting and Lore
 
 A space opera whose tone sits between Star Trek and Warhammer 40k. It replaces the WWII-inspired fantasy setting of the
 original Eldoria. The game rules live in [Rules.md](Rules.md); this document is the setting they serve.

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Eldoria::Eldoria.Units.Keyword
   displayName: Melee
   category: 1
-  description: This weapon can be used when the holder is in close range.
+  description: No accuracy penalty in close range (other weapons take −50% there, unless a Pistol).
   appliesTo: 0
   interactions: []
   triggers: []

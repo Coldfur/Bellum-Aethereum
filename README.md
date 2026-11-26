@@ -25,7 +25,9 @@ getting the rules right.
 2. Unzip it anywhere and run `Ground Invasion/GroundInvasion.exe` (Windows 64-bit).
 
 Or build the game yourself (see **Windows build** below) and run `Builds/GroundInvasion/GroundInvasion.exe`. The main menu has **Play**,
-**Multiplayer**, **Quit** and the turn timer option (off by default, 10 minutes per turn).
+**Multiplayer**, **Quit**, the turn timer option (off by default, 10 minutes per turn) and the **AI difficulty** (Easy, Normal
+or Hard: each faction has its own battle plan at each difficulty, twelve in all; Easy plans are simple and make mistakes,
+Normal plans build an army for the plan and play soundly, Hard plans add focus fire, firing angles and pressing an advantage).
 
 After **Play**, you'll:
 

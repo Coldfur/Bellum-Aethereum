@@ -4363,7 +4363,7 @@ namespace Eldoria.EditorTools
             Kw("Solo", "Solo", KeywordTarget.Soldier, "Fights as a unit of one. No effect on its own; some weapons and abilities check for it.");
             Kw("Magic", "Magic", KeywordTarget.Soldier, "Wields magic. No effect on its own; some weapons and abilities check for it.");
             Kw("Spell", "Spell", KeywordTarget.Ability, "A magical ability. Can't be cast by a soldier whose unit sprinted this turn.");
-            Kw("Pistol", "Pistol", KeywordTarget.Weapon, "A sidearm: the only kind of weapon a soldier in close range can use.");
+            Kw("Pistol", "Pistol", KeywordTarget.Weapon, "A sidearm: no accuracy penalty in close range (other weapons take −50% there, unless Melee).");
             Kw("SniperPrecision", "Sniper Precision", KeywordTarget.Soldier,
                 "When this soldier shoots, the player picks the specific enemy soldier they target instead of the closest one.");
             Kw("Deployed", "Deployed", KeywordTarget.Weapon, "This weapon can't be used in a volley if the soldier holding it has moved this turn.");
@@ -4394,7 +4394,7 @@ namespace Eldoria.EditorTools
             Kw("Heavy", "Heavy", KeywordTarget.Soldier, "A heavy war machine. No effect on its own yet; other rules can check for it.");
             Kw("Natural", "Natural", KeywordTarget.Weapon, "A natural weapon (claws, teeth...): can't be disabled by Disarm.");
             Kw("InCloseRange", "In close range", KeywordTarget.Soldier,
-                "A Biological enemy is less than 2 m away: can only use weapons with the Pistol keyword (spells and other abilities still work).");
+                "A Biological enemy is less than 2 m away: −50% accuracy except with Pistol or Melee weapons (blasts, spells and other abilities are unaffected).");
             GetOrCreate<Keyword>($"{DataDir}/Keywords/DivineSanctuary.asset", k =>
             {
                 k.displayName = "Divine Sanctuary";

@@ -221,6 +221,7 @@ namespace Eldoria.Gameplay
             if (ai == null) ai = gameObject.AddComponent<AITurnController>();
 
             Turns.ResetCounter();
+            AI.AIBrain.ResetAll();   // a fresh AI plan for each battle
             // A battle from the menu (or a lobby) starts with deployment; the first turn starts once both sides are deployed.
             if (ShouldDeploy()) BeginDeployment();
             else NextTurn();
@@ -1411,7 +1412,7 @@ namespace Eldoria.Gameplay
             if (ArmySelection.PlayerFaction == null || ArmySelection.AIFaction == null) return;
             var mine = playerSide == Side.Player ? ArmySelection.PlayerFaction : ArmySelection.AIFaction;
             var theirs = playerSide == Side.Player ? ArmySelection.AIFaction : ArmySelection.PlayerFaction;
-            GUILayout.Label($"{mine.displayName}  vs  {theirs.displayName}", wrap);
+            GUILayout.Label($"{mine.displayName}  vs  {theirs.displayName}" + (IsMultiplayer ? "" : $"  (AI: {AI.AIBrain.For(playerSide == Side.Player ? Side.AI : Side.Player).Difficulty})"), wrap);
         }
 
         /// <summary>

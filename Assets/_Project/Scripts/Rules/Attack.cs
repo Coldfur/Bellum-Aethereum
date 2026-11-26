@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Eldoria.Units;
 using UnityEngine;
 
@@ -73,7 +74,7 @@ namespace Eldoria.Rules
             var penetration = ArmorPenetration.Resolve(result.FinalDamage, PenetrationFor(weapon.PenetrationValue, result.Keywords), result.TargetArmor);
 
             // 10. Accuracy and hit roll.
-            result.Accuracy = Rules.Accuracy.ForAttack(attacker, weapon, attackerSprinted, result.Keywords.AccuracyModifiers,
+            result.Accuracy = Rules.Accuracy.ForAttack(attacker, weapon, attackerSprinted, AccuracyModifiers(attacker, weapon, result.Keywords),
                 ignoreModifiers: result.Keywords.IgnoresAccuracyModifiers);
             result.Roll = Rules.Accuracy.Roll(result.Accuracy, rng);
             if (!result.Roll.Hit)
@@ -93,6 +94,14 @@ namespace Eldoria.Rules
             if (applyDamage && result.DamageDealt > 0 && target.IsAlive) target.TakeDamage(result.DamageDealt);
             else if (!target.IsAlive) result.DamageDealt = 0; // shooting a soldier already down does nothing
             return result;
+        }
+
+        /// <summary>The attack's accuracy modifiers beyond the weapon's own: keywords (cover, auras…) and close range (−50% unless a Pistol or Melee weapon).</summary>
+        public static List<AccuracyModifier> AccuracyModifiers(Soldier attacker, Weapon weapon, KeywordOutcome keywords)
+        {
+            var mods = new List<AccuracyModifier>(keywords.AccuracyModifiers);
+            if (CloseRange.PenaltyFor(attacker, weapon) is AccuracyModifier penalty) mods.Add(penalty);
+            return mods;
         }
 
         /// <summary>Whether the attacker can choose this target with this weapon (in range, in sight, not in full cover…).</summary>

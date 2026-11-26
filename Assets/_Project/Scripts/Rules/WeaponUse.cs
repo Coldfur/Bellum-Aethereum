@@ -44,8 +44,6 @@ namespace Eldoria.Rules
         {
             if (weaponHas(DeployedKeyword) && soldier != null && soldier.HasKeyword(KeywordLibrary.Moved) && !soldier.Nullifies(DeployedKeyword))
                 return "moved this turn with a Deployed weapon";
-            if (!CloseRange.UsableInCloseRange(weaponHas) && CloseRange.IsInCloseRange(soldier))
-                return "in close range without a pistol or melee weapon";
             return null;
         }
     }

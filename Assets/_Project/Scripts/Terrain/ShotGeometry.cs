@@ -73,6 +73,9 @@ namespace Eldoria.Terrain
             return !Blocked(eye, chest) || !Blocked(eye, head);
         }
 
+        /// <summary>Is the straight line between two points clear of structures (walls, buildings, hills)?</summary>
+        public static bool ClearLine(Vector3 from, Vector3 to) => !Blocked(from, to);
+
         private static bool Blocked(Vector3 from, Vector3 to)
         {
             return Physics.Linecast(from, to, TerrainLayers.StructureMask, QueryTriggerInteraction.Ignore);

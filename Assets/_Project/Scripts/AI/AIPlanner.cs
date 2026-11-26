@@ -34,8 +34,9 @@ namespace Eldoria.AI
     }
 
     /// <summary>
-    /// The AI opponent's decisions. Uses only the rules (no visuals or input), so it can be tested on its own.
-    /// Each unit, in turn:
+    /// The AI opponent's decisions. Uses only the rules (no visuals or input), so it can be tested on its own. The side's
+    /// <see cref="AIBrain"/> (difficulty and playbook) gives each unit a role for the turn, which shapes where it moves and
+    /// what it shoots. Each unit, in turn:
     ///  1. Moves (or holds). Fighting units (infantry squads) push toward the enemy, preferring spots in cover from which
     ///     enemies are in sight and within weapon range, avoiding close range and avoiding sprinting (it costs accuracy). Support units
     ///     (Field Commander, Battle Priest) stay a few meters behind their own squads, in cover where they can; the
@@ -48,7 +49,7 @@ namespace Eldoria.AI
     /// </summary>
     public static class AIPlanner
     {
-        private const float CloseRangePenalty = 40f;
+        private const float CloseRangePenalty = 20f;   // −50% aim with most weapons there
         private const float SprintPenalty = 6f;
         /// <summary>A move must score this much better than holding position to be worth making.</summary>
         private const float MoveThreshold = 1f;
@@ -63,10 +64,47 @@ namespace Eldoria.AI
                 .Where(u => u.Side == side && !u.IsDestroyed)
                 .OrderBy(u => u.transform.GetSiblingIndex()).ToList();
             int Rank(Unit u) => HasAura(u) ? 0 : IsSupport(u) ? 2 : 1;
-            return units.OrderBy(Rank).ToList();
+            return AIBrain.For(side).ActivationOrder(units.OrderBy(Rank).ToList());
         }
 
         private static bool HasAura(Unit u) => u.LivingSoldiers.Any(s => s.Abilities.Any(a => a != null && a.IsAura));
+
+        public static bool HasAuraUnit(Unit u) => HasAura(u);
+
+        /// <summary>Can the unit mark an enemy for the rest of the army (e.g. Target Designation)?</summary>
+        public static bool CanDesignate(Unit u) => ActiveAbilities.UnitAbilities(u).Any(x => x.user != null && x.ability.targets == AbilityTarget.Unit
+            && x.ability.grantsKeyword != null && x.ability.attackWeapon == null && x.ability.affects == AuraAffects.Enemies);
+
+        /// <summary>
+        /// Roughly how much damage the unit's volley would do to the enemy unit from where everyone stands now: for each of
+        /// its soldiers (up to 6, scaled up for the rest), the best of up to 3 of the enemy's soldiers it could shoot (the
+        /// closest): hit chance × damage after armor (no more than the target's health) × shots. 0 if it can't shoot them.
+        /// </summary>
+        public static float ExpectedVolley(Unit attackers, Unit defenders)
+        {
+            if (attackers == null || defenders == null || attackers.IsDestroyed || defenders.IsDestroyed) return 0f;
+            var shooters = attackers.LivingSoldiers.ToList();
+            var sample = shooters.Take(6).ToList();
+            var anchor = attackers.Leader != null ? attackers.Leader.Position : sample[0].Position;
+            var targets = defenders.LivingSoldiers.OrderBy(t => Measure.Horizontal(t.Position, anchor)).Take(3).ToList();
+            float total = 0f;
+            foreach (var s in sample)
+            {
+                var w = s.WeaponFor(null);
+                if (w == null || WeaponUse.WhyCannotUse(s, w) != null) continue;
+                float best = 0f;
+                foreach (var t in targets)
+                {
+                    if (!UnitShooting.IsValidTarget(s, w, t)) continue;
+                    var keywords = KeywordRules.Evaluate(s, w, t);
+                    int hit = Accuracy.ForAttack(s, w, false, Attack.AccuracyModifiers(s, w, keywords)).HitChance;
+                    float dmg = Mathf.Min(Attack.MaxDamage(s, w, t), t.Health) * Mathf.Max(1, w.Shots) * hit / 100f;
+                    best = Mathf.Max(best, dmg);
+                }
+                total += best;
+            }
+            return sample.Count > 0 ? total * shooters.Count / sample.Count : 0f;
+        }
 
         /// <summary>A unit of one officer (Field Commander, Battle Priest) that supports the squads rather than leading the attack.</summary>
         public static bool IsSupport(Unit u) => u.LivingSoldiers.Count() == 1 && u.LivingSoldiers.First().HasKeyword("Officer");
@@ -89,11 +127,15 @@ namespace Eldoria.AI
             var enemies = Enemies(unit);
             if (leader == null || enemies.Count == 0) return null;
 
+            var brain = AIBrain.For(unit.Side);
+            var intent = brain.IntentFor(unit);
+            if (brain.Dithers()) return null;   // an Easy plan's unit sometimes just stays put
             bool support = IsSupport(unit);
-            bool noSprint = support && HasSpells(unit);
+            bool noSprint = (support && HasSpells(unit)) || intent.NoSprint;
             Vector3? anchor = support ? FriendlyAnchor(unit) : null;
+            var context = new MoveContext(unit, leader, enemies, brain, intent);
 
-            float holdScore = Score(unit, leader, leader.Position, MoveKind.Hold, enemies, anchor);
+            float holdScore = Score(context, leader.Position, MoveKind.Hold, anchor);
             float bestScore = holdScore + MoveThreshold;
             Vector3? best = null;
 
@@ -107,7 +149,7 @@ namespace Eldoria.AI
                     var check = activation.CheckLeaderMove(point);
                     if (!check.Ok) continue;
                     if (noSprint && check.Kind == MoveKind.Sprint) continue;
-                    float s = Score(unit, leader, check.Destination, check.Kind, enemies, anchor);
+                    float s = Score(context, check.Destination, check.Kind, anchor) + brain.MoveNoise();
                     if (s > bestScore)
                     {
                         bestScore = s;
@@ -118,15 +160,69 @@ namespace Eldoria.AI
             return best;
         }
 
-        /// <summary>How good a spot is for the unit leader (higher is better).</summary>
-        public static float Score(Unit unit, Soldier leader, Vector3 at, MoveKind kind, List<Soldier> enemies, Vector3? supportAnchor)
+        /// <summary>What a unit's move is scored against: its enemies, what it can hurt, who threatens it, and its role.</summary>
+        public sealed class MoveContext
         {
+            public readonly Unit Unit;
+            public readonly Soldier Leader;
+            public readonly List<Soldier> Enemies;
+            /// <summary>The enemies its weapon could hurt at all (armor, keywords).</summary>
+            public readonly List<Soldier> Hurtable;
+            /// <summary>One soldier per enemy unit that could hurt this unit's leader, with its weapon's reach and its move.</summary>
+            public readonly List<(Soldier soldier, float range, float move)> Threats;
+            public readonly AIBrain Brain;
+            public readonly AIMoveIntent Intent;
+            public readonly float Range;
+
+            public MoveContext(Unit unit, Soldier leader, List<Soldier> enemies, AIBrain brain, AIMoveIntent intent)
+            {
+                Unit = unit; Leader = leader; Enemies = enemies;
+                Brain = brain ?? AIBrain.For(unit.Side);
+                Intent = intent ?? AIMoveIntent.Default;
+                var weapon = leader.PrimaryWeapon;
+                Range = weapon != null && weapon.HasRangeLimit ? weapon.Range : float.MaxValue;
+                Hurtable = weapon == null ? new List<Soldier>() : enemies.Where(e => Attack.MaxDamage(leader, weapon, e) > 0).ToList();
+                Threats = new List<(Soldier, float, float)>();
+                if (Brain.Settings.ExposureWeight <= 0f && Brain.Settings.EnvelopeWeight <= 0f) return;
+                foreach (var g in enemies.Where(e => e.Unit != null).GroupBy(e => e.Unit))
+                {
+                    var s = g.Key.Leader != null && g.Key.Leader.IsAlive ? g.Key.Leader : g.First();
+                    var w = s.PrimaryWeapon;
+                    if (w == null || Attack.MaxDamage(s, w, leader) <= 0) continue;
+                    Threats.Add((s, w.HasRangeLimit ? w.Range : 200f, s.Move));
+                }
+            }
+        }
+
+        /// <summary>How good a spot is for the unit leader (higher is better), with no role (as on Easy).</summary>
+        public static float Score(Unit unit, Soldier leader, Vector3 at, MoveKind kind, List<Soldier> enemies, Vector3? supportAnchor) =>
+            Score(new MoveContext(unit, leader, enemies, AIBrain.For(unit.Side), AIMoveIntent.Default), at, kind, supportAnchor);
+
+        /// <summary>
+        /// How good a spot is for the unit leader (higher is better). Every role likes having enemies it can hurt in sight
+        /// and range, and cover from the nearest enemy; Normal and Hard also dislike spots many enemy units could shoot at.
+        /// Then the role decides where it wants to be: Advance toward the nearest enemy, Hold near its spot (creeping forward
+        /// only if nothing is in reach), Escort close behind the push's lead, Flank/Objective toward its goal, Hunt toward
+        /// its target (and in range of it), Fallback away from the enemy into cover.
+        /// </summary>
+        public static float Score(MoveContext c, Vector3 at, MoveKind kind, Vector3? supportAnchor)
+        {
+            var unit = c.Unit; var leader = c.Leader; var enemies = c.Enemies;
             float nearest = enemies.Min(e => Measure.Horizontal(e.Position, at));
             var nearestEnemy = enemies.OrderBy(e => Measure.Horizontal(e.Position, at)).First();
-            // Enemies the leader could shoot from here: in sight and within the weapon's range.
-            var weapon = leader.PrimaryWeapon;
-            float range = weapon != null && weapon.HasRangeLimit ? weapon.Range : float.MaxValue;
-            int visible = enemies.Count(e => Measure.Horizontal(e.Position, at) <= range && ShotGeometry.CanSeeFrom(at, leader.Height, e));
+            // Enemies the leader could shoot (and hurt) from here: in sight and within the weapon's range.
+            float range = c.Range;
+            var inSight = c.Hurtable.Where(e => Measure.Horizontal(e.Position, at) <= range && ShotGeometry.CanSeeFrom(at, leader.Height, e)).ToList();
+            int visible = inSight.Count;
+            // Firing angles (Hard): enemies with no cover from this spot are worth more; ones fully covered can't be shot at all.
+            float angles = 0f;
+            if (c.Brain.Settings.SeeksAngles)
+                foreach (var e in inSight.Take(12))
+                {
+                    int theirCover = CoverBetween(at, e.Position);
+                    if (theirCover == 2) visible--;
+                    else angles += theirCover == 0 ? 1.5f : 0.5f;
+                }
             int cover = CoverAt(at, nearestEnemy);
             bool closeRange = leader.HasKeyword("Biological") &&
                               enemies.Any(e => e.HasKeyword("Biological") && Measure.Horizontal(e.Position, at) < CloseRange.Distance);
@@ -141,13 +237,97 @@ namespace Eldoria.AI
             }
             else
             {
-                // Push toward the enemy; having enemies in sight and in range (to shoot) and being in cover from them
-                // are worth a lot.
-                score = -0.6f * nearest + (visible > 0 ? 12f + Mathf.Min(visible, 10) : 0f) + cover * 10f;
+                // Having enemies in sight and in range (to shoot) and being in cover from them are worth a lot.
+                var brain = c.Brain;
+                var plan = brain.Settings;
+                float agg = plan.Aggression;
+                float coverWeight = c.Intent.Role == AIRole.Fallback ? 18f : plan.CoverWeight;
+                score = (visible > 0 ? 12f + Mathf.Min(visible, 10) : 0f) + Mathf.Min(angles, 12f) + cover * coverWeight;
+                // Normal and Hard: don't stand where many enemy units can shoot at you (Hard cares more).
+                if (plan.ExposureWeight > 0f && c.Threats.Count > 0)
+                {
+                    var chest = at + Vector3.up * leader.Height * 0.6f;
+                    int exposed = c.Threats.Count(t => Measure.Horizontal(t.soldier.Position, at) <= t.range
+                        && ShotGeometry.ClearLine(t.soldier.Position + Vector3.up * t.soldier.Height * 0.9f, chest));
+                    // Being seen matters much less from a spot where it can shoot back.
+                    float weight = plan.ExposureWeight * (c.Intent.Role == AIRole.Fallback ? 2f : visible > 0 ? 0.35f : 1f);
+                    score -= exposed * weight;
+                }
+                // Thinking a turn ahead: ending in reach of enemies that could move up and fire first, without a shot of
+                // its own, hands them the first volley. (Eased off when the battle has stalled, so someone engages.)
+                if (plan.EnvelopeWeight > 0f && visible == 0 && c.Threats.Count > 0 && c.Intent.Role != AIRole.Objective)
+                {
+                    int reach = c.Threats.Count(t => Measure.Horizontal(t.soldier.Position, at) <= t.range + t.move);
+                    score -= reach * plan.EnvelopeWeight * (brain.Stalled ? 0.2f : 1f);
+                }
+                var goal = c.Intent.Goal;
+                switch (c.Intent.Role)
+                {
+                    case AIRole.Hold:
+                        if (goal.HasValue) score -= 0.8f * Mathf.Max(0f, Measure.Horizontal(at, goal.Value) - c.Intent.HoldRadius);
+                        if (visible == 0) score -= (range < 20f ? 0.6f : 0.35f) * agg * nearest;   // nothing in reach: close in (short guns faster)
+                        break;
+                    case AIRole.Escort:
+                        score -= agg * (goal.HasValue ? 0.8f * Measure.Horizontal(at, goal.Value) : 0.6f * nearest);
+                        break;
+                    case AIRole.Flank:
+                    case AIRole.Objective:
+                        score -= agg * (goal.HasValue ? 0.6f * Measure.Horizontal(at, goal.Value) : 0.6f * nearest);
+                        if (c.Intent.Role == AIRole.Objective && goal.HasValue && Measure.Horizontal(at, goal.Value) <= 2f) score += 40f;
+                        break;
+                    case AIRole.Hunt:
+                        var target = c.Intent.Target;
+                        var prey = target != null && !target.IsDestroyed ? target.LivingSoldiers.OrderBy(s => Measure.Horizontal(s.Position, at)).First() : null;
+                        if (prey == null) { score -= 0.6f * agg * nearest; break; }
+                        float toPrey = Measure.Horizontal(prey.Position, at);
+                        score -= 0.6f * agg * toPrey;
+                        if (toPrey <= range && ShotGeometry.CanSeeFrom(at, leader.Height, prey)) score += 15f;
+                        break;
+                    case AIRole.Fallback:
+                        score += 0.4f * Mathf.Min(nearest, 30f);
+                        break;
+                    default:
+                        score -= 0.6f * agg * nearest;   // push toward the enemy
+                        break;
+                }
             }
-            if (closeRange) score -= CloseRangePenalty;
+            if (closeRange)
+            {
+                // In close range only pistols and melee weapons shoot straight (others: −50% aim). A unit that has them (and
+                // isn't Easy) wants to be there against enemies that don't: their return fire is halved. Everyone else keeps out.
+                bool mine = !c.Brain.IsEasy && leader.Weapons.Any(w => CloseRange.UsableInCloseRange(w.HasKeyword));
+                if (mine)
+                {
+                    var foes = enemies.Where(e => e.HasKeyword("Biological") && Measure.Horizontal(e.Position, at) < CloseRange.Distance).ToList();
+                    bool theyCan = foes.Any(e => e.Weapons.Any(w => CloseRange.UsableInCloseRange(w.HasKeyword)));
+                    score += theyCan ? -6f : 8f;
+                }
+                else score -= CloseRangePenalty;
+            }
+            // Focus fire: a spot from which the army's focus target can be shot is worth more.
+            var focus = c.Brain.Focus;
+            if (c.Brain.Settings.FocusFire && focus != null && !focus.IsDestroyed
+                && focus.LivingSoldiers.Any(e => Measure.Horizontal(e.Position, at) <= c.Range && ShotGeometry.CanSeeFrom(at, leader.Height, e)))
+                score += 6f;
             if (kind == MoveKind.Sprint) score -= SprintPenalty;
             return score;
+        }
+
+        /// <summary>Cover a soldier standing at <paramref name="target"/> has against shots from <paramref name="from"/> (0 none, 1 half, 2 full).</summary>
+        public static int CoverBetween(Vector3 from, Vector3 target)
+        {
+            int best = 0;
+            foreach (var obj in Object.FindObjectsByType<TerrainObject>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+            {
+                foreach (var k in obj.Keywords)
+                {
+                    if (k == null || k.grantsNearby == null) continue;
+                    if (!k.grantsWhenBetween && obj.HorizontalDistanceTo(target) > k.grantRadius) continue;
+                    if (!ShotGeometry.Crosses(from, target, obj)) continue;
+                    best = Mathf.Max(best, k.grantsNearby.Is("In full cover") ? 2 : 1);
+                }
+            }
+            return best;
         }
 
         /// <summary>Cover at a spot against an enemy: 0 none, 1 half-cover, 2 full cover (the covering object must be between).</summary>
@@ -192,7 +372,8 @@ namespace Eldoria.AI
             var buff = ChooseUnitBuff(unit);
             if (buff != null) return buff;
 
-            var designation = ChooseDesignation(unit);
+            var brain = AIBrain.For(unit.Side);
+            var designation = brain.Settings.UseDesignation ? ChooseDesignation(unit) : null;
             if (designation != null) return designation;
 
             // A unit that only has Sniper Precision soldiers (e.g. the Sniper) shoots a soldier, not a unit: pick the
@@ -216,6 +397,22 @@ namespace Eldoria.AI
             if (aimed != null) return aimed;
 
             var shoot = ChooseShootTarget(unit, out int shooters);
+            if (shoot != null && brain.Settings.SmartTargets)
+            {
+                var better = ChooseBestTarget(unit, brain, out float expected);
+                if (better != null) return new AIAction
+                {
+                    Kind = AIActionKind.Shoot, ShootAt = better, ShootAtSoldier = ChooseSniperTarget(unit, better),
+                    Reason = $"about {expected:0.#} damage to {better.DisplayName}{(better == brain.Focus && brain.Settings.FocusFire ? " (focus fire)" : "")}"
+                };
+            }
+            if (shoot != null && brain.Blunder())
+            {
+                // Easy: sometimes it just shoots whatever it can.
+                var options = Object.FindObjectsByType<Unit>(FindObjectsInactive.Exclude, FindObjectsSortMode.None)
+                    .Where(e => e.Side != unit.Side && !e.IsDestroyed && UnitShooting.SoldiersAbleToShoot(unit, e) > 0).ToList();
+                if (options.Count > 0) shoot = options[brain.Pick(options.Count)];
+            }
             if (shoot != null)
                 return new AIAction
                 {
@@ -405,6 +602,32 @@ namespace Eldoria.AI
         /// </summary>
         public static bool IsValuableTarget(Soldier s) =>
             s.HasKeyword("Solo") || (s.Template != null && s.Template.displayName.Contains("Sergeant"));
+
+        /// <summary>
+        /// Normal and Hard: the enemy unit worth shooting most: the expected damage of the volley, plus a bonus for the share
+        /// of what the unit has left that it would take (finishing units off), a little for valuable units, and on Hard for
+        /// the army's focus target. Null if it can't hurt anyone.
+        /// </summary>
+        public static Unit ChooseBestTarget(Unit unit, AIBrain brain, out float expected)
+        {
+            expected = 0f;
+            Unit best = null;
+            float bestScore = 0f, bestDist = float.MaxValue;
+            var from = unit.Leader != null ? unit.Leader.Position : Vector3.zero;
+            foreach (var enemy in Object.FindObjectsByType<Unit>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+            {
+                if (enemy.Side == unit.Side || enemy.IsDestroyed) continue;
+                float dmg = ExpectedVolley(unit, enemy);
+                if (dmg <= 0f) continue;
+                float left = Mathf.Max(1f, enemy.LivingSoldiers.Sum(s => s.Health));
+                float score = dmg + 6f * Mathf.Min(1f, dmg / left) + (enemy.Template != null ? enemy.Template.supplyCost / 100f : 0f);
+                if (brain.Settings.FocusFire && enemy == brain.Focus) score *= 1.35f;
+                float dist = enemy.LivingSoldiers.Min(t => Measure.Horizontal(t.Position, from));
+                bool tie = Mathf.Abs(score - bestScore) < 0.01f;
+                if ((score > bestScore && !tie) || (tie && dist < bestDist)) { bestScore = score; best = enemy; expected = dmg; bestDist = dist; }
+            }
+            return best;
+        }
 
         /// <summary>The enemy unit the most of this unit's soldiers can target (ties: the nearest). Null if none.</summary>
         public static Unit ChooseShootTarget(Unit unit, out int shooters)

@@ -151,7 +151,7 @@ Before a battle, the player chooses the **map** (Boxed in, Open Season, the Sieg
   - **Target Designator:** gives the active ability **Target Designation**: choose **one enemy unit the soldier can see** (at least one of its soldiers in line of sight), at **any range**. Until the start of the soldier's next turn, its soldiers are **Designated**: **every friendly unit firing at them gets +25% accuracy** (volleys and aimed attacks). It's the soldier's action for the turn, like any ability. The Field Commander can take one in the army builder (**Customize**). The AI uses it when at least two of its other units could fire at the enemy unit it marks.
 - **Duplicate equipment stacks:** each copy a soldier carries counts (stat changes add up). For an ability limited per battle, each copy (and the soldier type's own ability, if it has it) would add that many uses; no ability is limited per battle at the moment.
 
-**The AI's army:** the AI picks a **random faction** (of those that have a Commander, so it can field an army) and builds its own **random valid army** from that faction's units each battle under the same rules, always filling all 6 slots: 1 Commander, then random units.
+**The AI's army:** the AI picks a **random faction** (of those that have a Commander, so it can field an army) and plays that faction's **plan** for the chosen difficulty (see *AI difficulty*). Its army follows the same rules as yours (1 Commander, only units it unlocks, the 750 Supply Cap). With an **Easy** plan it's a **random valid army**. With a **Normal** or **Hard** plan it's built for the plan: units that suit its style (a gun line wants long-range weapons, a push wants tough units and vehicles, a flank wants fast units, hunters want units that match what they hunt) score higher, it makes sure it has something that hurts tanks and something that cuts down infantry, it avoids taking too many of one unit, and it leaves out transports (it doesn't ferry troops yet). A little randomness keeps its armies varied.
 
 **Deployment:** each army starts in its zone, **one unit per slot in list order**, left to right as that side looks across the map (the AI's slots are the player's turned 180°). Units go in **rows of 6** across the zone; an army of more than 6 units fills further rows **7 m behind** each other (never off the battlefield, back ranks included). A unit whose slot is blocked (its formation would stand on a building, wall, ramp, water or object, or on soldiers already deployed) takes the **nearest clear spot in its zone** instead. The players can then move their units during the deployment phase. A unit taken more than once is numbered ("Rifle Squad 1", "Rifle Squad 2"). Restarting a battle replays the same armies.
 
@@ -370,7 +370,7 @@ Units are listed **by faction**, and within each faction **in the army builder's
 | Dragon Hierarch | 15 | 2 | 50% | 30 m (sprint 60 m) | Biological, Large | Dragon Claw |
 | Dragonborn Honorguard (×2) | 10 | 2 | **95%** | 10 m (sprint 20 m) | Biological | Dragon Glaive (Range), Dragon Glaive (melee) |
 
-- **Dragon Claw:** Damage 5, Shots 1, Penetration 1, Accuracy Bonus 0, Range **2 m**; **Melee** (usable in close range) and **Natural** (can't be disabled by Disarm).
+- **Dragon Claw:** Damage 5, Shots 1, Penetration 1, Accuracy Bonus 0, Range **2 m**; **Melee** (no close-range penalty) and **Natural** (can't be disabled by Disarm).
 - **Footprint:** the model is about 6 m long and 3.6 m tall, but the dragon stands on a circle of **1 m radius** (it needs room for that along its route, like other wide soldiers). Reach is measured between soldiers' centres, so with a 2 m claw it can hit a soldier standing right next to it (1.35 m apart for a person); a wider footprint couldn't reach anyone.
 - Against its Armor 2, Assault Rifles and the Machine Gun (Penetration 1) do half damage, Pistols and SMGs (Penetration 0) only do 25% (at least 1), and the Rocket Launcher (Penetration 5) does 150%; the Flamethrower (no penetration value) does full damage.
 - **Dragonborn Honorguard:** the Dragonborn Footman's stats and Dragon Glaives (see the Dragonborn Squad), but **95% accuracy**.
@@ -405,7 +405,7 @@ Units are listed **by faction**, and within each faction **in the army builder's
 | Dragon Glaive (Range) | 5 | 1 | 1 | +0% | 20 m | — |
 | Dragon Glaive (melee) | 5 | 1 | 2 | +25% | 2 m | Melee |
 
-- The ranged glaive is their **primary weapon**. In **close range** (a Biological enemy under 2 m away) they can't use it, so they switch to the **melee glaive** (Melee weapons work in close range).
+- The ranged glaive is their **primary weapon**. In **close range** (a Biological enemy under 2 m away) it would take −50% accuracy, so they switch to the **melee glaive** (Melee weapons have no close-range penalty).
 - Infantry, so an army can take more than one.
 
 #### Feral Kobolds
@@ -473,7 +473,7 @@ Units are listed **by faction**, and within each faction **in the army builder's
 | Dragonborn Skylord | 10 | 2 | 75% | 40 m (sprint 80 m) | Biological, Jump Pack | Twin Raptor Pistols |
 | Dragonborn Skymaster (×4) | 10 | 2 | 75% | 40 m (sprint 80 m) | Biological, Jump Pack | Twin Raptor Pistols |
 
-- **Twin Raptor Pistols:** Damage 4, **Shots 2**, Penetration 1, +0% accuracy, Range 20 m; **Pistol** (usable in close range).
+- **Twin Raptor Pistols:** Damage 4, **Shots 2**, Penetration 1, +0% accuracy, Range 20 m; **Pistol** (no close-range penalty).
 - **Jump Pack:** climbing onto an object costs them **no movement** (normally 10 m).
 - A Specialist (an army can take more than one).
 
@@ -527,7 +527,7 @@ Units are listed **by faction**, and within each faction **in the army builder's
 |---|---|---|---|---|---|---|
 | Rask Ultima | 10 | 2 | 75% | 20 m (sprint 40 m) | Biological, Solo, Officer | Pistol |
 
-- **Pistol:** Damage 2, Shots 1, Penetration 0, Range 10 m; Pistol (usable in close range).
+- **Pistol:** Damage 2, Shots 1, Penetration 0, Range 10 m; Pistol (no close-range penalty).
 - The Rask's Commander, so every Rask army has one, and the Rask can now field armies.
 
 #### Rask Rifle Team
@@ -631,7 +631,7 @@ Units are listed **by faction**, and within each faction **in the army builder's
 |---|---|---|---|---|---|---|---|
 | Sphinxian Lady of War | 5 | 1 | 75% | 10 m (sprint 20 m) | Biological, Psionic | Gauss Pistol | Aura of Command (passive), Psionic Guidance (active) |
 
-- **Gauss Pistol:** Damage 1, Shots 1, **Penetration 4**, +0% accuracy, Range 15 m, no keywords (so, unlike a Pistol, it can't be used in close range).
+- **Gauss Pistol:** Damage 1, Shots 1, **Penetration 4**, +0% accuracy, Range 15 m, no keywords (so, unlike a Pistol, it takes −50% accuracy in close range).
 - **Aura of Command** (passive): **Lead from the front** under the Sphinxians' name, the same ability: other friendly soldiers within 15 m are **Led from the front** (+15% accuracy).
 - **Psionic Guidance** (active, once a turn): choose a **friendly unit within 25 m** (her own too). Its soldiers are **Psionically Guided**: **their next shooting volley this turn always hits** (accuracy set to always hit). The status is spent by that volley (or by an attack ability), and wears off at the start of her next turn if unused.
 - A Commander: a Sphinxian army takes her.
@@ -884,8 +884,24 @@ A battle started from the menu (or a multiplayer lobby) begins with a **deployme
 - **End turn asks first** if any of the player's units **haven't moved yet** this turn (not destroyed, and not the selected unit once it has finished its move): a box lists them, with **End turn (N or Enter)** and **Keep playing (Esc)**. If every unit has moved, the turn ends straight away. Running out of time on the turn timer doesn't ask.
 - **"Until the start of the next turn" means the caster's own next turn.** Something the player gains on their turn (Divine Sanctuary, Moved...) lasts through the AI's turn and wears off when the player's next turn starts; something the AI gains on its turn lasts through the player's turn and wears off when the AI's next turn starts. For a keyword trigger, it's the next turn of the soldier whose keyword fired.
 - The AI's turn is **watchable**, unit by unit: the camera pans to each unit, it moves, then takes its action. **Skip (Space)** resolves the rest at once. The player can't give orders during it.
+- **AI difficulty** (main menu: **AI difficulty: Easy / Normal / Hard**, Normal by default, remembered between sessions; the battle HUD shows it next to the factions). Every difficulty plays by the same rules, dice and Supply Cap as you: only the quality of its decisions changes.
+  - **Each faction has its own plan at each difficulty** (twelve in all; a faction without plans of its own uses general ones). A plan gives every unit a role each turn from what kind of unit it is (vehicle, fast, long-range, short-range, anti-armor, melee or infantry), and sets how well it plays:
+
+    | Faction | Easy | Normal | Hard |
+    |---|---|---|---|
+    | ISF | **Hold the Perimeter**: every unit holds where it deployed and waits for targets | **Fire and Maneuver**: long-range weapons hold firing positions; its toughest vehicle leads the infantry forward | **Overwatch and Strike**: half its long-range weapons keep overwatch, armor leads a strike group, anti-armor hunts vehicles |
+    | Draconis Imperialis | **Kobold Tide**: everything charges, sprinting | **Imperial Hunt**: fast units and anti-armor hunt chosen enemies, melee units charge, armor leads the rest | **Wings of the Empire**: half its fast units flank your weaker side and the rest hunt chosen prey, its Dragonborn blades charge, its armor leads the remainder |
+    | Rask Divine Collective | **Robot Rampage**: the robots advance alone, the infantry hangs back | **Iron Wall**: the toughest robot leads and everyone advances behind it | **Hammer and Anvil**: the robots push, the riders flank, the infantry holds a firing line |
+    | Sphinxian Republic | **Scattered Cohorts**: each cohort goes after a different enemy on its own | **Measured Advance**: its toughest cohort leads, the rest follow close behind | **Psionic Vanguard**: its toughest cohort leads a tight advance with the short-ranged psionics in the middle of it, so they arrive in reach together |
+
+  - **Roles:** *hold* (a firing position in cover, once it has something in range; until then it closes in without sprinting), *advance*, *lead the push* (no sprinting) and *escort* (close behind the lead, spread to either side), *flank* (around the side you have fewer soldiers on, then attack) and *hunt* (an enemy unit it matches well, at most two hunters per target, nearby ones first). On a map with an objective, an attacking AI sends its fastest half for the objective and a defending AI holds around it.
+  - **Easy plans** play simply and make mistakes: a random army, rough positioning, little use of cover, no thought for exposure, units that sometimes hesitate and don't move, half the time shooting whatever they can rather than the best target, and no target designation.
+  - **Normal plans** build an army for the plan and play soundly but not perfectly: in range of enemies they can actually hurt, in cover, wary of spots many enemy units can shoot; their positioning is a little rough and 15% of the time a unit shoots a poorer target. They shoot the target worth most (expected damage, finishing a unit off) and units with melee weapons seek close range against enemies whose weapons can't fire there.
+  - **Hard plans** also take care not to end a move where enemies could move up and fire first without having a shot of their own (until the battle stalls, when they close in), and add **focus fire** (each turn the enemy unit the army can do the most to: units that can hit it act first, prefer it, and move to get a shot at it), **firing angles** (it prefers spots from which the enemies it can see aren't in cover from it, and doesn't count enemies fully covered from there), a little more care about exposure, and **pressing its advantage** when it's well ahead (everyone advances). It never digs in when behind: waiting only locks in the loss.
+  - The log hints at its plan at the start (e.g. *"The enemy pins your front: watch your flanks."*) and when it presses its advantage.
+  - **Tuned by AI-against-AI battles** (identical armies on both sides, every pairing played from both ends of the map, across two maps and all four factions; a benchmark in the PlayMode tests, run on demand). Over 32 battles each: Normal beat Easy 19–12 (about 140 Supply points of army left ahead on average) and Hard beat Easy 21–11 (about 115 ahead), Rask and Sphinxian by the widest margins; ISF Hard and Easy come out close, because the ISF's Easy plan, a waiting gun line, is strong. Hard and Normal are close to each other (Hard slightly ahead). Normal plays a little imperfectly on purpose (rough positioning, an occasional poor target, no thinking ahead about the first volley).
 - **How the AI plays** (it uses the same rules as the player):
-  - **Order:** units with auras first (e.g. a commander, so its aura is in place), then the infantry squads, then the other support units.
+  - **Order:** units with auras first (e.g. a commander, so its aura is in place), then the infantry squads, then the other support units. Normal moves a Combined Push's lead first; Hard also moves units that mark targets first, then the push lead, then the units that can hit its focus target.
   - **Moving:** squads push toward the enemy, preferring spots in cover from which they can see enemies; they avoid close range, and avoid sprinting when it isn't worth the accuracy penalty. Support units (single officers and casters) stay about 5 m behind their squads, in cover where they can; casters never sprint, so they can still cast. The rest of a squad gathers into cohesion around its leader.
   - **Acting:** heal a friendly soldier missing 2+ health if it can; otherwise cast Divine Sanctuary on the friendly unit the most enemies can see; otherwise shoot the enemy unit the most of its soldiers can target (a sniper picks a soldier: Solo soldiers and sergeants first, otherwise the closest); otherwise throw a grenade at the spot hitting the most enemies — never if it would hit its own soldiers.
 
@@ -1110,12 +1126,13 @@ Damage reduction applies to every kind of attack: volleys, aimed abilities (e.g.
 
 - **Mechanical** soldiers **can't be in close range**, whatever is near them.
 - A **Biological** soldier is **in close range** if a **Biological enemy** soldier is **less than 2 m** away (horizontally; exactly 2 m is not close range). The dead don't count.
-- A soldier in close range **can't use any weapon unless it has the keyword Pistol or Melee**:
-  - **Shooting:** they shoot with a Pistol if they carry one (the Sergeant switches from his Assault Rifle to his Pistol); a soldier with no Pistol (e.g. a Trooper) doesn't shoot.
-  - **Abilities that use a weapon** (e.g. Frag Grenade) can't be used by a soldier in close range. For a unit's shared ability, another soldier of the unit who isn't in close range uses it instead (ranges are then measured from them); if everyone is in close range, it can't be used.
+- A soldier in close range attacks at **−50% accuracy** unless the weapon has the keyword **Pistol** or **Melee**:
+  - **Shooting:** they use a Melee weapon if they carry one, otherwise a Pistol (the Sergeant switches from his Assault Rifle to his Pistol); a soldier with neither (e.g. a Trooper) shoots their usual weapon at −50%.
+  - **Aimed abilities** (e.g. the Rocket Launcher, Psionic Shock) take the same −50% with a weapon that isn't a Pistol or Melee weapon.
+  - **Attacks that don't roll to hit** (blasts such as the Frag Grenade, unit attacks such as Firestorm) are unaffected: they can be used in close range as usual.
 - **Magic and non-weapon abilities still work** in close range (e.g. Divine Healing). **Passive abilities are unaffected** (e.g. Lead from the front).
 - Soldiers in close range show the status keyword **In close range**, and a **red marker** floats over their head.
-- **Pistol** (weapon keyword, Trait): usable in close range. The Pistol has it.
+- **Pistol** (weapon keyword, Trait): no close-range penalty. The Pistol has it.
 
 ### Unit actions — *implemented*
 
@@ -1160,7 +1177,7 @@ Details:
 - **Keyword triggers** (on keyword assets): *when Targeted / when Damaged / when Killed → Self / Attacker gains / loses keyword X* (optionally until the next turn), or *→ explode* (an area attack centred on the soldier). A trigger can have a **chance** (e.g. 10%), rolled each time. The keywords checked are the soldier's own **and those of the weapons they carry**. Coded abilities can hook the same moments.
 - **On death:** whenever a soldier is killed — by shooting, a grenade, an explosion or anything else — their "on death" triggers are checked at once. Anyone killed by them (e.g. by an explosion) is removed afterwards, and their own on-death triggers are checked too (chain reactions).
 - **Shooting is the unit's action** and ends its turn. A unit may shoot without moving (its leader then counts as holding position).
-- **Primary weapon:** every soldier template designates one weapon as its **primary weapon**, used to shoot under normal conditions (e.g. a trooper's Assault Rifle). Circumstances can make a soldier use an alternative weapon: so far, **close range** (a Pistol only).
+- **Primary weapon:** every soldier template designates one weapon as its **primary weapon**, used to shoot under normal conditions (e.g. a trooper's Assault Rifle). Circumstances can make a soldier use an alternative weapon: so far, **close range** (a Melee weapon, else a Pistol, if it carries one: other weapons take −50% accuracy there).
 - **The dead:** a soldier killed during a round of shooting (one attacking unit's volley) stays on the battlefield **until that round of shooting ends** — so soldiers of that unit who already picked them still shoot at them (step 12). When the round ends, the dead are **removed from their unit and the battlefield**: a **second attacking unit can't target them**, even in the same turn. A soldier killed outside shooting is removed at once.
 - **"When targeted"** means *when targeted*: a soldier's "when targeted" triggers fire when they are picked in step 6, **even if no attack follows** (e.g. step 7 sends the shooter on to another target). They fire **only once per volley** — one attacking unit's sequence of shooting — however many soldiers from that unit pick them. A **different attacking unit's volley** in the same turn can trigger them again.
 

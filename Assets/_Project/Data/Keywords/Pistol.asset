@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Eldoria::Eldoria.Units.Keyword
   displayName: Pistol
   category: 1
-  description: 'A sidearm: the only kind of weapon a soldier in close range can use.'
+  description: 'A sidearm: no accuracy penalty in close range (other weapons take −50% there, unless Melee).'
   appliesTo: 0
   interactions: []
   triggers: []

@@ -40,6 +40,12 @@ namespace Eldoria.Gameplay
             Turns.StartSideTurn(side);
             var cam = Camera.main != null ? Camera.main.GetComponentInParent<TacticalCameraController>() : null;
 
+            // The side's plan for this turn (its difficulty and playbook): roles for every unit, and on Hard a focus target.
+            var brain = AIBrain.For(side);
+            brain.BeginTurn();
+            foreach (var line in brain.Announcements) view.AddLog(line);
+            brain.Announcements.Clear();
+
             foreach (var unit in AIPlanner.ActivationOrder(side))
             {
                 if (Victory.IsOver) break;

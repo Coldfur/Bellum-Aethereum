@@ -269,9 +269,14 @@ namespace Eldoria.Units
             var primary = PrimaryWeapon;
             // In close range, a Melee weapon is used rather than a pistol (e.g. the Dragonborn Exemplar's Ceremonial Blade
             // rather than its Raptor Pistol).
-            if (Weapons.Count > 1 && Weapons.Any(w => w.Template.HasKeyword(Rules.CloseRange.MeleeKeyword)) && Rules.CloseRange.IsInCloseRange(this))
+            // Otherwise a pistol: other weapons take −50% accuracy there.
+            if (Weapons.Count > 1 && Rules.CloseRange.IsInCloseRange(this))
+            {
                 foreach (var w in Weapons)
                     if (w.Template.HasKeyword(Rules.CloseRange.MeleeKeyword) && Rules.WeaponUse.CanUse(this, w)) return w;
+                foreach (var w in Weapons)
+                    if (w.Template.HasKeyword(Rules.CloseRange.PistolKeyword) && Rules.WeaponUse.CanUse(this, w)) return w;
+            }
             if (primary != null && Rules.WeaponUse.CanUse(this, primary)) return primary;
             foreach (var w in Weapons)
                 if (w != primary && Rules.WeaponUse.CanUse(this, w)) return w;

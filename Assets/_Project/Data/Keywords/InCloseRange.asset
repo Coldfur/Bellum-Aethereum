@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Eldoria::Eldoria.Units.Keyword
   displayName: In close range
   category: 2
-  description: 'A Biological enemy is less than 2 m away: can only use weapons with
-    the Pistol keyword (spells and other abilities still work).'
+  description: 'A Biological enemy is less than 2 m away: −50% accuracy except with
+    Pistol or Melee weapons (blasts, spells and other abilities are unaffected).'
   appliesTo: 1
   interactions: []
   triggers: []

@@ -7,9 +7,10 @@ namespace Eldoria.Rules
 {
     /// <summary>
     /// Close range: a Biological soldier is "in close range" if a Biological enemy soldier is less than 2 m away
-    /// (horizontally). Mechanical soldiers can never be in close range. A soldier in close range can't use any weapon unless it has the keyword "Pistol" or "Melee" - that goes for
-    /// shooting and for abilities that use a weapon (e.g. Frag Grenade). Magic and other non-weapon abilities still work,
-    /// and passive abilities are unaffected.
+    /// (horizontally). Mechanical soldiers can never be in close range. A soldier in close range attacks with
+    /// <see cref="AccuracyPenalty"/> (−50% accuracy) unless the weapon has the keyword "Pistol" or "Melee" - that goes for
+    /// shooting and for aimed abilities (e.g. the Rocket Launcher). Attacks that don't roll to hit (blasts such as a Frag
+    /// Grenade, unit attacks such as Firestorm) are unaffected, as are non-weapon and passive abilities.
     /// </summary>
     public static class CloseRange
     {
@@ -22,7 +23,15 @@ namespace Eldoria.Rules
         /// <summary>Melee weapons (e.g. the Iron Claw) can also be used in close range.</summary>
         public const string MeleeKeyword = "Melee";
 
-        /// <summary>Can this weapon be used in close range? Pistols and melee weapons can.</summary>
+        /// <summary>The accuracy penalty for attacking in close range with a weapon that isn't a Pistol or Melee weapon.</summary>
+        public const int AccuracyPenalty = 50;
+
+        /// <summary>The close-range penalty for this attack, if any: in close range with a weapon that isn't a Pistol or Melee weapon.</summary>
+        public static AccuracyModifier? PenaltyFor(Soldier attacker, Weapon weapon) =>
+            weapon != null && !UsableInCloseRange(weapon.HasKeyword) && IsInCloseRange(attacker)
+                ? AccuracyModifier.Penalty(StatusKeyword, AccuracyPenalty) : (AccuracyModifier?)null;
+
+        /// <summary>Is this weapon free of the close-range penalty? Pistols and melee weapons are.</summary>
         public static bool UsableInCloseRange(System.Func<string, bool> weaponHas) => weaponHas(PistolKeyword) || weaponHas(MeleeKeyword);
 
         /// <summary>Status keyword shown on soldiers in close range.</summary>
@@ -53,7 +62,7 @@ namespace Eldoria.Rules
 
         public static bool IsInCloseRange(Soldier soldier) => EnemiesInCloseRange(soldier).Count > 0;
 
-        /// <summary>Can the soldier use this weapon right now? Always, unless in close range and it isn't a Pistol or Melee weapon.</summary>
+        /// <summary>Can the soldier use this weapon without the close-range penalty? Yes unless in close range and it isn't a Pistol or Melee weapon.</summary>
         public static bool CanUseWeapon(Soldier soldier, WeaponTemplate weapon) =>
             weapon != null && (UsableInCloseRange(weapon.HasKeyword) || !IsInCloseRange(soldier));
 

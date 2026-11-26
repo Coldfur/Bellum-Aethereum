@@ -256,7 +256,10 @@ namespace Eldoria.Gameplay
             // The AI only picks a faction that can field a valid army (one with a Commander).
             var factions = catalog != null ? catalog.Factions.Where(f => ArmyBuilderScreen.FactionCanFieldArmy(catalog, f)).ToList() : new List<Faction>();
             var aiFaction = factions.Count > 0 ? factions[rng.Next(factions.Count)] : faction;
-            var aiArmy = ArmyRules.RandomArmy(catalog != null ? catalog.UnitsFor(aiFaction) : army, rng);
+            // The AI's plan (its faction's, at the chosen difficulty) and an army for it (random on Easy).
+            var plan = AI.AIPlans.For(aiFaction, AI.AISettings.Difficulty);
+            var aiArmy = AI.AIArmyBuilder.Build(catalog != null ? catalog.UnitsFor(aiFaction) : army, aiFaction, plan, rng);
+            ArmySelection.AIPlanId = plan.Id;
             lastArmy = new List<UnitTemplate>(army);
             lastLoadouts = loadouts?.Select(l => l?.Clone()).ToList();
             lastFaction = faction;
@@ -350,6 +353,11 @@ namespace Eldoria.Gameplay
             GUI.Label(new Rect(cx - w / 2f + 50f, cy + 250f, w - 100f, 36f), $"{TurnTimerSettings.Minutes:0.#} min per turn", optionLabelStyle);
             if (GUI.Button(new Rect(cx + w / 2f - 50f, cy + 250f, 50f, 36f), ">", optionStyle)) StepMinutes(+1);
             GUI.enabled = true;
+
+            // The AI's difficulty (Normal by default), remembered between sessions.
+            var difficulty = AI.AISettings.Difficulty;
+            if (GUI.Button(new Rect(cx - w / 2f, cy + 296f, w, 40f), $"AI difficulty: {difficulty}", optionStyle))
+                AI.AISettings.Difficulty = AI.AISettings.Next(difficulty);
         }
 
         private Vector2 mapScroll;

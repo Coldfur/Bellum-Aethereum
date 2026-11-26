@@ -56,13 +56,15 @@ namespace Eldoria.Tests
         [Test]
         public void MeleeWeaponsCanBeUsedInCloseRange()
         {
-            // A trooper in close range, given an Iron Claw: the claw works, the rifle doesn't.
+            // A trooper in close range, given an Iron Claw: the claw works normally, the rifle at −50% accuracy.
             var us = Spawn("InfantrySquad", Side.Player, Vector3.zero);
             Spawn("InfantrySquad", Side.AI, new Vector3(0f, 0f, 1.5f));
             var trooper = us.Leader;
             Assert.That(CloseRange.IsInCloseRange(trooper), Is.True);
             Assert.That(WeaponUse.CanUse(trooper, W("IronClaw")), Is.True, "Melee");
-            Assert.That(WeaponUse.CanUse(trooper, W("AssaultRifle")), Is.False);
+            Assert.That(WeaponUse.CanUse(trooper, W("AssaultRifle")), Is.True, "usable, but…");
+            Assert.That(CloseRange.PenaltyFor(trooper, new Weapon(W("AssaultRifle")))?.Value, Is.EqualTo(50), "…at −50% accuracy");
+            Assert.That(CloseRange.PenaltyFor(trooper, new Weapon(W("IronClaw"))), Is.Null, "no penalty for a Melee weapon");
             Assert.That(WeaponUse.CanUse(trooper, W("Pistol")), Is.True, "Pistol, as before");
         }
 

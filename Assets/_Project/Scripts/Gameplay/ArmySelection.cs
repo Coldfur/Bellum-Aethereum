@@ -31,6 +31,9 @@ namespace Eldoria.Gameplay
         /// </summary>
         public static bool DeploymentPhase { get; set; }
 
+        /// <summary>The AI's plan for this battle (see AI.AIPlans; chosen with its army; null in multiplayer).</summary>
+        public static string AIPlanId { get; set; }
+
         public static bool HasArmies => PlayerArmy != null && PlayerArmy.Count > 0 && AIArmy != null && AIArmy.Count > 0;
 
         public static void Set(IEnumerable<UnitTemplate> player, IEnumerable<UnitTemplate> ai, Faction playerFaction = null, Faction aiFaction = null,

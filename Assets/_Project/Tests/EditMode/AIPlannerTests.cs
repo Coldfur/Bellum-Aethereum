@@ -33,11 +33,16 @@ namespace Eldoria.Tests
             return k;
         }
 
+        /// <summary>A plain Normal plan with no roles (every unit advances), so the basic decisions can be tested alone.</summary>
+        private static readonly AIPlan TestPlan = new AIPlan { Id = "test", Name = "Test", Difficulty = AIDifficulty.Normal, Announcement = "" };
+
         [SetUp]
         public void SetUp()
         {
             Turns.ResetCounter();
             Turns.StartNextTurn();
+            AIBrain.ResetAll();
+            AIBrain.Configure(Side.AI, TestPlan);
             biological = Kw("Biological");
             officer = Kw("Officer");
 

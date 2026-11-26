@@ -156,7 +156,7 @@ namespace Eldoria.Tests
         // ---- Weapons ----
 
         [Test]
-        public void InCloseRangeOnlyAPistolCanBeUsed()
+        public void InCloseRangeASoldierWithAPistolSwitchesToIt()
         {
             var sergeant = MakeUnit("Squad", Side.Player, (sergeantT, Vector3.zero)).Soldiers[0];
             var trooper = MakeUnit("Squad 2", Side.Player, (trooperT, new Vector3(10, 0, 0))).Soldiers[0];
@@ -164,11 +164,11 @@ namespace Eldoria.Tests
 
             MakeUnit("Enemy", Side.AI, (trooperT, new Vector3(1, 0, 0)), (trooperT, new Vector3(11, 0, 0)));
             Assert.That(sergeant.WeaponFor(null).Name, Is.EqualTo("Pistol"), "switches to the pistol");
-            Assert.That(trooper.WeaponFor(null), Is.Null, "rifle only: can't shoot");
+            Assert.That(trooper.WeaponFor(null).Name, Is.EqualTo("Rifle"), "rifle only: shoots it anyway, at −50% accuracy");
         }
 
         [Test]
-        public void ASquadInCloseRangeShootsWithPistolsOnly()
+        public void ASquadInCloseRangeShootsWithPistolsOrRiflesAtMinus50()
         {
             var us = MakeUnit("Us", Side.Player, (sergeantT, Vector3.zero), (trooperT, new Vector3(4, 0, 0)), (trooperT, new Vector3(-6, 0, 0)));
             var them = MakeUnit("Them", Side.AI, (trooperT, new Vector3(0, 0, 1.5f)), (trooperT, new Vector3(4, 0, 1.5f)));
@@ -177,34 +177,38 @@ namespace Eldoria.Tests
             var r = UnitShooting.Resolve(us, them, false, new System.Random(1));
             var bySoldier = r.Shots.ToDictionary(s => s.Shooter);
             Assert.That(bySoldier[us.Soldiers[0]].Weapon.Name, Is.EqualTo("Pistol"));
-            Assert.That(bySoldier[us.Soldiers[1]].Weapon, Is.Null);
-            Assert.That(bySoldier[us.Soldiers[1]].Note, Does.Contain("close range"));
-            Assert.That(bySoldier[us.Soldiers[1]].Attack, Is.Null, "doesn't shoot");
+            Assert.That(bySoldier[us.Soldiers[1]].Weapon.Name, Is.EqualTo("Rifle"), "rifle only: shoots anyway");
+            Assert.That(bySoldier[us.Soldiers[1]].Attack.Accuracy.Penalties.Any(m => m.Source == CloseRange.StatusKeyword), Is.True, "with the close-range penalty");
             Assert.That(bySoldier[us.Soldiers[2]].Weapon.Name, Is.EqualTo("Rifle"));
         }
 
         // ---- Abilities ----
 
         [Test]
-        public void AWeaponAbilityCantBeUsedInCloseRangeButAnotherSoldierCanThrowIt()
+        public void AGrenadeCanStillBeThrownInCloseRange()
         {
-            var squad = MakeUnit("Squad", Side.Player, (sergeantT, Vector3.zero), (trooperT, new Vector3(4, 0, 0)));
-            MakeUnit("Enemy", Side.AI, (trooperT, new Vector3(0, 0, 1)));
+            // A blast doesn't roll to hit, so the close-range accuracy penalty has nothing to apply to.
+            var squad = MakeUnit("Squad", Side.Player, (sergeantT, Vector3.zero), (trooperT, new Vector3(1, 0, 0)));
+            MakeUnit("Enemy", Side.AI, (trooperT, new Vector3(0.5f, 0, 1)));
             var sergeant = squad.Soldiers[0];
-            Assert.That(ActiveAbilities.WhyCannotCast(sergeant, frag), Does.Contain("close range"));
-
-            var user = ActiveAbilities.UserFor(squad, frag);
-            Assert.That(user, Is.EqualTo(squad.Soldiers[1]), "the trooper out of close range throws it");
-            Assert.That(ActiveAbilities.Use(user, frag, targetPoint: new Vector3(4, 0, 8)).Used, Is.True);
+            Assert.That(CloseRange.IsInCloseRange(sergeant), Is.True);
+            Assert.That(ActiveAbilities.WhyCannotCast(sergeant, frag), Is.Null);
+            Assert.That(ActiveAbilities.Use(sergeant, frag, targetPoint: new Vector3(0, 0, 8)).Used, Is.True);
         }
 
         [Test]
-        public void IfEveryoneIsInCloseRangeTheGrenadeCantBeThrown()
+        public void ARifleInCloseRangeShootsAtMinus50Percent()
         {
-            var squad = MakeUnit("Squad", Side.Player, (sergeantT, Vector3.zero), (trooperT, new Vector3(1, 0, 0)));
-            MakeUnit("Enemy", Side.AI, (trooperT, new Vector3(0.5f, 0, 1)));
-            var user = ActiveAbilities.UserFor(squad, frag);
-            Assert.That(ActiveAbilities.Use(user, frag, targetPoint: new Vector3(0, 0, 8)).Reason, Does.Contain("close range"));
+            var squad = MakeUnit("Squad", Side.Player, (trooperT, Vector3.zero));
+            var enemy = MakeUnit("Enemy", Side.AI, (trooperT, new Vector3(0, 0, 1)));
+            var trooper = squad.Soldiers[0];
+            var rifle = trooper.WeaponFor(null);
+            Assert.That(rifle, Is.Not.Null, "no longer locked out");
+            Assert.That(CloseRange.UsableInCloseRange(rifle.HasKeyword), Is.False);
+            var keywords = KeywordRules.Evaluate(trooper, rifle, enemy.Soldiers[0]);
+            int close = Accuracy.ForAttack(trooper, rifle, false, Attack.AccuracyModifiers(trooper, rifle, keywords)).Final;
+            int normal = Accuracy.ForAttack(trooper, rifle, false, keywords.AccuracyModifiers).Final;
+            Assert.That(normal - close, Is.EqualTo(50), "−50% accuracy");
         }
 
         [Test]

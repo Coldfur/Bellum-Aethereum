@@ -80,28 +80,28 @@ namespace Eldoria.Tests
         public void ImperialMandateGivesNearbyFriendlyBiologicalSoldiersOnePenetration()
         {
             var xtara = Spawn("Crown Princess X'tara", Side.AI, new Vector3(0f, 0f, 0f), Draconis).Leader;
-            var squad = Spawn("Dragonborn Squad", Side.AI, new Vector3(-20f, 0f, 0f), Draconis);
-            var dragonborn = squad.LivingSoldiers.First();
+            var squad = Spawn("Drakkin Squad", Side.AI, new Vector3(-20f, 0f, 0f), Draconis);
+            var drakkin = squad.LivingSoldiers.First();
             var tank = Spawn("Tyrant Hover-tank", Side.AI, new Vector3(20f, 0f, 0f), Draconis).Leader;
             var enemy = Spawn("ISF Rifle Squad", Side.Player, new Vector3(0f, 0f, -18f), Isf).LivingSoldiers.First();
 
-            dragonborn.transform.position = new Vector3(8f, 0f, 0f);
+            drakkin.transform.position = new Vector3(8f, 0f, 0f);
             tank.transform.position = new Vector3(-8f, 0f, 3f);
-            foreach (var s in new[] { dragonborn, tank, xtara, enemy }) NearbyKeywords.Refresh(s, s.Position);
-            Assert.That(dragonborn.HasKeyword("Under Imperial Mandate"), Is.True, "8 m away");
+            foreach (var s in new[] { drakkin, tank, xtara, enemy }) NearbyKeywords.Refresh(s, s.Position);
+            Assert.That(drakkin.HasKeyword("Under Imperial Mandate"), Is.True, "8 m away");
             Assert.That(tank.HasKeyword("Under Imperial Mandate"), Is.False, "not machines");
             Assert.That(xtara.HasKeyword("Under Imperial Mandate"), Is.False, "not X'tara herself");
             Assert.That(enemy.HasKeyword("Under Imperial Mandate"), Is.False, "not the enemy");
 
-            var weapon = dragonborn.WeaponFor(null);
-            var outcome = KeywordRules.Evaluate(dragonborn, weapon, enemy);
+            var weapon = drakkin.WeaponFor(null);
+            var outcome = KeywordRules.Evaluate(drakkin, weapon, enemy);
             Assert.That(outcome.PenetrationBonus, Is.EqualTo(1));
             Assert.That(Attack.PenetrationFor(weapon.PenetrationValue, outcome), Is.EqualTo(weapon.PenetrationValue + 1));
             Assert.That(Attack.PenetrationFor(null, outcome), Is.Null, "a weapon with no penetration value stays without one");
 
-            dragonborn.transform.position = new Vector3(18f, 0f, 0f);
-            NearbyKeywords.Refresh(dragonborn, dragonborn.Position);
-            Assert.That(dragonborn.HasKeyword("Under Imperial Mandate"), Is.False, "18 m away");
+            drakkin.transform.position = new Vector3(18f, 0f, 0f);
+            NearbyKeywords.Refresh(drakkin, drakkin.Position);
+            Assert.That(drakkin.HasKeyword("Under Imperial Mandate"), Is.False, "18 m away");
         }
 
         [Test]

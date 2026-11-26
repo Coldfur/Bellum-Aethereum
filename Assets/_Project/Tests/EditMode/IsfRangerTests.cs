@@ -78,7 +78,7 @@ namespace Eldoria.Tests
             var ranger = UnitFactory.Spawn(Ranger, Side.Player, Vector3.zero, Quaternion.identity);
             var buddy = UnitFactory.Spawn(Catalog.Available.Single(u => u.displayName == "Field Commander"), Side.Player,
                 new Vector3(1f, 0f, 0f), Quaternion.identity);
-            var enemy = UnitFactory.Spawn(Catalog.Available.Single(u => u.displayName == "Dragonborn Squad"), Side.AI,
+            var enemy = UnitFactory.Spawn(Catalog.Available.Single(u => u.displayName == "Drakkin Squad"), Side.AI,
                 new Vector3(0f, 0f, 15f), Quaternion.Euler(0f, 180f, 0f));
             try
             {
@@ -97,9 +97,9 @@ namespace Eldoria.Tests
                 var byRanger = KeywordRules.Evaluate(r, r.PrimaryWeapon, shooter).AccuracyModifiers;
                 Assert.That(byRanger.Any(m => m.Type == AccuracyModifierType.Penalty), Is.False, "the Ranger's own shots aren't affected");
 
-                int dragonborn = shooter.Accuracy;
+                int drakkin = shooter.Accuracy;
                 var result = Accuracy.ForAttack(shooter, shooter.PrimaryWeapon, false, atRanger);
-                Assert.That(result.Final, Is.EqualTo(dragonborn - 25), "75% becomes 50%");
+                Assert.That(result.Final, Is.EqualTo(drakkin - 25), "75% becomes 50%");
             }
             finally
             {

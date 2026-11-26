@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3be3048eed6de9b48a1a9ab3da6b5b67, type: 3}
-  m_Name: DragonbornSkymasterSquad
+  m_Name: DrakkinSkymasterSquad
   m_EditorClassIdentifier: Eldoria::Eldoria.Units.UnitTemplate
-  displayName: Dragonborn Skymaster Squad
+  displayName: Drakkin Skymaster Squad
   role: 3
-  description: 'Dragonborn shock troops on jetpacks: a Skylord and four Skymasters
+  description: 'Drakkin shock troops on jetpacks: a Skylord and four Skymasters
     (10 health, Armor Level 2, 75% accuracy). They move 40 m (80 m sprinting), and
     their Jump Packs carry them onto walls, crates and anything else they can climb
     at no extra cost, so they can strike anywhere on the field. Each fires Twin Raptor

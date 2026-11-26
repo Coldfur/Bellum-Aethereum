@@ -11,8 +11,8 @@ namespace Eldoria.Tests
 {
     /// <summary>
     /// The Draconis Imperialis's Headtakers (Heavy Support, only with Crown Princess X'tara): a Headtaker Sergeant and 4
-    /// Headtakers with the Dragonborn Footman's stats, Energy Spears (Damage 5, Penetration 7, +50%, 2 m, Melee) and
-    /// Combat Stimulants (damage reduction 1). White Dragonborn with red eyes and glowing blue spears.
+    /// Headtakers with the Drakkin Footman's stats, Energy Spears (Damage 5, Penetration 7, +50%, 2 m, Melee) and
+    /// Combat Stimulants (damage reduction 1). White Drakkin with red eyes and glowing blue spears.
     /// </summary>
     public class HeadtakersTests
     {
@@ -32,7 +32,7 @@ namespace Eldoria.Tests
             Assert.That(unit.members.Single().soldier.displayName, Is.EqualTo("Headtaker"));
             Assert.That(unit.members.Single().count, Is.EqualTo(4));
             Assert.That(unit.RequiredCommanders.Select(c => c.displayName), Is.EqualTo(new[] { "Crown Princess X'tara" }));
-            Assert.That(unit.description, Does.StartWith("These Dragonborn have been custom engineered for X'tara using her DNA."));
+            Assert.That(unit.description, Does.StartWith("These Drakkin have been custom engineered for X'tara using her DNA."));
 
             var hierarch = UnitNamed("Dragon Hierarch");
             Assert.That(ArmyRules.WhyCannotAdd(new List<UnitTemplate> { hierarch }, unit, Draconis), Is.EqualTo("Needs Crown Princess X'tara in the army"));
@@ -42,7 +42,7 @@ namespace Eldoria.Tests
         [Test]
         public void TheyHaveTheFootmansStatsAnEnergySpearAndCombatStimulants()
         {
-            var footman = UnitNamed("Dragonborn Squad").members.Single().soldier;
+            var footman = UnitNamed("Drakkin Squad").members.Single().soldier;
             foreach (var s in Headtakers.Roster().Distinct())
             {
                 Assert.That((s.health, s.armorLevel, s.accuracy, s.movementRange, s.radius, s.height),
@@ -51,7 +51,7 @@ namespace Eldoria.Tests
                 Assert.That(s.weapons.Select(w => w.displayName), Is.EqualTo(new[] { "Energy Spear" }));
                 Assert.That(s.abilities.Select(a => a.displayName), Is.EqualTo(new[] { "Combat Stimulants" }));
                 var parts = s.prefab.GetComponentsInChildren<Renderer>();
-                Assert.That(parts.Single(r => r.name == "Torso").sharedMaterial.name, Is.EqualTo("Dragon_White"), "white Dragonborn");
+                Assert.That(parts.Single(r => r.name == "Torso").sharedMaterial.name, Is.EqualTo("Dragon_White"), "white Drakkin");
                 Assert.That(parts.Where(r => r.name == "Eye").All(r => r.sharedMaterial.name == "Dragon_Red_Eye"), Is.True, "red eyes");
                 Assert.That(parts.Single(r => r.name == "Energy Blade").sharedMaterial.name, Is.EqualTo("Energy_Blade"), "a glowing blue spear head");
             }

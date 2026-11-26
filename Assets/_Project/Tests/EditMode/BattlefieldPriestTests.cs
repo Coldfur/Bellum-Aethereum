@@ -187,17 +187,17 @@ namespace Eldoria.Tests
         }
 
         [Test]
-        public void ThePriestsSpellsPlayTheHallelujah()
+        public void ThePriestsSpellsAreSpellsWithNoSoundFileOfTheirOwn()
         {
+            // Spells without a sound file of their own play the game's synthesised spell shimmer (see CombatAudio).
             var p = TestArmies.BattlePriest.leader;
             foreach (var spell in p.abilities)
             {
                 Assert.That(spell.IsSpell, Is.True);
-                Assert.That(spell.castSound, Is.Not.Null, spell.displayName);
-                Assert.That(spell.castSound.name, Is.EqualTo("Hallelujah"));
+                Assert.That(spell.castSound, Is.Null, spell.displayName);
             }
             var lead = AssetDatabase.LoadAssetAtPath<Ability>($"{Data}/Abilities/LeadFromTheFront.asset");
-            Assert.That(lead.castSound, Is.Null, "not a spell, no sound");
+            Assert.That(lead.IsSpell, Is.False, "not a spell, no sound");
         }
 
         [Test]

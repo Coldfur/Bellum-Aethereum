@@ -6,9 +6,10 @@ namespace Eldoria.Gameplay
 {
     /// <summary>
     /// Sound only. Starts itself when play begins.
-    ///  - Gunshot (Resources/Audio/Gunshot) when a unit finishes a volley in which at least one soldier fired,
-    ///    for any unit, player or AI.
-    ///  - An ability's cast sound (e.g. the Battle Priest's spells: Hallelujah) when it is used successfully.
+    ///  - A gunshot when a unit finishes a volley in which at least one soldier fired, for any unit, player or AI
+    ///    (Resources/Audio/Gunshot if present, otherwise a synthesised shot).
+    ///  - An ability's cast sound when it is used successfully: its own (Ability.castSound) if it has one, otherwise, for a
+    ///    Spell, a synthesised shimmer.
     ///  - A bell when the player's turn starts (Resources/Audio/Bell if present, otherwise a synthesised bell): the turn of
     ///    the side this computer plays (<see cref="LocalSide"/>), so in multiplayer each player hears it on their own turn.
     ///  - Error sound when an order is refused, e.g. Divine Healing on a soldier at full health
@@ -26,6 +27,7 @@ namespace Eldoria.Gameplay
         private AudioClip volleySound;
         private AudioClip errorSound;
         private AudioClip bellSound;
+        private AudioClip spellSound;
 
         /// <summary>How many times the volley sound has been played (for tests).</summary>
         public static int VolleySoundsPlayed { get; private set; }
@@ -38,6 +40,10 @@ namespace Eldoria.Gameplay
 
         /// <summary>How many times the your-turn bell has rung (for tests).</summary>
         public static int BellsPlayed { get; private set; }
+        /// <summary>Are the gunshot, spell, bell and error sounds ready (for the smoke test)?</summary>
+        public static bool SoundsReady => instance != null && instance.volleySound != null && instance.spellSound != null
+                                          && instance.bellSound != null && instance.errorSound != null;
+
         /// <summary>How many times the error sound has been played (for tests).</summary>
         public static int ErrorSoundsPlayed { get; private set; }
 
@@ -64,7 +70,8 @@ namespace Eldoria.Gameplay
             source.playOnAwake = false;
             source.spatialBlend = 0f; // heard the same wherever the camera is
             volleySound = Resources.Load<AudioClip>(VolleySoundPath);
-            if (volleySound == null) Debug.LogWarning($"[Eldoria] No volley sound at Resources/{VolleySoundPath}.");
+            if (volleySound == null) volleySound = SynthesiseGunshot();
+            spellSound = SynthesiseSpellShimmer();
             errorSound = Resources.Load<AudioClip>(ErrorSoundPath);
             if (errorSound == null) errorSound = SynthesiseErrorSound();
             bellSound = Resources.Load<AudioClip>(BellSoundPath);
@@ -91,10 +98,12 @@ namespace Eldoria.Gameplay
 
         private void OnAbilityUsed(Units.Soldier user, Units.Ability ability, AbilityResult result)
         {
-            if (ability == null || ability.castSound == null) return;
-            source.PlayOneShot(ability.castSound);
+            if (ability == null) return;
+            var clip = ability.castSound != null ? ability.castSound : ability.IsSpell ? spellSound : null;
+            if (clip == null) return;
+            source.PlayOneShot(clip);
             CastSoundsPlayed++;
-            LastCastSound = ability.castSound;
+            LastCastSound = clip;
         }
 
         /// <summary>A side's turn starts: if it's this player's, ring the bell (not for the opponent's or the AI's turn).</summary>
@@ -123,6 +132,56 @@ namespace Eldoria.Gameplay
                 data[i] = v * strike * 0.22f;
             }
             var clip = AudioClip.Create("Bell", data.Length, 1, rate, false);
+            clip.SetData(data, 0);
+            return clip;
+        }
+
+        /// <summary>A gunshot: a sharp crack of noise with a quick low thump, dying away fast.</summary>
+        private static AudioClip SynthesiseGunshot()
+        {
+            const int rate = 44100;
+            const float length = 0.45f;
+            var data = new float[(int)(length * rate)];
+            var rng = new System.Random(7);
+            float low = 0f;
+            for (int i = 0; i < data.Length; i++)
+            {
+                float t = (float)i / rate;
+                float noise = (float)(rng.NextDouble() * 2.0 - 1.0);
+                low += (noise - low) * 0.08f;   // a muffled copy of the noise for the body of the shot
+                float crack = noise * Mathf.Exp(-t * 60f);
+                float body = low * 2.5f * Mathf.Exp(-t * 9f);
+                float thump = Mathf.Sin(2f * Mathf.PI * 70f * t) * Mathf.Exp(-t * 25f);
+                data[i] = Mathf.Clamp((crack * 0.6f + body + thump * 0.5f) * 0.45f, -1f, 1f);
+            }
+            var clip = AudioClip.Create("Gunshot", data.Length, 1, rate, false);
+            clip.SetData(data, 0);
+            return clip;
+        }
+
+        /// <summary>A spell: a soft rising shimmer of bell-like tones (a major chord, swelling in and fading out).</summary>
+        private static AudioClip SynthesiseSpellShimmer()
+        {
+            const int rate = 44100;
+            const float length = 1.4f;
+            var notes = new[] { 523.25f, 659.25f, 783.99f, 1046.5f };   // C5 E5 G5 C6
+            var data = new float[(int)(length * rate)];
+            for (int i = 0; i < data.Length; i++)
+            {
+                float t = (float)i / rate;
+                float v = 0f;
+                for (int n = 0; n < notes.Length; n++)
+                {
+                    float start = n * 0.08f;   // the notes come in one after another
+                    if (t < start) continue;
+                    float tn = t - start;
+                    float env = Mathf.Min(1f, tn / 0.05f) * Mathf.Exp(-tn * 2.2f);
+                    float vibrato = 1f + 0.003f * Mathf.Sin(2f * Mathf.PI * 5f * tn);
+                    v += Mathf.Sin(2f * Mathf.PI * notes[n] * vibrato * tn) * env;
+                }
+                data[i] = v * 0.12f;
+            }
+            var clip = AudioClip.Create("Spell", data.Length, 1, rate, false);
             clip.SetData(data, 0);
             return clip;
         }

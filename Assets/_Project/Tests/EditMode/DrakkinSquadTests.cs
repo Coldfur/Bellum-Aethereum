@@ -9,11 +9,11 @@ using UnityEngine;
 namespace Eldoria.Tests
 {
     /// <summary>
-    /// The Draconis Imperialis's Dragonborn Squad (Infantry): 1 Dragonborn Sergeant + 4 Dragonborn Footmen, all Health 10,
+    /// The Draconis Imperialis's Drakkin Squad (Infantry): 1 Drakkin Sergeant + 4 Drakkin Footmen, all Health 10,
     /// Armor 2, Accuracy 75%, Move 10 m, Biological, each with a Dragon Glaive (Range) (Damage 5, Shots 1, Penetration 1,
     /// 20 m) and a Dragon Glaive (melee) (Damage 5, Shots 1, Penetration 2, +25%, 2 m, Melee).
     /// </summary>
-    public class DragonbornSquadTests
+    public class DrakkinSquadTests
     {
         private readonly List<Object> created = new List<Object>();
 
@@ -26,7 +26,7 @@ namespace Eldoria.Tests
 
         private static UnitCatalog Catalog => UnitCatalog.Load();
         private static Faction Draconis => Catalog.Factions.ElementAt(1);
-        private static UnitTemplate Squad => Catalog.Available.Single(u => u.displayName == "Dragonborn Squad");
+        private static UnitTemplate Squad => Catalog.Available.Single(u => u.displayName == "Drakkin Squad");
 
         private Unit Spawn(UnitTemplate template, Side side, Vector3 at)
         {
@@ -36,14 +36,14 @@ namespace Eldoria.Tests
         }
 
         [Test]
-        public void TheDragonbornSquadIsADraconisInfantryUnitOfASergeantAndFourFootmen()
+        public void TheDrakkinSquadIsADraconisInfantryUnitOfASergeantAndFourFootmen()
         {
             var squad = Squad;
             Assert.That(Draconis.Has(squad), Is.True);
             Assert.That(Catalog.Factions.First().Has(squad), Is.False, "not the ISF's");
             Assert.That(squad.role, Is.EqualTo(UnitRole.Infantry));
             Assert.That(squad.Size, Is.EqualTo(5));
-            Assert.That(ArmyRules.Composition(squad), Is.EqualTo("Dragonborn Sergeant + 4× Dragonborn Footman"));
+            Assert.That(ArmyRules.Composition(squad), Is.EqualTo("Drakkin Sergeant + 4× Drakkin Footman"));
             var hierarch = Catalog.Available.Single(u => u.displayName == "Dragon Hierarch");
             Assert.That(ArmyRules.IsValid(new List<UnitTemplate> { hierarch, squad, squad, squad }, Draconis), Is.True, "Infantry can be taken more than once");
         }
@@ -53,8 +53,8 @@ namespace Eldoria.Tests
         {
             var sergeant = Squad.leader;
             var footman = Squad.members.Single().soldier;
-            Assert.That(sergeant.displayName, Is.EqualTo("Dragonborn Sergeant"));
-            Assert.That(footman.displayName, Is.EqualTo("Dragonborn Footman"));
+            Assert.That(sergeant.displayName, Is.EqualTo("Drakkin Sergeant"));
+            Assert.That(footman.displayName, Is.EqualTo("Drakkin Footman"));
             foreach (var s in new[] { sergeant, footman })
             {
                 Assert.That((s.health, s.armorLevel, s.accuracy, s.movementRange), Is.EqualTo((10, 2, 75, 10f)), s.displayName);
@@ -68,8 +68,8 @@ namespace Eldoria.Tests
             Assert.That(sergeant.prefab, Is.Not.SameAs(footman.prefab), "the Sergeant has its own model (gold crest)");
             Assert.That(UnitInfo.SoldierLines(Squad), Is.EqualTo(new[]
             {
-                "Dragonborn Sergeant — Health 10 · Armor 2 · Accuracy 75% · Move 10 m (sprint 20 m) · Dragon Glaive (Range), Dragon Glaive (melee)",
-                "4× Dragonborn Footman — Health 10 · Armor 2 · Accuracy 75% · Move 10 m (sprint 20 m) · Dragon Glaive (Range), Dragon Glaive (melee)",
+                "Drakkin Sergeant — Health 10 · Armor 2 · Accuracy 75% · Move 10 m (sprint 20 m) · Dragon Glaive (Range), Dragon Glaive (melee)",
+                "4× Drakkin Footman — Health 10 · Armor 2 · Accuracy 75% · Move 10 m (sprint 20 m) · Dragon Glaive (Range), Dragon Glaive (melee)",
             }));
         }
 
@@ -95,8 +95,8 @@ namespace Eldoria.Tests
         [Test]
         public void TheyShootWithTheGlaivesRifleAndSwitchToItsBladeInCloseRange()
         {
-            var dragonborn = Spawn(Squad, Side.AI, Vector3.zero);
-            var footman = dragonborn.Soldiers.First(s => s.Template.displayName == "Dragonborn Footman");
+            var drakkin = Spawn(Squad, Side.AI, Vector3.zero);
+            var footman = drakkin.Soldiers.First(s => s.Template.displayName == "Drakkin Footman");
             var isf = Spawn(Catalog.Available.Single(u => u.displayName == "ISF Rifle Squad"), Side.Player, new Vector3(0f, 0f, -15f));
             var target = isf.Soldiers[0];
 

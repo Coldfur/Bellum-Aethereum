@@ -57,7 +57,7 @@ namespace Eldoria.Tests
         public void ItCantSprintAndIsNeverInCloseRange()
         {
             var unit = UnitFactory.Spawn(Mbt, Side.Player, Vector3.zero, Quaternion.identity);
-            var enemy = UnitFactory.Spawn(Catalog.Available.Single(u => u.displayName == "Dragonborn Squad"), Side.AI,
+            var enemy = UnitFactory.Spawn(Catalog.Available.Single(u => u.displayName == "Drakkin Squad"), Side.AI,
                 new Vector3(0f, 0f, 2.2f), Quaternion.Euler(0f, 180f, 0f));
             try
             {

@@ -134,7 +134,7 @@ namespace Eldoria.Tests
             int errorsBefore = CombatAudio.ErrorSoundsPlayed;
             int castsBefore = CombatAudio.CastSoundsPlayed;
             var refused = controller.UseAbility(healing, priest, healthy);
-            Assert.That(CombatAudio.CastSoundsPlayed, Is.EqualTo(castsBefore), "no hallelujah for a refused target");
+            Assert.That(CombatAudio.CastSoundsPlayed, Is.EqualTo(castsBefore), "no spell sound for a refused target");
             Assert.That(refused.Used, Is.False);
             Assert.That(refused.Reason, Does.Contain("full health"));
             Assert.That(CombatAudio.ErrorSoundsPlayed, Is.EqualTo(errorsBefore + 1), "error sound");
@@ -147,8 +147,8 @@ namespace Eldoria.Tests
             Assert.That(wounded.Health, Is.EqualTo(wounded.MaxHealth));
             Assert.That(controller.TargetingAbility, Is.Null);
             Assert.That(CombatAudio.ErrorSoundsPlayed, Is.EqualTo(errorsBefore + 1), "no error for a valid target");
-            Assert.That(CombatAudio.CastSoundsPlayed, Is.EqualTo(castsBefore + 1), "the hallelujah plays once");
-            Assert.That(CombatAudio.LastCastSound.name, Is.EqualTo("Hallelujah"));
+            Assert.That(CombatAudio.CastSoundsPlayed, Is.EqualTo(castsBefore + 1), "the spell sound plays once");
+            Assert.That(CombatAudio.LastCastSound.name, Is.EqualTo("Spell"), "the synthesised spell shimmer");
         }
 
         [UnityTest]
@@ -224,7 +224,7 @@ namespace Eldoria.Tests
             var r = controller.OrderShoot(enemy);
             Assert.That(r, Is.Not.Null);
             Assert.That(CombatAudio.VolleySoundsPlayed, Is.EqualTo(soundsBefore + 1), "the gunshot plays once when the volley ends");
-            Assert.That(Resources.Load<AudioClip>(CombatAudio.VolleySoundPath), Is.Not.Null);
+            Assert.That(CombatAudio.SoundsReady, Is.True, "the synthesised gunshot is ready");
             Assert.That(r.HasLineOfSight, Is.True);
             Assert.That(r.Shots.Count, Is.EqualTo(10), "every soldier picks a target");
             Assert.That(r.ObjectsInLineOfSight.Select(o => o.DisplayName), Does.Contain("Shipping Container"));

@@ -1902,7 +1902,7 @@ GameObject:
   - component: {fileID: 5731753269210669238}
   - component: {fileID: 401283104009491352}
   m_Layer: 8
-  m_Name: DragonbornFootman
+  m_Name: DrakkinFootman
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

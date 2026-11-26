@@ -2,14 +2,14 @@
 
 > **Four factions, all playable:** the International Space Force of Humanity
 > (Field Commander, Master Sergeant Jakoby, Marshal Command Tank, ISF Rifle Squad, Heavy Weapons Team, Mortar Team, Sagittarius MBT, Olympian Mech, ISF Ranger, ISF Boarding Team, ISF Combat Engineer, ISF Combat Medic, Fist of Mars, Workhorse Transport), the Imperial Army of The Draconis Imperialis (Dragon
-> Hierarch, Crown Princess X'tara, Dragonborn Exemplar, Dragonborn Squad, Kobold Militia, Dragonborn Skymaster Squad, Tyrant Hover-tank, Kobold Mechanist, Kobold Heartstrike Spear Team, Headtakers, Feral Kobolds, Kobold Zealot) and the Most Holy Army of The Rask Divine Collective (Rask Ultima, Rask Rifle Team, Stinger Heavy Robot, Intimidator Medium Robot, Rask Blackhand, Rask Redhand, Rask Reliquary, Beasthunter Cavalry) and the Sphinxian Republic (Sphinxian Lady of War, Sphinxian Adept Cohort, Sphinxian Rifle Cohort, Sphinxian Weaver, Sphinxian Distruptrix). Every game system is here (army lists and factions, movement,
+> Hierarch, Crown Princess X'tara, Drakkin Exemplar, Drakkin Squad, Kobold Militia, Drakkin Skymaster Squad, Tyrant Hover-tank, Kobold Mechanist, Kobold Heartstrike Spear Team, Headtakers, Feral Kobolds, Kobold Zealot) and the Most Holy Army of The Rask Divine Collective (Rask Ultima, Rask Rifle Team, Stinger Heavy Robot, Intimidator Medium Robot, Rask Blackhand, Rask Redhand, Rask Reliquary, Beasthunter Cavalry) and the Sphinxian Republic (Sphinxian Lady of War, Sphinxian Adept Cohort, Sphinxian Rifle Cohort, Sphinxian Weaver, Sphinxian Distruptrix). Every game system is here (army lists and factions, movement,
 > terrain and cover, shooting, keywords, abilities, the AI, multiplayer, the seven maps and the menus). The weapons,
 > abilities, keywords and placeholder soldier models are kept as a starting kit for new units.
 
 Ground Invasion is a space opera turn-based strategy game focused on company-level warfare across a variety of
 battlefields. Its tone sits between Star Trek and Warhammer 40k. The Free Nations Alliance (humanity, the Skael, the
 Chrome, the Sphinxians, and associates such as the Rask and the Hive) faces Draconis Imperialis, the empire of the
-Dragons and their bred Kobold and Dragonborn castes, across an uneasy cease-fire. The setting and its races are
+Dragons and their bred Kobold and Drakkin castes, across an uneasy cease-fire. The setting and its races are
 described in [`Docs/Lore.md`](Docs/Lore.md).
 
 The goal of this project is to offer the tactical freedom of tabletop wargames with the convenience and tactical
@@ -174,7 +174,7 @@ At a glance:
 | Faction | Race | Colour | Flag |
 |---|---|---|---|
 | **International Space Force of Humanity** | Humanity (Free Nations Alliance) | grey (#aaaaaa) | navy over steel grey, a silver-rimmed shield bearing Terra in orbit under the Alliance star (humanity, the Shield Bearer) |
-| **Imperial Army of The Draconis Imperialis** | Dragons, Dragonborn and Kobolds | imperial crimson | crimson with a gold border, black dragon wings spread around a gold crown and lozenge |
+| **Imperial Army of The Draconis Imperialis** | Dragons, Drakkin and Kobolds | imperial crimson | crimson with a gold border, black dragon wings spread around a gold crown and lozenge |
 | **Most Holy Army of The Rask Divine Collective** | Rask (Alliance associate) | ochre/bronze | ochre with a brown hoist of three diamonds, a radiant halo around a gear, hammer and chisel (God the Craftsman) |
 | **Sphinxian Republic** | Sphinxians (Free Nations Alliance) | psionic violet | violet with a gold hoist, a green cat's eye ringed by psionic waves |
 
@@ -202,9 +202,9 @@ threads to the brain caste's eye).
 | **ISF Combat Engineer** | International Space Force of Humanity | Specialist | ISF Combat Engineer (the ISF Rifleman's stats; Solo; Assault Rifle; Repair Kit: repairs a friendly Mechanical soldier within 5 m for 10) |
 | **ISF Combat Medic** | International Space Force of Humanity | Specialist | ISF Combat Medic (the ISF Rifleman's stats; Solo; Assault Rifle; Medkit: heals a friendly Biological soldier within 5 m for 5) |
 | **Fist of Mars** | International Space Force of Humanity | Specialist | Fist of Mars (the Sagittarius MBT's stats with Accuracy 125% and Unique: only one per army; the Sagittarius model with a red Symbol of Mars on both sides of the turret) |
-| **Dragon Hierarch** | Imperial Army of The Draconis Imperialis | Commander | Dragon Hierarch (Health 15, Armor 2, Accuracy 50%, Move 30 m, Large; Dragon Claw, a 2 m melee weapon) + 2 Dragonborn Honorguard (the Dragonborn Footman's stats with 95% accuracy) |
+| **Dragon Hierarch** | Imperial Army of The Draconis Imperialis | Commander | Dragon Hierarch (Health 15, Armor 2, Accuracy 50%, Move 30 m, Large; Dragon Claw, a 2 m melee weapon) + 2 Drakkin Honorguard (the Drakkin Footman's stats with 95% accuracy) |
 | **Crown Princess X'tara** | Imperial Army of The Draconis Imperialis | Commander | Crown Princess X'tara (a white dragon with red eyes, golden armor and a braced right foreleg; the Dragon Hierarch's stats with Accuracy 100% and Unique; Imperial Igniter: the Flamethrower with 5 shots; Dragon Claw; Imperial Mandate: +1 penetration for friendly Biological soldiers within 15 m) |
-| **Headtakers** | Imperial Army of The Draconis Imperialis | Heavy Support | Headtaker Sergeant + 4 Headtakers, only with Crown Princess X'tara (white Dragonborn with red eyes; the Dragonborn Footman's stats; Energy Spear: Damage 5, Penetration 7, +50%, 2 m, Melee; Combat Stimulants: damage reduction 1) |
+| **Headtakers** | Imperial Army of The Draconis Imperialis | Heavy Support | Headtaker Sergeant + 4 Headtakers, only with Crown Princess X'tara (white Drakkin with red eyes; the Drakkin Footman's stats; Energy Spear: Damage 5, Penetration 7, +50%, 2 m, Melee; Combat Stimulants: damage reduction 1) |
 | **Feral Kobolds** | Imperial Army of The Draconis Imperialis | Infantry | 1 Headtaker (with Swarm) + 9 Feral Kobolds, only with Crown Princess X'tara (albino kobolds without weapons; the Kobold Militiaman's stats with Move 25 m; Sharp Claws: Damage 2, Shots 4, Penetration 1, 2 m, Melee; Adrenal Implant: damage reduction 2) |
 | **Kobold Zealot** | Imperial Army of The Draconis Imperialis | Specialist | Kobold Zealot, only with Crown Princess X'tara (an albino kobold with a bulky device on its back; the Feral Kobold's stats, no weapon; Absolution Device: Absolution, detonate it for 10 damage at penetration 7 to everyone within 10 m, and the Zealot dies; Deadman Switch, the same blast when it's killed) |
 | **Rask Ultima** | Most Holy Army of The Rask Divine Collective | Commander | Rask Ultima (the Rask Rifleman's stats with Health 10 and Armor 2; Biological, Solo, Officer; Pistol) |
@@ -221,12 +221,12 @@ threads to the brain caste's eye).
 | **Intimidator Medium Robot** | Most Holy Army of The Rask Divine Collective | Heavy Support | Intimidator Medium Robot (a gorilla-like four-legged robot: Health 10, Armor 3, Accuracy 75%, Move 30; Mechanical, Robotic, Large; Stabilizers; Twin Intimidator Machine Guns: the Machine Gun with 10 shots, one on each shoulder) |
 | **Stinger Heavy Robot** | Most Holy Army of The Rask Divine Collective | Heavy Support | Stinger Heavy Robot (a six-legged beetle robot: Health 25, Armor 5, Accuracy 75%, Move 30; Mechanical, Heavy, Robotic, Large; Stabilizers; Plasma Mortar: an area attack once a turn, a 2.5 m blast up to 50 m away with the Mortar Launcher's stats) |
 | **Kobold Militia** | Imperial Army of The Draconis Imperialis | Infantry | Kobold Sergeant + 19 Kobold Militiamen (Health 5, Armor 0, Accuracy 50%, Move 20 m, Swarm; Fang Casters, the Draconis name for the Assault Rifle) |
-| **Dragonborn Exemplar** | Imperial Army of The Draconis Imperialis | Commander | Dragonborn Exemplar (the Dragonborn Footman's stats with double the health, Solo and Officer; Raptor Pistol and Ceremonial Blade, the Draconis Broadsword; Empowering Presence: other friendly soldiers within 15 m get +2 damage) |
-| **Dragonborn Skymaster Squad** | Imperial Army of The Draconis Imperialis | Specialist | Dragonborn Skylord + 4 Dragonborn Skymasters (the Dragonborn Footman's stats with Move 40 and Jump Pack: climbing costs no movement; Twin Raptor Pistols: Damage 4, 2 shots, Penetration 1, 20 m, Pistol) |
+| **Drakkin Exemplar** | Imperial Army of The Draconis Imperialis | Commander | Drakkin Exemplar (the Drakkin Footman's stats with double the health, Solo and Officer; Raptor Pistol and Ceremonial Blade, the Draconis Broadsword; Empowering Presence: other friendly soldiers within 15 m get +2 damage) |
+| **Drakkin Skymaster Squad** | Imperial Army of The Draconis Imperialis | Specialist | Drakkin Skylord + 4 Drakkin Skymasters (the Drakkin Footman's stats with Move 40 and Jump Pack: climbing costs no movement; Twin Raptor Pistols: Damage 4, 2 shots, Penetration 1, 20 m, Pistol) |
 | **Kobold Mechanist** | Imperial Army of The Draconis Imperialis | Specialist | Kobold Mechanist (the Kobold Militiaman's stats with Armor 1 and Solo; Fang Caster; a Repair Kit as standard) |
 | **Kobold Heartstrike Spear Team** | Imperial Army of The Draconis Imperialis | Specialist | Kobold Sergeant + 4 Kobold Riflemen (the Kobold Militiaman's stats; anti-tank mines on rods; Heartstrike Spear: Damage 2, Penetration 6, 10 m) |
 | **Tyrant Hover-tank** | Imperial Army of The Draconis Imperialis | Heavy Support | Tyrant Hover-tank (a dagger-shaped hover-tank with a Kobold pilot: Health 15, Armor 4, Accuracy 100%, Move 30; Mechanical, Unstable, Large, Hover: terrain can't reduce its movement; Tyrant Railgun: Damage 5, Penetration 7, 50 m, Manual Load) |
-| **Dragonborn Squad** | Imperial Army of The Draconis Imperialis | Infantry | Dragonborn Sergeant + 4 Dragonborn Footmen (Health 10, Armor 2; Dragon Glaive: a 20 m rifle and a 2 m Melee blade) |
+| **Drakkin Squad** | Imperial Army of The Draconis Imperialis | Infantry | Drakkin Sergeant + 4 Drakkin Footmen (Health 10, Armor 2; Dragon Glaive: a 20 m rifle and a 2 m Melee blade) |
 | **ISF Rifle Squad** | International Space Force of Humanity | Infantry | ISF Rifleman Sergeant + 9 ISF Riflemen (Armor 2, Assault Rifles, Frag Grenades, each swappable for a Medkit or Repair Kit) |
 | **Heavy Weapons Team** | International Space Force of Humanity | Heavy Support | ISF Rifleman Sergeant (Pistol) + 3 ISF Riflemen (Assault Rifles) + ISF Heavy Weapons (Machine Gun, Rocket Launcher or Flamethrower); Armor 2 |
 
@@ -234,7 +234,7 @@ A **unit** (Data/Units) is a leader soldier plus other soldiers; each **soldier*
 weapons, abilities and a model. After adding them, run **Ground Invasion > Rebuild Unit Catalog** so the army builder lists
 them (and add each unit to its faction's unit list). They're created in code
 (`SquadBuilder.EnsureFieldCommander`, `EnsureIsfRifleSquad`, `EnsureHeavyWeaponsTeam`, `EnsureIsfRanger`, `EnsureIsfBoardingTeam`, `EnsureMasterSergeantJakoby`, `EnsureMarshalCommandTank`, `EnsureWorkhorseTransport`, `EnsureMortarTeam`, `EnsureSagittariusMbt`, `EnsureOlympianMech`, `EnsureDragonHierarch`,
-`EnsureDragonbornSquad`, `EnsureDragonbornSkymasterSquad`, `EnsureDragonbornExemplar`, `EnsureTyrantHoverTank`, `EnsureKoboldMechanist`, `EnsureKoboldMilitia`, `EnsureRaskUltima`, `EnsureRaskRifleTeam`, `EnsureStingerHeavyRobot`, `EnsureIntimidatorMediumRobot`, `EnsureRaskBlackhand`, `EnsureRaskRedhand`, `EnsureRaskReliquary`; the dragon and Dragonborn placeholder models are built from primitives the first time), keeping any Inspector edits. Every unit has a role: Commander, Infantry, Heavy Support,
+`EnsureDrakkinSquad`, `EnsureDrakkinSkymasterSquad`, `EnsureDrakkinExemplar`, `EnsureTyrantHoverTank`, `EnsureKoboldMechanist`, `EnsureKoboldMilitia`, `EnsureRaskUltima`, `EnsureRaskRifleTeam`, `EnsureStingerHeavyRobot`, `EnsureIntimidatorMediumRobot`, `EnsureRaskBlackhand`, `EnsureRaskRedhand`, `EnsureRaskReliquary`; the dragon and Drakkin placeholder models are built from primitives the first time), keeping any Inspector edits. Every unit has a role: Commander, Infantry, Heavy Support,
 Specialist or Transport. A unit can also be set to come only with a particular Commander (`onlyWithCommanders` on the
 unit): the army builder hides it until one of those Commanders is in the list.
 

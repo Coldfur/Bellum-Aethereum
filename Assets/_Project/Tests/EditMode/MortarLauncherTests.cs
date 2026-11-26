@@ -37,7 +37,7 @@ namespace Eldoria.Tests
             var mortar = Load("MortarLauncher");
             int Damage(int armor) => ArmorPenetration.Resolve(mortar.baseDamage, mortar.PenetrationValue, armor).Damage;
             Assert.That(Damage(1), Is.EqualTo(7), "higher: 150%, rounded down");
-            Assert.That(Damage(2), Is.EqualTo(7), "Armor 2 (ISF Riflemen, Dragonborn, Dragon Hierarch): 150%");
+            Assert.That(Damage(2), Is.EqualTo(7), "Armor 2 (ISF Riflemen, Drakkin, Dragon Hierarch): 150%");
             Assert.That(Damage(3), Is.EqualTo(5), "equal: 100%");
             Assert.That(Damage(4), Is.EqualTo(2), "1 lower: 50%");
             Assert.That(Damage(5), Is.EqualTo(1), "2 or more lower: 25%, at least 1");

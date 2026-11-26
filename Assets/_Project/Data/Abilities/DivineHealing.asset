@@ -32,6 +32,6 @@ MonoBehaviour:
   usesPerBattle: 0
   areaRadius: 2.5
   areaWeapon: {fileID: 0}
-  castSound: {fileID: 8300000, guid: 3327937ab22ef1c418b488d0c40260b7, type: 3}
+  castSound: {fileID: 0}
   attackWeapon: {fileID: 0}
   nullifiesKeyword: {fileID: 0}

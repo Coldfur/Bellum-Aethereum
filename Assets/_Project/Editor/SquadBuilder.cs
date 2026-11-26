@@ -546,7 +546,7 @@ namespace Eldoria.EditorTools
 
         /// <summary>
         /// Dragon Hierarch (Commander, Draconis Imperialis): 1 Dragon Hierarch (Health 15, Armor 2, Accuracy 50%, Move 30 m;
-        /// Biological, Large; Dragon Claw) + 2 Dragonborn Honorguard (the Dragonborn Footman's stats but Accuracy 95%: Health
+        /// Biological, Large; Dragon Claw) + 2 Drakkin Honorguard (the Drakkin Footman's stats but Accuracy 95%: Health
         /// 10, Armor 2, Move 10 m; Biological; Dragon Glaive (Range) and Dragon Glaive (melee)). A large quadrupedal dragon with
         /// wings and golden armor. Its footprint (radius 1 m) is smaller than the model, so its 2 m claw can reach a soldier
         /// standing next to it (reach is measured between soldiers' centres). Existing assets keep their Inspector edits; the
@@ -574,9 +574,9 @@ namespace Eldoria.EditorTools
                 EditorUtility.SetDirty(dragon);
             }
             var (ranged, melee) = EnsureDragonGlaive(keywords);
-            var honorguard = GetOrCreate<SoldierTemplate>($"{DataDir}/Soldiers/DragonbornHonorguard.asset", t =>
+            var honorguard = GetOrCreate<SoldierTemplate>($"{DataDir}/Soldiers/DrakkinHonorguard.asset", t =>
             {
-                t.displayName = "Dragonborn Honorguard";
+                t.displayName = "Drakkin Honorguard";
                 t.health = 10; t.armorLevel = 2; t.accuracy = 95; t.movementRange = 10f;   // the Footman's, but 95%
                 t.keywords = new List<Keyword> { keywords["Biological"] };
                 t.abilities = new List<Ability>();
@@ -587,14 +587,14 @@ namespace Eldoria.EditorTools
             });
             if (honorguard.prefab == null)
             {
-                honorguard.prefab = BuildDragonbornPrefab("DragonbornHonorguard", honorguard, false, honorguard: true);
+                honorguard.prefab = BuildDrakkinPrefab("DrakkinHonorguard", honorguard, false, honorguard: true);
                 EditorUtility.SetDirty(honorguard);
             }
             var unit = GetOrCreate<UnitTemplate>($"{DataDir}/Units/DragonHierarch.asset", u =>
             {
                 u.displayName = "Dragon Hierarch";
                 u.role = UnitRole.Commander;
-                u.description = "A Dragon of the Empire's ruling caste, escorted by two Dragonborn Honorguard. The Hierarch is a huge winged dragon (15 health, Armor Level 2) that moves 30 m (60 m sprinting) and fights with its Dragon Claw (5 damage, penetration 1, 2 m), so it must get right up to the enemy to strike. Its Honorguard are elite Dragonborn (10 health, Armor Level 2, 95% accuracy) with Dragon Glaives: a rifle out to 20 m, and a blade (5 damage, penetration 2, +25% accuracy) when an enemy is within 2 m. However far the dragon moves, the Honorguard follow it, ending within 5 m. A Commander: every army needs exactly one.";
+                u.description = "A Dragon of the Empire's ruling caste, escorted by two Drakkin Honorguard. The Hierarch is a huge winged dragon (15 health, Armor Level 2) that moves 30 m (60 m sprinting) and fights with its Dragon Claw (5 damage, penetration 1, 2 m), so it must get right up to the enemy to strike. Its Honorguard are elite Drakkin (10 health, Armor Level 2, 95% accuracy) with Dragon Glaives: a rifle out to 20 m, and a blade (5 damage, penetration 2, +25% accuracy) when an enemy is within 2 m. However far the dragon moves, the Honorguard follow it, ending within 5 m. A Commander: every army needs exactly one.";
                 u.leader = dragon;
                 u.members = new List<UnitTemplate.Member>();
                 u.deploymentSpacing = 4f;
@@ -691,8 +691,8 @@ namespace Eldoria.EditorTools
 
         /// <summary>
         /// Headtakers (Heavy Support, Draconis Imperialis; only with Crown Princess X'tara): 1 Headtaker Sergeant (leader) +
-        /// 4 Headtakers, with the Dragonborn Footman's stats (Health 10, Armor 2, Accuracy 75%, Move 10 m; Biological), each
-        /// with an Energy Spear and the passive Combat Stimulants (damage reduction 1). White Dragonborn with red eyes and
+        /// 4 Headtakers, with the Drakkin Footman's stats (Health 10, Armor 2, Accuracy 75%, Move 10 m; Biological), each
+        /// with an Energy Spear and the passive Combat Stimulants (damage reduction 1). White Drakkin with red eyes and
         /// glowing blue spears. Existing assets keep their Inspector edits.
         /// </summary>
         public static UnitTemplate EnsureHeadtakers(Faction faction, Dictionary<string, Keyword> keywords, UnitTemplate xtara)
@@ -700,7 +700,7 @@ namespace Eldoria.EditorTools
             EnsureFolder(DataDir, "Soldiers");
             EnsureFolder(DataDir, "Units");
             EnsureFolder(DataDir, "Abilities");
-            var footman = AssetDatabase.LoadAssetAtPath<SoldierTemplate>($"{DataDir}/Soldiers/DragonbornFootman.asset");
+            var footman = AssetDatabase.LoadAssetAtPath<SoldierTemplate>($"{DataDir}/Soldiers/DrakkinFootman.asset");
             var spear = EnsureEnergySpear(keywords);
             var stimulants = GetOrCreate<Ability>($"{DataDir}/Abilities/CombatStimulants.asset", a =>
             {
@@ -729,7 +729,7 @@ namespace Eldoria.EditorTools
                 });
                 if (t.prefab == null)
                 {
-                    t.prefab = BuildDragonbornPrefab(file, t, sergeant, headtaker: true);
+                    t.prefab = BuildDrakkinPrefab(file, t, sergeant, headtaker: true);
                     EditorUtility.SetDirty(t);
                 }
                 return t;
@@ -741,7 +741,7 @@ namespace Eldoria.EditorTools
             {
                 u.displayName = "Headtakers";
                 u.role = UnitRole.HeavySupport;
-                u.description = "These Dragonborn have been custom engineered for X'tara using her DNA. Bred for aggression and cruelty this unit carries spears with energy blades capable of skewering a heavy tank. A Headtaker Sergeant and four Headtakers with the Dragonborn Footman's 10 health, Armor Level 2 and 75% accuracy; their Energy Spears (5 damage, penetration 7, +50% accuracy, 2 m) do 7 damage to any tank, but only within 2 m, and at 10 m a move they have to get there first. Combat Stimulants: every hit they take is 1 less after armor. Only with Crown Princess X'tara. Heavy Support, so you can field more than one.";
+                u.description = "These Drakkin have been custom engineered for X'tara using her DNA. Bred for aggression and cruelty this unit carries spears with energy blades capable of skewering a heavy tank. A Headtaker Sergeant and four Headtakers with the Drakkin Footman's 10 health, Armor Level 2 and 75% accuracy; their Energy Spears (5 damage, penetration 7, +50% accuracy, 2 m) do 7 damage to any tank, but only within 2 m, and at 10 m a move they have to get there first. Combat Stimulants: every hit they take is 1 less after armor. Only with Crown Princess X'tara. Heavy Support, so you can field more than one.";
                 u.leader = leader;
                 u.members = new List<UnitTemplate.Member> { new UnitTemplate.Member { soldier = member, count = 4 } };
                 u.deploymentSpacing = 1.6f;
@@ -1147,7 +1147,7 @@ namespace Eldoria.EditorTools
 
         /// <summary>
         /// Raptor Pistol: the Twin Raptor Pistols' stats with 1 shot: Damage 4, Shots 1, Penetration 1, +0%, Range 20 m;
-        /// Pistol. Carried by the Dragonborn Exemplar.
+        /// Pistol. Carried by the Drakkin Exemplar.
         /// </summary>
         public static WeaponTemplate EnsureRaptorPistol(Dictionary<string, Keyword> keywords)
         {
@@ -1164,14 +1164,14 @@ namespace Eldoria.EditorTools
         }
 
         /// <summary>
-        /// Dragonborn Exemplar (Commander, Draconis Imperialis): 1 Dragonborn Exemplar with the Dragonborn Footman's stats but
+        /// Drakkin Exemplar (Commander, Draconis Imperialis): 1 Drakkin Exemplar with the Drakkin Footman's stats but
         /// double the health and the Solo and Officer keywords (Health 20, Armor 2, Accuracy 75%, Move 10 m; Biological, Solo,
         /// Officer); a Raptor Pistol (primary) and a Broadsword, which the Draconis call the "Ceremonial Blade"; and the
         /// passive ability Empowering Presence (other friendly soldiers within 15 m, the range of Lead from the front, get +2
-        /// damage with their weapons). The Dragonborn model in gold armor and a crimson cape with a tall crest, holding the
+        /// damage with their weapons). The Drakkin model in gold armor and a crimson cape with a tall crest, holding the
         /// blade, the pistol at the hip. Existing assets keep their Inspector edits.
         /// </summary>
-        public static UnitTemplate EnsureDragonbornExemplar(Faction faction, Dictionary<string, Keyword> keywords)
+        public static UnitTemplate EnsureDrakkinExemplar(Faction faction, Dictionary<string, Keyword> keywords)
         {
             EnsureFolder(DataDir, "Soldiers");
             EnsureFolder(DataDir, "Units");
@@ -1190,9 +1190,9 @@ namespace Eldoria.EditorTools
                 a.affects = AuraAffects.Allies;
                 a.includeSelf = false;
             });
-            var exemplar = GetOrCreate<SoldierTemplate>($"{DataDir}/Soldiers/DragonbornExemplar.asset", t =>
+            var exemplar = GetOrCreate<SoldierTemplate>($"{DataDir}/Soldiers/DrakkinExemplar.asset", t =>
             {
-                t.displayName = "Dragonborn Exemplar";
+                t.displayName = "Drakkin Exemplar";
                 t.health = 20; t.armorLevel = 2; t.accuracy = 75; t.movementRange = 10f;   // the Footman's, double the health
                 t.keywords = new List<Keyword> { keywords["Biological"], keywords["Solo"], keywords["Officer"] };
                 t.abilities = new List<Ability> { presence };
@@ -1203,14 +1203,14 @@ namespace Eldoria.EditorTools
             });
             if (exemplar.prefab == null)
             {
-                exemplar.prefab = BuildDragonbornPrefab("DragonbornExemplar", exemplar, true, exemplar: true);
+                exemplar.prefab = BuildDrakkinPrefab("DrakkinExemplar", exemplar, true, exemplar: true);
                 EditorUtility.SetDirty(exemplar);
             }
-            var unit = GetOrCreate<UnitTemplate>($"{DataDir}/Units/DragonbornExemplar.asset", u =>
+            var unit = GetOrCreate<UnitTemplate>($"{DataDir}/Units/DrakkinExemplar.asset", u =>
             {
-                u.displayName = "Dragonborn Exemplar";
+                u.displayName = "Drakkin Exemplar";
                 u.role = UnitRole.Commander;
-                u.description = "The Dragonborn who lead the Empire's warriors in battle. The Exemplar has a Dragonborn Footman's armor, accuracy and move but twice the health (20 health, Armor Level 2, 75% accuracy, 10 m a move). It carries a Raptor Pistol (4 damage, penetration 1, 20 m) and, for when an enemy comes within 2 m, a Ceremonial Blade (5 damage, penetration 1, melee). Its Empowering Presence gives other friendly soldiers within 15 m +2 damage with their weapons, so keep it close to your Dragonborn and Kobolds. As a Solo unit it's a prime target. A Commander: every army needs exactly one.";
+                u.description = "The Drakkin who lead the Empire's warriors in battle. The Exemplar has a Drakkin Footman's armor, accuracy and move but twice the health (20 health, Armor Level 2, 75% accuracy, 10 m a move). It carries a Raptor Pistol (4 damage, penetration 1, 20 m) and, for when an enemy comes within 2 m, a Ceremonial Blade (5 damage, penetration 1, melee). Its Empowering Presence gives other friendly soldiers within 15 m +2 damage with their weapons, so keep it close to your Drakkin and Kobolds. As a Solo unit it's a prime target. A Commander: every army needs exactly one.";
                 u.leader = exemplar;
                 u.members = new List<UnitTemplate.Member>();
                 u.deploymentSpacing = 2f;
@@ -1226,7 +1226,7 @@ namespace Eldoria.EditorTools
 
         /// <summary>
         /// A placeholder Kobold built from primitives, facing +z: a small (1.2 m) wingless, upright dragon with a snout and a
-        /// tail, its scales in the primary colour (the faction's colour when deployed, like the Dragons' and Dragonborn's), in a
+        /// tail, its scales in the primary colour (the faction's colour when deployed, like the Dragons' and Drakkin's), in a
         /// drab khaki fabric uniform (tunic and cap) holding a rifle. The Sergeant has a gold armband and cap badge.
         /// </summary>
         /// <param name="feral">A Feral Kobold: albino (white scales, not the faction's colour, and red eyes), no uniform, cap or
@@ -1236,7 +1236,7 @@ namespace Eldoria.EditorTools
         {
             EnsureFolder(Root, "Prefabs");
             EnsureFolder($"{Root}/Prefabs", "Units");
-            // Scales in the primary colour (the faction's colour when deployed), like the Dragons' and Dragonborn's; the
+            // Scales in the primary colour (the faction's colour when deployed), like the Dragons' and Drakkin's; the
             // fabric uniform a drab khaki so the scales stand out. Feral Kobolds are albino and wear nothing.
             feral |= zealot;   // a Zealot is a feral kobold carrying the device
             var scales = feral ? GetOrCreateMaterial("Dragon_White", new Color(0.93f, 0.93f, 0.95f))
@@ -1477,7 +1477,7 @@ namespace Eldoria.EditorTools
         }
 
         /// <summary>
-        /// The Dragonborn's glaive, as two weapons:
+        /// The Drakkin's glaive, as two weapons:
         ///   Dragon Glaive (Range): the rifle built into its head. Damage 5, Shots 1, Penetration 1, +0, Range 20 m.
         ///   Dragon Glaive (melee): the blade. Damage 5, Shots 1, Penetration 2, +25% accuracy, Range 2 m; Melee.
         /// </summary>
@@ -1506,17 +1506,17 @@ namespace Eldoria.EditorTools
         }
 
         /// <summary>
-        /// Dragonborn Squad (Infantry, Draconis Imperialis): 1 Dragonborn Sergeant (leader) + 4 Dragonborn Footmen. All
+        /// Drakkin Squad (Infantry, Draconis Imperialis): 1 Drakkin Sergeant (leader) + 4 Drakkin Footmen. All
         /// Health 10, Armor 2, Accuracy 75%, Move 10 m; Biological; Dragon Glaive (Range) (primary) and Dragon Glaive (melee),
         /// which they switch to in close range. Existing assets keep their Inspector edits.
         /// </summary>
-        public static UnitTemplate EnsureDragonbornSquad(Faction faction, Dictionary<string, Keyword> keywords)
+        public static UnitTemplate EnsureDrakkinSquad(Faction faction, Dictionary<string, Keyword> keywords)
         {
             EnsureFolder(DataDir, "Soldiers");
             EnsureFolder(DataDir, "Units");
             var (ranged, melee) = EnsureDragonGlaive(keywords);
 
-            SoldierTemplate Dragonborn(string file, string name, bool sergeant)
+            SoldierTemplate Drakkin(string file, string name, bool sergeant)
             {
                 var s = GetOrCreate<SoldierTemplate>($"{DataDir}/Soldiers/{file}.asset", t =>
                 {
@@ -1531,19 +1531,19 @@ namespace Eldoria.EditorTools
                 });
                 if (s.prefab == null)
                 {
-                    s.prefab = BuildDragonbornPrefab(file, s, sergeant);
+                    s.prefab = BuildDrakkinPrefab(file, s, sergeant);
                     EditorUtility.SetDirty(s);
                 }
                 return s;
             }
 
-            var sergeantTemplate = Dragonborn("DragonbornSergeant", "Dragonborn Sergeant", true);
-            var footman = Dragonborn("DragonbornFootman", "Dragonborn Footman", false);
-            var unit = GetOrCreate<UnitTemplate>($"{DataDir}/Units/DragonbornSquad.asset", u =>
+            var sergeantTemplate = Drakkin("DrakkinSergeant", "Drakkin Sergeant", true);
+            var footman = Drakkin("DrakkinFootman", "Drakkin Footman", false);
+            var unit = GetOrCreate<UnitTemplate>($"{DataDir}/Units/DrakkinSquad.asset", u =>
             {
-                u.displayName = "Dragonborn Squad";
+                u.displayName = "Drakkin Squad";
                 u.role = UnitRole.Infantry;
-                u.description = "Five Dragonborn warriors, a Sergeant and four Footmen (10 health, Armor Level 2, 75% accuracy each), armed with Dragon Glaives: polearms with a rifle built into the head. They shoot out to 20 m (5 damage, penetration 1), and when an enemy comes within 2 m they switch to the blade (5 damage, penetration 2, +25% accuracy). Tough for infantry, but slow at 10 m a move. Infantry can be taken more than once.";
+                u.description = "Five Drakkin warriors, a Sergeant and four Footmen (10 health, Armor Level 2, 75% accuracy each), armed with Dragon Glaives: polearms with a rifle built into the head. They shoot out to 20 m (5 damage, penetration 1), and when an enemy comes within 2 m they switch to the blade (5 damage, penetration 2, +25% accuracy). Tough for infantry, but slow at 10 m a move. Infantry can be taken more than once.";
                 u.leader = sergeantTemplate;
                 u.members = new List<UnitTemplate.Member> { new UnitTemplate.Member { soldier = footman, count = 4 } };
                 u.deploymentSpacing = 2f;
@@ -1558,7 +1558,7 @@ namespace Eldoria.EditorTools
 
         /// <summary>
         /// Twin Raptor Pistols: a pair of pistols fired together. Damage 4, Shots 2, Penetration 1, Accuracy Bonus 0, Range
-        /// 20 m; Pistol (usable in close range). Carried by the Dragonborn Skymaster Squad.
+        /// 20 m; Pistol (usable in close range). Carried by the Drakkin Skymaster Squad.
         /// </summary>
         public static WeaponTemplate EnsureTwinRaptorPistols(Dictionary<string, Keyword> keywords)
         {
@@ -1575,12 +1575,12 @@ namespace Eldoria.EditorTools
         }
 
         /// <summary>
-        /// Dragonborn Skymaster Squad (Specialist, Draconis Imperialis): 1 Dragonborn Skylord (leader) + 4 Dragonborn
-        /// Skymasters, with the Dragonborn Footman's stats but Move 40 m and the Jump Pack keyword (climbing onto objects
-        /// costs no movement): Health 10, Armor 2, Accuracy 75%; Biological, Jump Pack; Twin Raptor Pistols. Dragonborn with
+        /// Drakkin Skymaster Squad (Specialist, Draconis Imperialis): 1 Drakkin Skylord (leader) + 4 Drakkin
+        /// Skymasters, with the Drakkin Footman's stats but Move 40 m and the Jump Pack keyword (climbing onto objects
+        /// costs no movement): Health 10, Armor 2, Accuracy 75%; Biological, Jump Pack; Twin Raptor Pistols. Drakkin with
         /// jetpacks in place of wings, holding a pistol in each hand. Existing assets keep their Inspector edits.
         /// </summary>
-        public static UnitTemplate EnsureDragonbornSkymasterSquad(Faction faction, Dictionary<string, Keyword> keywords)
+        public static UnitTemplate EnsureDrakkinSkymasterSquad(Faction faction, Dictionary<string, Keyword> keywords)
         {
             EnsureFolder(DataDir, "Soldiers");
             EnsureFolder(DataDir, "Units");
@@ -1601,19 +1601,19 @@ namespace Eldoria.EditorTools
                 });
                 if (s.prefab == null)
                 {
-                    s.prefab = BuildDragonbornPrefab(file, s, leader, skymaster: true);
+                    s.prefab = BuildDrakkinPrefab(file, s, leader, skymaster: true);
                     EditorUtility.SetDirty(s);
                 }
                 return s;
             }
 
-            var skylord = Skymaster("DragonbornSkylord", "Dragonborn Skylord", true);
-            var skymaster = Skymaster("DragonbornSkymaster", "Dragonborn Skymaster", false);
-            var unit = GetOrCreate<UnitTemplate>($"{DataDir}/Units/DragonbornSkymasterSquad.asset", u =>
+            var skylord = Skymaster("DrakkinSkylord", "Drakkin Skylord", true);
+            var skymaster = Skymaster("DrakkinSkymaster", "Drakkin Skymaster", false);
+            var unit = GetOrCreate<UnitTemplate>($"{DataDir}/Units/DrakkinSkymasterSquad.asset", u =>
             {
-                u.displayName = "Dragonborn Skymaster Squad";
+                u.displayName = "Drakkin Skymaster Squad";
                 u.role = UnitRole.Specialist;
-                u.description = "Dragonborn shock troops on jetpacks: a Skylord and four Skymasters (10 health, Armor Level 2, 75% accuracy). They move 40 m (80 m sprinting), and their Jump Packs carry them onto walls, crates and anything else they can climb at no extra cost, so they can strike anywhere on the field. Each fires Twin Raptor Pistols (2 shots, 4 damage, penetration 1, 20 m), pistols they can still use in close range. A Specialist, so you can field more than one.";
+                u.description = "Drakkin shock troops on jetpacks: a Skylord and four Skymasters (10 health, Armor Level 2, 75% accuracy). They move 40 m (80 m sprinting), and their Jump Packs carry them onto walls, crates and anything else they can climb at no extra cost, so they can strike anywhere on the field. Each fires Twin Raptor Pistols (2 shots, 4 damage, penetration 1, 20 m), pistols they can still use in close range. A Specialist, so you can field more than one.";
                 u.leader = skylord;
                 u.members = new List<UnitTemplate.Member> { new UnitTemplate.Member { soldier = skymaster, count = 4 } };
                 u.deploymentSpacing = 2f;
@@ -1768,7 +1768,7 @@ namespace Eldoria.EditorTools
         }
 
         /// <summary>
-        /// A placeholder Dragonborn built from primitives, facing +z: an upright, anthropomorphic dragon about 2.2 m tall with
+        /// A placeholder Drakkin built from primitives, facing +z: an upright, anthropomorphic dragon about 2.2 m tall with
         /// a snouted head and horns, folded wings and a tail, holding a glaive whose head carries a rifle's receiver and barrel
         /// below the blade. Scales use the primary colour material (the faction's colour when deployed); the Sergeant has a
         /// gold crest and shoulder plates. The Honorguard (the Dragon Hierarch's escort) wear a gold breastplate, helm and
@@ -1777,7 +1777,7 @@ namespace Eldoria.EditorTools
         /// </summary>
         /// <param name="headtaker">A Headtaker: white scales (not the faction's colour) and red eyes, like X'tara, holding an
         /// energy spear with a glowing blue head.</param>
-        private static GameObject BuildDragonbornPrefab(string name, SoldierTemplate template, bool sergeant, bool honorguard = false, bool skymaster = false, bool exemplar = false,
+        private static GameObject BuildDrakkinPrefab(string name, SoldierTemplate template, bool sergeant, bool honorguard = false, bool skymaster = false, bool exemplar = false,
             bool headtaker = false)
         {
             EnsureFolder(Root, "Prefabs");
@@ -4102,14 +4102,14 @@ namespace Eldoria.EditorTools
             var factions = EnsureFactions();
             EnsureFieldCommander(factions[0], keywords);
             EnsureDragonHierarch(factions[1], keywords);
-            EnsureDragonbornSquad(factions[1], keywords);
-            EnsureDragonbornSkymasterSquad(factions[1], keywords);
+            EnsureDrakkinSquad(factions[1], keywords);
+            EnsureDrakkinSkymasterSquad(factions[1], keywords);
             EnsureTyrantHoverTank(factions[1], keywords);
             EnsureKoboldMechanist(factions[1], keywords);
             EnsureKoboldMilitia(factions[1], keywords);
             EnsureKoboldHeartstrikeSpearTeam(factions[1], keywords);
             EnsureDraconisWeaponNames(factions[1]);
-            EnsureDragonbornExemplar(factions[1], keywords);
+            EnsureDrakkinExemplar(factions[1], keywords);
             EnsureRaskUltima(factions[2], keywords);
             EnsureRaskRifleTeam(factions[2], keywords);
             EnsureRaskWeapons(factions[2]);
@@ -4544,7 +4544,7 @@ namespace Eldoria.EditorTools
             {
                 k.displayName = "Empowered";
                 k.appliesTo = KeywordTarget.Soldier;
-                k.description = "Within 15 m of a friendly Dragonborn Exemplar (not the Exemplar itself): +2 damage with weapons.";
+                k.description = "Within 15 m of a friendly Drakkin Exemplar (not the Exemplar itself): +2 damage with weapons.";
                 k.interactions = new List<KeywordInteraction>
                 {
                     new KeywordInteraction

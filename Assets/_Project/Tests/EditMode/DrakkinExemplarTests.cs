@@ -11,15 +11,15 @@ using UnityEngine;
 namespace Eldoria.Tests
 {
     /// <summary>
-    /// The Draconis Imperialis's Dragonborn Exemplar (Commander): the Dragonborn Footman's stats with double the health,
+    /// The Draconis Imperialis's Drakkin Exemplar (Commander): the Drakkin Footman's stats with double the health,
     /// Solo and Officer; a Raptor Pistol and a Ceremonial Blade (the Draconis name for the Broadsword); and Empowering
     /// Presence (other friendly soldiers within 15 m get +2 damage).
     /// </summary>
-    public class DragonbornExemplarTests
+    public class DrakkinExemplarTests
     {
         private static UnitCatalog Catalog => UnitCatalog.Load();
         private static Faction Draconis => Catalog.Factions.ElementAt(1);
-        private static UnitTemplate Exemplar => Catalog.Available.Single(u => u.displayName == "Dragonborn Exemplar");
+        private static UnitTemplate Exemplar => Catalog.Available.Single(u => u.displayName == "Drakkin Exemplar");
         private static UnitTemplate Unit(string name) => Catalog.Available.Single(u => u.displayName == name);
         private static WeaponTemplate Weapon(string file) => AssetDatabase.LoadAssetAtPath<WeaponTemplate>($"Assets/_Project/Data/Weapons/{file}.asset");
 
@@ -57,8 +57,8 @@ namespace Eldoria.Tests
         public void ItHasTheFootmansStatsWithDoubleHealthSoloAndOfficer()
         {
             var e = Exemplar.leader;
-            var f = Unit("Dragonborn Squad").members.Single().soldier;
-            Assert.That(e.displayName, Is.EqualTo("Dragonborn Exemplar"));
+            var f = Unit("Drakkin Squad").members.Single().soldier;
+            Assert.That(e.displayName, Is.EqualTo("Drakkin Exemplar"));
             Assert.That(e.health, Is.EqualTo(f.health * 2));
             Assert.That((e.health, e.armorLevel, e.accuracy, e.movementRange), Is.EqualTo((20, 2, 75, 10f)));
             Assert.That((e.armorLevel, e.accuracy, e.movementRange, e.radius, e.height), Is.EqualTo((f.armorLevel, f.accuracy, f.movementRange, f.radius, f.height)));
@@ -111,9 +111,9 @@ namespace Eldoria.Tests
         [Test]
         public void FriendlySoldiersWithin15mDoPlus2Damage()
         {
-            var exemplar = Spawn("Dragonborn Exemplar", Side.AI, Vector3.zero, Draconis).Leader;
+            var exemplar = Spawn("Drakkin Exemplar", Side.AI, Vector3.zero, Draconis).Leader;
             var near = Spawn("Kobold Militia", Side.AI, new Vector3(10f, 0f, 0f), Draconis).Leader;
-            var far = Spawn("Dragonborn Squad", Side.AI, new Vector3(0f, 0f, 25f), Draconis).Leader;
+            var far = Spawn("Drakkin Squad", Side.AI, new Vector3(0f, 0f, 25f), Draconis).Leader;
             var enemy = Spawn("ISF Rifle Squad", Side.Player, new Vector3(-12f, 0f, 0f), Catalog.Factions.First()).Leader;
             NearbyKeywords.RefreshAll();
 
@@ -132,7 +132,7 @@ namespace Eldoria.Tests
         [Test]
         public void ItUsesTheBladeInCloseRangeAndThePistolOtherwise()
         {
-            var exemplar = Spawn("Dragonborn Exemplar", Side.AI, Vector3.zero, Draconis).Leader;
+            var exemplar = Spawn("Drakkin Exemplar", Side.AI, Vector3.zero, Draconis).Leader;
             var enemy = Spawn("ISF Rifle Squad", Side.Player, new Vector3(0f, 0f, 12f), Catalog.Factions.First()).Leader;
             Assert.That(exemplar.WeaponFor(enemy).Name, Is.EqualTo("Raptor Pistol"), "12 m away");
             enemy.transform.position = new Vector3(0f, 0f, 1.2f);

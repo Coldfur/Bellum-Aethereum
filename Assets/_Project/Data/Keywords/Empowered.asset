@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Eldoria::Eldoria.Units.Keyword
   displayName: Empowered
   category: 2
-  description: 'Within 15 m of a friendly Dragonborn Exemplar (not the Exemplar itself):
+  description: 'Within 15 m of a friendly Drakkin Exemplar (not the Exemplar itself):
     +2 damage with weapons.'
   appliesTo: 1
   interactions:

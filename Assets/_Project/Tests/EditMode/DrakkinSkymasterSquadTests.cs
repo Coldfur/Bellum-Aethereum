@@ -9,16 +9,16 @@ using UnityEngine;
 namespace Eldoria.Tests
 {
     /// <summary>
-    /// The Draconis Imperialis's Dragonborn Skymaster Squad (Specialist): 1 Dragonborn Skylord + 4 Dragonborn Skymasters
-    /// with the Dragonborn Footman's stats but Move 40 m and Jump Pack (climbing onto objects costs no movement), carrying
+    /// The Draconis Imperialis's Drakkin Skymaster Squad (Specialist): 1 Drakkin Skylord + 4 Drakkin Skymasters
+    /// with the Drakkin Footman's stats but Move 40 m and Jump Pack (climbing onto objects costs no movement), carrying
     /// Twin Raptor Pistols (Damage 4, Shots 2, Penetration 1, +0%, 20 m; Pistol).
     /// </summary>
-    public class DragonbornSkymasterSquadTests
+    public class DrakkinSkymasterSquadTests
     {
         private static UnitCatalog Catalog => UnitCatalog.Load();
         private static Faction Draconis => Catalog.Factions.ElementAt(1);
-        private static UnitTemplate Squad => Catalog.Available.Single(u => u.displayName == "Dragonborn Skymaster Squad");
-        private static UnitTemplate Dragonborn => Catalog.Available.Single(u => u.displayName == "Dragonborn Squad");
+        private static UnitTemplate Squad => Catalog.Available.Single(u => u.displayName == "Drakkin Skymaster Squad");
+        private static UnitTemplate Drakkin => Catalog.Available.Single(u => u.displayName == "Drakkin Squad");
 
         /// <summary>A measurer that returns one fixed route, to test what a route costs.</summary>
         private class FixedRoute : IMoveMeasurer
@@ -46,18 +46,18 @@ namespace Eldoria.Tests
             Assert.That(Catalog.Factions.First().Has(unit) || Catalog.Factions.ElementAt(2).Has(unit), Is.False, "only the Draconis's");
             Assert.That(unit.role, Is.EqualTo(UnitRole.Specialist));
             Assert.That(unit.Size, Is.EqualTo(5));
-            Assert.That(ArmyRules.Composition(unit), Is.EqualTo("Dragonborn Skylord + 4\u00d7 Dragonborn Skymaster"));
+            Assert.That(ArmyRules.Composition(unit), Is.EqualTo("Drakkin Skylord + 4\u00d7 Drakkin Skymaster"));
             Assert.That(unit.description, Does.Contain("Jump Pack").And.Contain("Twin Raptor Pistols"));
         }
 
         [Test]
         public void TheyHaveTheFootmansStatsButMove40AndJumpPack()
         {
-            var footman = Dragonborn.members.Single().soldier;
+            var footman = Drakkin.members.Single().soldier;
             var skylord = Squad.leader;
             var skymaster = Squad.members.Single().soldier;
-            Assert.That(skylord.displayName, Is.EqualTo("Dragonborn Skylord"));
-            Assert.That(skymaster.displayName, Is.EqualTo("Dragonborn Skymaster"));
+            Assert.That(skylord.displayName, Is.EqualTo("Drakkin Skylord"));
+            Assert.That(skymaster.displayName, Is.EqualTo("Drakkin Skymaster"));
             foreach (var s in new[] { skylord, skymaster })
             {
                 Assert.That((s.health, s.armorLevel, s.accuracy, s.radius, s.height), Is.EqualTo((footman.health, footman.armorLevel, footman.accuracy, footman.radius, footman.height)), s.displayName);
@@ -95,7 +95,7 @@ namespace Eldoria.Tests
         public void ClimbingCostsAJumpPackSoldierNoMovement()
         {
             var sky = ArmyDeployment.Spawn(Squad, Side.AI, Vector3.zero, Quaternion.identity, "Skymasters", null, Draconis);
-            var foot = ArmyDeployment.Spawn(Dragonborn, Side.AI, new Vector3(10f, 0f, 0f), Quaternion.identity, "Dragonborn", null, Draconis);
+            var foot = ArmyDeployment.Spawn(Drakkin, Side.AI, new Vector3(10f, 0f, 0f), Quaternion.identity, "Drakkin", null, Draconis);
             try
             {
                 var positions = new Dictionary<Soldier, Vector3>();

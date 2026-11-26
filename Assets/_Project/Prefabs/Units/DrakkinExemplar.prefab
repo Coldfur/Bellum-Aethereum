@@ -3162,7 +3162,7 @@ GameObject:
   - component: {fileID: 7463679817980830120}
   - component: {fileID: 2511135258114873376}
   m_Layer: 8
-  m_Name: DragonbornExemplar
+  m_Name: DrakkinExemplar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

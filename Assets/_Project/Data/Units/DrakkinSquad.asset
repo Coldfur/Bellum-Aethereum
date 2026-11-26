@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3be3048eed6de9b48a1a9ab3da6b5b67, type: 3}
-  m_Name: DragonbornSquad
+  m_Name: DrakkinSquad
   m_EditorClassIdentifier: Eldoria::Eldoria.Units.UnitTemplate
-  displayName: Dragonborn Squad
+  displayName: Drakkin Squad
   role: 0
-  description: 'Five Dragonborn warriors, a Sergeant and four Footmen (10 health,
+  description: 'Five Drakkin warriors, a Sergeant and four Footmen (10 health,
     Armor Level 2, 75% accuracy each), armed with Dragon Glaives: polearms with a
     rifle built into the head. They shoot out to 20 m (5 damage, penetration 1),
     and when an enemy comes within 2 m they switch to the blade (5 damage, penetration

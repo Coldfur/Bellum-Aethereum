@@ -31,7 +31,7 @@ namespace Eldoria.Tests
             Assert.That(Of("Stinger Heavy Robot"), Does.Not.Contain("beetle"), "the model was redesigned");
             Assert.That(Of("Sagittarius MBT"), Does.Not.Contain("only weapon"), "other weapons hurt heavy armor now");
             Assert.That(Of("Master Sergeant Jakoby"), Does.Contain("no Lead from the front"));
-            Assert.That(Of("Dragonborn Skymaster Squad"), Does.Not.Contain("rooftop"), "buildings have no roofs");
+            Assert.That(Of("Drakkin Skymaster Squad"), Does.Not.Contain("rooftop"), "buildings have no roofs");
         }
     }
 }

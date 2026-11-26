@@ -8,21 +8,21 @@ using UnityEngine;
 namespace Eldoria.Tests
 {
     /// <summary>
-    /// The Dragon Hierarch's escort: 2 Dragonborn Honorguard, with the Dragonborn Footman's stats but 95% accuracy.
+    /// The Dragon Hierarch's escort: 2 Drakkin Honorguard, with the Drakkin Footman's stats but 95% accuracy.
     /// </summary>
-    public class DragonbornHonorguardTests
+    public class DrakkinHonorguardTests
     {
         private static UnitCatalog Catalog => UnitCatalog.Load();
         private static Faction Draconis => Catalog.Factions.ElementAt(1);
         private static UnitTemplate Hierarch => Catalog.Available.Single(u => u.displayName == "Dragon Hierarch");
-        private static SoldierTemplate Footman => Catalog.Available.Single(u => u.displayName == "Dragonborn Squad").members.Single().soldier;
+        private static SoldierTemplate Footman => Catalog.Available.Single(u => u.displayName == "Drakkin Squad").members.Single().soldier;
 
         [Test]
         public void TheDragonHierarchLeadsTwoHonorguard()
         {
             var member = Hierarch.members.Single();
             Assert.That(Hierarch.leader.displayName, Is.EqualTo("Dragon Hierarch"), "the dragon still leads");
-            Assert.That(member.soldier.displayName, Is.EqualTo("Dragonborn Honorguard"));
+            Assert.That(member.soldier.displayName, Is.EqualTo("Drakkin Honorguard"));
             Assert.That(member.count, Is.EqualTo(2));
             Assert.That(Hierarch.role, Is.EqualTo(UnitRole.Commander));
         }
@@ -32,7 +32,7 @@ namespace Eldoria.Tests
         {
             var h = Hierarch.members.Single().soldier;
             var f = Footman;
-            Assert.That(f.displayName, Is.EqualTo("Dragonborn Footman"));
+            Assert.That(f.displayName, Is.EqualTo("Drakkin Footman"));
             Assert.That(h, Is.Not.SameAs(f));
             Assert.That(h.accuracy, Is.EqualTo(95));
             Assert.That(f.accuracy, Is.EqualTo(75), "the Footman is unchanged");

@@ -267,7 +267,7 @@ namespace Eldoria.Units
             // The primary weapon if it can be used right now; otherwise the first other weapon that can (e.g. a pistol in
             // close range, or anything but a Deployed weapon after moving); otherwise none.
             var primary = PrimaryWeapon;
-            // In close range, a Melee weapon is used rather than a pistol (e.g. the Dragonborn Exemplar's Ceremonial Blade
+            // In close range, a Melee weapon is used rather than a pistol (e.g. the Drakkin Exemplar's Ceremonial Blade
             // rather than its Raptor Pistol).
             // Otherwise a pistol: other weapons take −50% accuracy there.
             if (Weapons.Count > 1 && Rules.CloseRange.IsInCloseRange(this))

@@ -3,7 +3,7 @@
 Living record of the rules decided so far. **Status** shows what the code does today.
 
 > **This fork (Ground Invasion, of Eldoria) has four factions, and all four can field armies:** the ISF (Field
-> Commander, Master Sergeant Jakoby, Marshal Command Tank, ISF Rifle Squad, Heavy Weapons Team, Mortar Team, Sagittarius MBT, Olympian Mech, ISF Ranger, ISF Boarding Team, ISF Combat Engineer, ISF Combat Medic, Fist of Mars, Workhorse Transport), the Draconis Imperialis (Dragon Hierarch, Crown Princess X'tara, Dragonborn Exemplar, Dragonborn Squad, Kobold Militia, Dragonborn Skymaster Squad, Tyrant Hover-tank, Kobold Mechanist, Kobold Heartstrike Spear Team, Headtakers, Feral Kobolds, Kobold Zealot) and the Rask (Rask Ultima, Rask Rifle Team, Stinger Heavy Robot, Intimidator Medium Robot, Rask Blackhand, Rask Redhand, Rask Reliquary, Beasthunter Cavalry) and the Sphinxian Republic (Sphinxian Lady of War, Sphinxian Adept Cohort, Sphinxian Rifle Cohort, Sphinxian Weaver, Sphinxian Distruptrix). The game
+> Commander, Master Sergeant Jakoby, Marshal Command Tank, ISF Rifle Squad, Heavy Weapons Team, Mortar Team, Sagittarius MBT, Olympian Mech, ISF Ranger, ISF Boarding Team, ISF Combat Engineer, ISF Combat Medic, Fist of Mars, Workhorse Transport), the Draconis Imperialis (Dragon Hierarch, Crown Princess X'tara, Drakkin Exemplar, Drakkin Squad, Kobold Militia, Drakkin Skymaster Squad, Tyrant Hover-tank, Kobold Mechanist, Kobold Heartstrike Spear Team, Headtakers, Feral Kobolds, Kobold Zealot) and the Rask (Rask Ultima, Rask Rifle Team, Stinger Heavy Robot, Intimidator Medium Robot, Rask Blackhand, Rask Redhand, Rask Reliquary, Beasthunter Cavalry) and the Sphinxian Republic (Sphinxian Lady of War, Sphinxian Adept Cohort, Sphinxian Rifle Cohort, Sphinxian Weaver, Sphinxian Distruptrix). The game
 > systems below (army lists, factions, movement, terrain, shooting, keywords, abilities, turns, the AI, multiplayer) are
 > all in place. The weapons,
 > abilities, keywords and placeholder soldier models are kept as a starting kit for new units.
@@ -60,10 +60,10 @@ role) or **Transport**. It's shown in the HUD when the unit is selected, and the
 
 | Role | Units |
 |---|---|
-| **Infantry** | ISF Rifle Squad, Dragonborn Squad, Kobold Militia, Feral Kobolds, Rask Rifle Team, Sphinxian Adept Cohort, Sphinxian Rifle Cohort |
-| **Commander** | Field Commander, Master Sergeant Jakoby, Marshal Command Tank, Dragon Hierarch, Crown Princess X'tara, Dragonborn Exemplar, Rask Ultima, Sphinxian Lady of War |
+| **Infantry** | ISF Rifle Squad, Drakkin Squad, Kobold Militia, Feral Kobolds, Rask Rifle Team, Sphinxian Adept Cohort, Sphinxian Rifle Cohort |
+| **Commander** | Field Commander, Master Sergeant Jakoby, Marshal Command Tank, Dragon Hierarch, Crown Princess X'tara, Drakkin Exemplar, Rask Ultima, Sphinxian Lady of War |
 | **Heavy Support** | Headtakers, Heavy Weapons Team, Mortar Team, Sagittarius MBT, Olympian Mech, Stinger Heavy Robot, Tyrant Hover-tank, Intimidator Medium Robot |
-| **Specialist** | ISF Ranger, ISF Boarding Team, ISF Combat Engineer, ISF Combat Medic, Fist of Mars, Dragonborn Skymaster Squad, Kobold Mechanist, Kobold Heartstrike Spear Team, Kobold Zealot, Rask Blackhand, Rask Redhand, Rask Reliquary, Beasthunter Cavalry, Sphinxian Distruptrix, Sphinxian Weaver |
+| **Specialist** | ISF Ranger, ISF Boarding Team, ISF Combat Engineer, ISF Combat Medic, Fist of Mars, Drakkin Skymaster Squad, Kobold Mechanist, Kobold Heartstrike Spear Team, Kobold Zealot, Rask Blackhand, Rask Redhand, Rask Reliquary, Beasthunter Cavalry, Sphinxian Distruptrix, Sphinxian Weaver |
 | **Transport** | Workhorse Transport. Like every role but Commander, an army can take more than one. |
 
 **The role ecosystem** (design intent, used when designing and balancing units; not a rule in itself):
@@ -79,11 +79,11 @@ Every army belongs to a **faction**. The faction a player chooses at the start o
 | Faction | Race | Colour |
 |---|---|---|
 | **International Space Force of Humanity** | Humanity (Free Nations Alliance) | grey (#aaaaaa) |
-| **Imperial Army of The Draconis Imperialis** | Dragons, Dragonborn and Kobolds | imperial crimson |
+| **Imperial Army of The Draconis Imperialis** | Dragons, Drakkin and Kobolds | imperial crimson |
 | **Most Holy Army of The Rask Divine Collective** | Rask (Alliance associate) | ochre/bronze |
 | **Sphinxian Republic** | Sphinxians (Free Nations Alliance) | psionic violet |
 
-So far the ISF has the Field Commander, Master Sergeant Jakoby, the Marshal Command Tank, the ISF Rifle Squad, the Heavy Weapons Team, the Mortar Team, the Sagittarius MBT, the Olympian Mech, the ISF Ranger, the ISF Boarding Team, the ISF Combat Engineer, the ISF Combat Medic, the Fist of Mars and the Workhorse Transport, and the Draconis Imperialis has the Dragon Hierarch, Crown Princess X'tara, the Dragonborn Exemplar, the Dragonborn Squad, the Kobold Militia, the Dragonborn Skymaster Squad, the Tyrant Hover-tank, the Kobold Mechanist, the Kobold Heartstrike Spear Team, the Headtakers, the Feral Kobolds and the Kobold Zealot, and the Rask have the Rask Ultima, the Rask Rifle Team, the Stinger Heavy Robot, the Intimidator Medium Robot, the Rask Blackhand, the Rask Redhand, the Rask Reliquary and the Beasthunter Cavalry, so all three can field armies (the AI picks one of them).
+So far the ISF has the Field Commander, Master Sergeant Jakoby, the Marshal Command Tank, the ISF Rifle Squad, the Heavy Weapons Team, the Mortar Team, the Sagittarius MBT, the Olympian Mech, the ISF Ranger, the ISF Boarding Team, the ISF Combat Engineer, the ISF Combat Medic, the Fist of Mars and the Workhorse Transport, and the Draconis Imperialis has the Dragon Hierarch, Crown Princess X'tara, the Drakkin Exemplar, the Drakkin Squad, the Kobold Militia, the Drakkin Skymaster Squad, the Tyrant Hover-tank, the Kobold Mechanist, the Kobold Heartstrike Spear Team, the Headtakers, the Feral Kobolds and the Kobold Zealot, and the Rask have the Rask Ultima, the Rask Rifle Team, the Stinger Heavy Robot, the Intimidator Medium Robot, the Rask Blackhand, the Rask Redhand, the Rask Reliquary and the Beasthunter Cavalry, so all three can field armies (the AI picks one of them).
 The **Sphinxian Republic** (in progress): frail soldiers carrying powerful weapons, who manipulate the flow of battle with psionic abilities. So far it has the **Sphinxian Lady of War** (its Commander), the **Sphinxian Adept Cohort**, the **Sphinxian Rifle Cohort**, the **Sphinxian Weaver** and the **Sphinxian Distruptrix**, so it can field an army (and the AI can pick it). A faction without a Commander is shown greyed out on the faction choice.
 
 A faction is an asset (Data/Factions) with a name, a colour, the units
@@ -118,7 +118,7 @@ Before a battle, the player chooses the **map** (Boxed in, Open Season, the Sieg
 > **Supply Cost = 3 × Firepower + ½ × Durability + 20 × active abilities + 10 × passive abilities + armor tax**, **rounded to the nearest multiple of 5** (halves up: 112.5 → 115)
 
 - **Firepower:** the damage the unit can expect to do in a turn. Its action is either a **volley** or an **ability**, so it's the higher of:
-  - a volley: **every weapon each soldier carries** (their own and their standard equipment's), each worth **Damage × Shots × hit chance × penetration factor**, all added up. A soldier with a gun and a melee weapon (e.g. a Dragonborn Footman) counts both. A weapon the army builder can swap counts as the best of its choices;
+  - a volley: **every weapon each soldier carries** (their own and their standard equipment's), each worth **Damage × Shots × hit chance × penetration factor**, all added up. A soldier with a gun and a melee weapon (e.g. a Drakkin Footman) counts both. A weapon the army builder can swap counts as the best of its choices;
   - its best ability attack against one target: the ability weapon's Damage × Shots × penetration factor, × the user's hit chance for an aimed attack (area and unit attacks don't roll to hit).
   - **Hit chance:** the soldier's Accuracy (with standard equipment) + the weapon's accuracy bonus, capped at 100%. Weapons use the faction's stats (e.g. the Rask's +2 Damage). No other bonuses (crits, auras, cover).
   - **Penetration factor:** the weapon's average damage multiplier against Armor 0 to 4 under the penetration rules (a blocked attack still does 25%), so anti-armor weapons count for more than small arms that barely scratch armor:
@@ -359,31 +359,31 @@ Units are listed **by faction**, and within each faction **in the army builder's
 - **Imperial Igniter:** the Draconis name for the Flamethrower, which they fire with **5 shots** (the faction adds 2): Damage 10, Shots 5, no penetration value (full damage whatever the armor), Range 10 m, Incendiary, Unstable. Any Draconis soldier with a Flamethrower would get the same.
 - **Dragon Claw:** Damage 5, Penetration 1, Range 2 m, Melee: used instead when an enemy is within 2 m.
 - **Imperial Mandate** (passive aura): **other friendly Biological soldiers within 15 m** are **Under Imperial Mandate**: **+1 penetration** with their weapons (a new keyword effect). Machines aren't affected, nor is X'tara herself; weapons with no penetration value are unchanged.
-- A Commander and Unique: a Draconis army takes her, the Dragon Hierarch or the Dragonborn Exemplar.
+- A Commander and Unique: a Draconis army takes her, the Dragon Hierarch or the Drakkin Exemplar.
 
 #### Dragon Hierarch
 
-*Imperial Army of The Draconis Imperialis · Commander.* 1 **Dragon Hierarch** (leader): a large quadrupedal dragon with wings and golden armor, of the Dragons, the Empire's ruling caste (see [Lore.md](Lore.md)); escorted by 2 **Dragonborn Honorguard** in gold armor and crimson capes.
+*Imperial Army of The Draconis Imperialis · Commander.* 1 **Dragon Hierarch** (leader): a large quadrupedal dragon with wings and golden armor, of the Dragons, the Empire's ruling caste (see [Lore.md](Lore.md)); escorted by 2 **Drakkin Honorguard** in gold armor and crimson capes.
 
 | Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon |
 |---|---|---|---|---|---|---|
 | Dragon Hierarch | 15 | 2 | 50% | 30 m (sprint 60 m) | Biological, Large | Dragon Claw |
-| Dragonborn Honorguard (×2) | 10 | 2 | **95%** | 10 m (sprint 20 m) | Biological | Dragon Glaive (Range), Dragon Glaive (melee) |
+| Drakkin Honorguard (×2) | 10 | 2 | **95%** | 10 m (sprint 20 m) | Biological | Dragon Glaive (Range), Dragon Glaive (melee) |
 
 - **Dragon Claw:** Damage 5, Shots 1, Penetration 1, Accuracy Bonus 0, Range **2 m**; **Melee** (no close-range penalty) and **Natural** (can't be disabled by Disarm).
 - **Footprint:** the model is about 6 m long and 3.6 m tall, but the dragon stands on a circle of **1 m radius** (it needs room for that along its route, like other wide soldiers). Reach is measured between soldiers' centres, so with a 2 m claw it can hit a soldier standing right next to it (1.35 m apart for a person); a wider footprint couldn't reach anyone.
 - Against its Armor 2, Assault Rifles and the Machine Gun (Penetration 1) do half damage, Pistols and SMGs (Penetration 0) only do 25% (at least 1), and the Rocket Launcher (Penetration 5) does 150%; the Flamethrower (no penetration value) does full damage.
-- **Dragonborn Honorguard:** the Dragonborn Footman's stats and Dragon Glaives (see the Dragonborn Squad), but **95% accuracy**.
+- **Drakkin Honorguard:** the Drakkin Footman's stats and Dragon Glaives (see the Drakkin Squad), but **95% accuracy**.
 - The dragon leads the unit's move; the Honorguard then follow it, ending within 5 m of it (cohesion), however far it went.
 - The Draconis Imperialis's Commander, so every Draconis army has one.
 
-#### Dragonborn Exemplar
+#### Drakkin Exemplar
 
-*Imperial Army of The Draconis Imperialis · Commander.* One soldier: a Dragonborn in gold armor and a crimson cape, with a tall gold crest, holding a ceremonial blade, a pistol at the hip. The Dragonborn Footman's stats with **double the health** and the **Solo** and **Officer** keywords.
+*Imperial Army of The Draconis Imperialis · Commander.* One soldier: a Drakkin in gold armor and a crimson cape, with a tall gold crest, holding a ceremonial blade, a pistol at the hip. The Drakkin Footman's stats with **double the health** and the **Solo** and **Officer** keywords.
 
 | Soldier | Health | Armor | Accuracy | Move | Keywords | Weapons | Ability |
 |---|---|---|---|---|---|---|---|
-| Dragonborn Exemplar | 20 | 2 | 75% | 10 m (sprint 20 m) | Biological, Solo, Officer | Raptor Pistol (primary), Ceremonial Blade | Empowering Presence (passive) |
+| Drakkin Exemplar | 20 | 2 | 75% | 10 m (sprint 20 m) | Biological, Solo, Officer | Raptor Pistol (primary), Ceremonial Blade | Empowering Presence (passive) |
 
 - **Raptor Pistol:** the Twin Raptor Pistols' stats with **1 shot**: Damage 4, Shots 1, Penetration 1, +0% accuracy, Range 20 m; Pistol.
 - **Ceremonial Blade:** the Draconis name for the **Broadsword**: Damage 5, Shots 1, Penetration 1, Range 2 m; Melee.
@@ -391,14 +391,14 @@ Units are listed **by faction**, and within each faction **in the army builder's
 - **Empowering Presence** (passive aura): **other friendly soldiers within 15 m** (the range of Lead from the front) gain the status **Empowered**: **+2 damage** with their weapons. Like Lead from the front, the Exemplar itself doesn't get it, and each soldier is checked on its own.
 - The Draconis Imperialis's second Commander: an army takes it **or** the Dragon Hierarch.
 
-#### Dragonborn Squad
+#### Drakkin Squad
 
-*Imperial Army of The Draconis Imperialis · Infantry.* 1 **Dragonborn Sergeant** (leader) + 4 **Dragonborn Footmen**: anthropomorphic dragons with wings and a tail, standing slightly taller than a human (2.2 m), each holding a glaive with a rifle's receiver and barrel built into its head (see [Lore.md](Lore.md), the Dragonborn).
+*Imperial Army of The Draconis Imperialis · Infantry.* 1 **Drakkin Sergeant** (leader) + 4 **Drakkin Footmen**: anthropomorphic dragons with wings and a tail, standing slightly taller than a human (2.2 m), each holding a glaive with a rifle's receiver and barrel built into its head (see [Lore.md](Lore.md), the Drakkin).
 
 | Soldier | Health | Armor | Accuracy | Move | Keywords | Weapons |
 |---|---|---|---|---|---|---|
-| Dragonborn Sergeant | 10 | 2 | 75% | 10 m | Biological | Dragon Glaive (Range), Dragon Glaive (melee) |
-| Dragonborn Footman (×4) | 10 | 2 | 75% | 10 m | Biological | Dragon Glaive (Range), Dragon Glaive (melee) |
+| Drakkin Sergeant | 10 | 2 | 75% | 10 m | Biological | Dragon Glaive (Range), Dragon Glaive (melee) |
+| Drakkin Footman (×4) | 10 | 2 | 75% | 10 m | Biological | Dragon Glaive (Range), Dragon Glaive (melee) |
 
 | Weapon | Damage | Shots | Penetration | Accuracy bonus | Range | Keywords |
 |---|---|---|---|---|---|---|
@@ -425,7 +425,7 @@ Units are listed **by faction**, and within each faction **in the army builder's
 
 #### Kobold Militia
 
-*Imperial Army of The Draconis Imperialis · Infantry.* 1 **Kobold Sergeant** (leader) + 19 **Kobold Militiamen**: wingless anthropomorphic dragons standing at two-thirds the height of a human (1.2 m), their scales in the faction's colour (like the Dragons' and Dragonborn's), in drab khaki fabric uniforms and holding rifles (see [Lore.md](Lore.md), the Kobolds).
+*Imperial Army of The Draconis Imperialis · Infantry.* 1 **Kobold Sergeant** (leader) + 19 **Kobold Militiamen**: wingless anthropomorphic dragons standing at two-thirds the height of a human (1.2 m), their scales in the faction's colour (like the Dragons' and Drakkin's), in drab khaki fabric uniforms and holding rifles (see [Lore.md](Lore.md), the Kobolds).
 
 | Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon |
 |---|---|---|---|---|---|---|
@@ -438,14 +438,14 @@ Units are listed **by faction**, and within each faction **in the army builder's
 
 #### Headtakers
 
-*Imperial Army of The Draconis Imperialis · Heavy Support · only with Crown Princess X'tara.* 1 **Headtaker Sergeant** (leader) + 4 **Headtakers**: white Dragonborn with red eyes, holding spears with glowing blue energy heads. *These Dragonborn have been custom engineered for X'tara using her DNA. Bred for aggression and cruelty this unit carries spears with energy blades capable of skewering a heavy tank.*
+*Imperial Army of The Draconis Imperialis · Heavy Support · only with Crown Princess X'tara.* 1 **Headtaker Sergeant** (leader) + 4 **Headtakers**: white Drakkin with red eyes, holding spears with glowing blue energy heads. *These Drakkin have been custom engineered for X'tara using her DNA. Bred for aggression and cruelty this unit carries spears with energy blades capable of skewering a heavy tank.*
 
 | Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon | Ability |
 |---|---|---|---|---|---|---|---|
 | Headtaker Sergeant | 10 | 2 | 75% | 10 m (sprint 20 m) | Biological | Energy Spear | Combat Stimulants (passive) |
 | Headtaker (×4) | 10 | 2 | 75% | 10 m (sprint 20 m) | Biological | Energy Spear | Combat Stimulants (passive) |
 
-- The Dragonborn Footman's stats.
+- The Drakkin Footman's stats.
 - **Energy Spear:** Damage 5, Shots 1, **Penetration 7**, **+50% accuracy**, Range **2 m**, **Melee**: 7 damage to any tank so far (150%), but only within 2 m.
 - **Combat Stimulants** (passive): each Headtaker has the status **Stimulated**: **damage reduction 1** (every hit it takes is 1 less after armor, not below 0).
 - **Only with Crown Princess X'tara:** hidden in the army builder, and not allowed in a list, unless she is the army's Commander.
@@ -464,14 +464,14 @@ Units are listed **by faction**, and within each faction **in the army builder's
 - **Mechanical:** can't sprint and is never in close range. **Unstable:** when destroyed, a 10% chance to explode (5 damage to every soldier within 5 m).
 - A wide body (radius 1.8 m, like the Sagittarius MBT).
 
-#### Dragonborn Skymaster Squad
+#### Drakkin Skymaster Squad
 
-*Imperial Army of The Draconis Imperialis · Specialist.* 1 **Dragonborn Skylord** (leader) + 4 **Dragonborn Skymasters**: Dragonborn with jetpacks in place of their wings, each holding a pistol in either hand. The Dragonborn Footman's stats, but **Move 40 m** and **Jump Pack**.
+*Imperial Army of The Draconis Imperialis · Specialist.* 1 **Drakkin Skylord** (leader) + 4 **Drakkin Skymasters**: Drakkin with jetpacks in place of their wings, each holding a pistol in either hand. The Drakkin Footman's stats, but **Move 40 m** and **Jump Pack**.
 
 | Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon |
 |---|---|---|---|---|---|---|
-| Dragonborn Skylord | 10 | 2 | 75% | 40 m (sprint 80 m) | Biological, Jump Pack | Twin Raptor Pistols |
-| Dragonborn Skymaster (×4) | 10 | 2 | 75% | 40 m (sprint 80 m) | Biological, Jump Pack | Twin Raptor Pistols |
+| Drakkin Skylord | 10 | 2 | 75% | 40 m (sprint 80 m) | Biological, Jump Pack | Twin Raptor Pistols |
+| Drakkin Skymaster (×4) | 10 | 2 | 75% | 40 m (sprint 80 m) | Biological, Jump Pack | Twin Raptor Pistols |
 
 - **Twin Raptor Pistols:** Damage 4, **Shots 2**, Penetration 1, +0% accuracy, Range 20 m; **Pistol** (no close-range penalty).
 - **Jump Pack:** climbing onto an object costs them **no movement** (normally 10 m).
@@ -697,9 +697,9 @@ Each unit is a Unit template (Data/Units) made of Soldier templates (Data/Soldie
 - **Mortar Launcher** (carried by the ISF Mortar Team): the Frag Grenade weapon's stats with **Penetration 3**, **Range 50 m** and the keywords **Deployed** (can't fire after moving that turn), **Manual Load** (fires once a turn) and **Explosive** (like the grenade): Damage 5, Shots 1, +0% accuracy. It's a weapon fired at a soldier like any other: it doesn't have the Frag Grenade ability's 2.5 m blast.
 - **Plasma Mortar** (the Rask's Stinger Heavy Robot's blast; see its entry): the Mortar Launcher's stats: Damage 5, Shots 1, Penetration 3, +0% accuracy, Range 50 m; Deployed, Manual Load, Explosive.
 - **Twin Intimidator Machine Guns** (on the Rask's Intimidator Medium Robot): the Machine Gun's stats with 10 shots: Damage 5, Shots 10, Penetration 1, +0% accuracy, Range 20 m; Deployed.
-- **Raptor Pistol** (the Dragonborn Exemplar's): the Twin Raptor Pistols' stats with 1 shot: Damage 4, Shots 1, Penetration 1, +0% accuracy, Range 20 m; Pistol.
+- **Raptor Pistol** (the Drakkin Exemplar's): the Twin Raptor Pistols' stats with 1 shot: Damage 4, Shots 1, Penetration 1, +0% accuracy, Range 20 m; Pistol.
 - **Tyrant Railgun** (on the Tyrant Hover-tank): Damage 5, Shots 1, Penetration 7, +0% accuracy, Range 50 m; Manual Load.
-- **Twin Raptor Pistols** (carried by the Dragonborn Skymaster Squad): Damage 4, Shots 2, Penetration 1, +0% accuracy, Range 20 m; Pistol.
+- **Twin Raptor Pistols** (carried by the Drakkin Skymaster Squad): Damage 4, Shots 2, Penetration 1, +0% accuracy, Range 20 m; Pistol.
 - **Heartstrike Spear** (the Kobold Heartstrike Spear Team's): an anti-tank mine on a rod: Damage 2, Shots 1, Penetration 6, +0% accuracy, Range 10 m, no keywords.
 - **Shotgun** (an option for the ISF Ranger): Damage 10, Shots 1, Penetration 1, +0% accuracy, Range 10 m, no keywords.
 - **Anti-Materiel Rifle** (an option for the ISF Ranger): the Sniper Rifle's stats but **Damage 10**, **no penetration value** and **no accuracy bonus**: Damage 10, Shots 1, Penetration X (full damage whatever the armor), +0% accuracy, Range 50 m, **Deployed**.
@@ -729,7 +729,7 @@ Effects: **no effect** (the attack does nothing — no damage, no bonus effects)
 - **Swarm** (soldier, Trait): **expands the unit's cohesion radius to 10 m** (normally 5 m). If the unit's leader has it, the rest of the unit may end a move up to 10 m from the leader; the green cohesion ring and the gather order use 10 m. The Kobold Militia and the Rask Rifle Team have it.
 - **Unique** (soldier, Trait): **only one of this unit may appear in an army list** (see Army lists). The Fist of Mars, Master Sergeant Jakoby and Crown Princess X'tara have it.
 - **Large** (soldier, Trait): a very large creature or machine: the Dragon Hierarch, the Sagittarius MBT, the Marshal Command Tank, the Tyrant Hover-tank, the Stinger Heavy Robot, the Intimidator Medium Robot and the Rask Reliquary. **It gives half-cover to friendly Biological soldiers hiding behind it:** a friendly Biological soldier within **5 m** of its edge is **In half-cover**, exactly as near a Half-cover object: attacks against them take **−25% accuracy** when the Large soldier is between them and the attacker (the line of fire passes through its footprint, seen from above). Enemies, and machines, don't shelter behind it.
-- **Jump Pack** (soldier, Trait): **able to climb up objects without movement cost**: climbing onto an object costs the soldier 0 m instead of 10 m. The Dragonborn Skymaster Squad has it.
+- **Jump Pack** (soldier, Trait): **able to climb up objects without movement cost**: climbing onto an object costs the soldier 0 m instead of 10 m. The Drakkin Skymaster Squad has it.
 - **Hover** (soldier, Trait): **terrain cannot reduce the movement of this soldier**: a move costs only its flat (horizontal) distance, with no climbing cost, no wading penalty and nothing extra for slopes. The Tyrant Hover-tank has it.
 - **Transport** (soldier, Trait): a transport vehicle: gives the abilities **Embark** and **Disembark** (see Transports). It carries one unit of Biological soldiers, however many. The Workhorse Transport has it.
 - **Heavy** (soldier, Trait): a heavy war machine, e.g. the Stinger Heavy Robot. No effect on its own yet; other rules can check for it.
@@ -776,7 +776,7 @@ Keywords are marked **Trait** (what a soldier or ability is: Biological, Robotic
 - Casting a Spell after a normal move, after holding position, or instead of moving is allowed. Undoing a sprint lifts the restriction; it ends at the start of the next turn.
 - Abilities that aren't Spells can still be used after sprinting.
 - Spells so far: **Divine Healing**, **Divine Sanctuary**. (Lead from the front is not a Spell.)
-- *Sound:* when a spell from the Divine Healing or Divine Sanctuary abilities is successfully cast, a **hallelujah** plays once (not when a target is refused).
+- *Sound:* when a **Spell** is successfully cast (e.g. Divine Healing or Divine Sanctuary), a short synthesised **spell shimmer** plays once (not when a target is refused). An ability can carry a sound file of its own instead (Cast Sound). Volleys play a synthesised **gunshot**. The game ships no third-party sound files: every sound is generated in code.
 
 #### Gaining and losing keywords — *implemented*
 
@@ -890,7 +890,7 @@ A battle started from the menu (or a multiplayer lobby) begins with a **deployme
     | Faction | Easy | Normal | Hard |
     |---|---|---|---|
     | ISF | **Hold the Perimeter**: every unit holds where it deployed and waits for targets | **Fire and Maneuver**: long-range weapons hold firing positions; its toughest vehicle leads the infantry forward | **Overwatch and Strike**: half its long-range weapons keep overwatch, armor leads a strike group, anti-armor hunts vehicles |
-    | Draconis Imperialis | **Kobold Tide**: everything charges, sprinting | **Imperial Hunt**: fast units and anti-armor hunt chosen enemies, melee units charge, armor leads the rest | **Wings of the Empire**: half its fast units flank your weaker side and the rest hunt chosen prey, its Dragonborn blades charge, its armor leads the remainder |
+    | Draconis Imperialis | **Kobold Tide**: everything charges, sprinting | **Imperial Hunt**: fast units and anti-armor hunt chosen enemies, melee units charge, armor leads the rest | **Wings of the Empire**: half its fast units flank your weaker side and the rest hunt chosen prey, its Drakkin blades charge, its armor leads the remainder |
     | Rask Divine Collective | **Robot Rampage**: the robots advance alone, the infantry hangs back | **Iron Wall**: the toughest robot leads and everyone advances behind it | **Hammer and Anvil**: the robots push, the riders flank, the infantry holds a firing line |
     | Sphinxian Republic | **Scattered Cohorts**: each cohort goes after a different enemy on its own | **Measured Advance**: its toughest cohort leads, the rest follow close behind | **Psionic Vanguard**: its toughest cohort leads a tight advance with the short-ranged psionics in the middle of it, so they arrive in reach together |
 

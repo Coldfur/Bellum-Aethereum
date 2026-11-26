@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Eldoria::Eldoria.Units.UnitTemplate
   displayName: Headtakers
   role: 2
-  description: 'These Dragonborn have been custom engineered for X''tara using her
+  description: 'These Drakkin have been custom engineered for X''tara using her
     DNA. Bred for aggression and cruelty this unit carries spears with energy blades
     capable of skewering a heavy tank. A Headtaker Sergeant and four Headtakers with
-    the Dragonborn Footman''s 10 health, Armor Level 2 and 75% accuracy; their Energy
+    the Drakkin Footman''s 10 health, Armor Level 2 and 75% accuracy; their Energy
     Spears (5 damage, penetration 7, +50% accuracy, 2 m) do 7 damage to any tank,
     but only within 2 m, and at 10 m a move they have to get there first. Combat
     Stimulants: every hit they take is 1 less after armor. Only with Crown Princess

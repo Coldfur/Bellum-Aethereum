@@ -129,9 +129,9 @@ namespace Eldoria.Tests
         [Test]
         public void EveryWeaponASoldierCarriesCounts()
         {
-            // A soldier with a gun and a melee weapon counts both: a Dragonborn Footman's ranged weapon and blade add up.
+            // A soldier with a gun and a melee weapon counts both: a Drakkin Footman's ranged weapon and blade add up.
             var catalog = UnitCatalog.Load();
-            var squad = catalog.Available.Single(u => u.displayName == "Dragonborn Squad");
+            var squad = catalog.Available.Single(u => u.displayName == "Drakkin Squad");
             var footman = squad.Roster().Last();
             Assert.That(footman.weapons.Count, Is.GreaterThan(1), "shoots and fights in melee");
             var faction = catalog.Factions.First(f => f.Has(squad));
@@ -139,7 +139,7 @@ namespace Eldoria.Tests
             double best = footman.weapons.Max(w => SupplyCost.WeaponValue(footman, w, faction));
             Assert.That(each, Is.GreaterThan(best));
             double expected = squad.Roster().Sum(s => s.weapons.Sum(w => SupplyCost.WeaponValue(s, w, faction)));
-            Assert.That(Parts("Dragonborn Squad").Firepower, Is.EqualTo(expected).Within(1e-6));
+            Assert.That(Parts("Drakkin Squad").Firepower, Is.EqualTo(expected).Within(1e-6));
         }
 
         [Test]

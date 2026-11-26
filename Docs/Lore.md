@@ -9,7 +9,7 @@ The galaxy contains several distinct sapient civilizations, each with its own bi
 and relationship with the Free Nations Alliance. Some are full members, some are associate members, and others remain
 outside the Alliance or are its adversaries.
 
-This overview covers their established characteristics, with additional detail on the Kobolds and Dragonborn of
+This overview covers their established characteristics, with additional detail on the Kobolds and Drakkin of
 Draconis Imperialis.
 
 ## **1. Humanity**
@@ -317,9 +317,9 @@ security, with simple work provided to occupy prisoners.
 Human and UN doctrine prohibits releasing a sapient being from human custody into bondage. Their psychological
 conditioning complicates questions of voluntary repatriation and eventual integration into human society.
 
-### **The Dragonborn**
+### **The Drakkin**
 
-Dragonborn are an artificially bred, bipedal winged reptilian species created by the Dragons. They serve as the
+Drakkin are an artificially bred, bipedal winged reptilian species created by the Dragons. They serve as the
 principal military and manual-labor caste of Draconis Imperialis.
 
 **Physical and biological characteristics**
@@ -340,7 +340,7 @@ principal military and manual-labor caste of Draconis Imperialis.
 
 **Military role**
 
-Dragonborn form the bulk of the Draconis Imperialis Army.
+Drakkin form the bulk of the Draconis Imperialis Army.
 
 Their military conditioning is extraordinary:
 
@@ -349,12 +349,12 @@ Their military conditioning is extraordinary:
 - Their physical strength makes them formidable infantry and laborers.
 - They are employed extensively in military and industrial work.
 
-Unlike the Kobolds, whose primary traditional role is domestic and menial service, Dragonborn are bred specifically for
+Unlike the Kobolds, whose primary traditional role is domestic and menial service, Drakkin are bred specifically for
 a combination of military service and heavy manual labor.
 
 **Treatment in human custody**
 
-Captured Dragonborn are treated under the same basic POW doctrine as Kobolds. They are transferred to Pyre after
+Captured Drakkin are treated under the same basic POW doctrine as Kobolds. They are transferred to Pyre after
 treatment and cataloging.
 
 The ISF's opposition to slavery means they cannot simply be returned to the Empire. Their possible integration into

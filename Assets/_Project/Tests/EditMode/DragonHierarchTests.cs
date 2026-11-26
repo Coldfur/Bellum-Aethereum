@@ -43,7 +43,7 @@ namespace Eldoria.Tests
             Assert.That(Catalog.Factions.First().Has(unit), Is.False, "not the ISF's");
             Assert.That(unit.role, Is.EqualTo(UnitRole.Commander));
             Assert.That(unit.Size, Is.EqualTo(3));
-            Assert.That(ArmyRules.Composition(unit), Is.EqualTo("Dragon Hierarch + 2\u00d7 Dragonborn Honorguard"));
+            Assert.That(ArmyRules.Composition(unit), Is.EqualTo("Dragon Hierarch + 2\u00d7 Drakkin Honorguard"));
             Assert.That(ArmyBuilderScreen.FactionCanFieldArmy(Catalog, Draconis), Is.True, "a Commander makes the faction playable");
             Assert.That(ArmyRules.IsValid(new List<UnitTemplate> { unit }, Draconis), Is.True);
         }

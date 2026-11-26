@@ -179,7 +179,7 @@ namespace Eldoria.AI
             p.ArmyStyle = AIPlaybook.GunLine;
             plans.Add(p);
 
-            // ---- Draconis Imperialis: swarms of kobolds, elite Dragonborn and dragons.
+            // ---- Draconis Imperialis: swarms of kobolds, elite Drakkin and dragons.
             p = Easy("draconis-easy", "Kobold Tide", Draconis, "The enemy surges forward.",
                 "Everything charges the nearest enemy, sprinting when it can.",
                 new RoleRule(UnitKind.Any, PlanRole.Advance));
@@ -193,7 +193,7 @@ namespace Eldoria.AI
             p.ArmyStyle = AIPlaybook.HunterGroups;
             plans.Add(p);
             p = Hard("draconis-hard", "Wings of the Empire", Draconis, "The enemy pins your front: watch your flanks.",
-                "Half its fast units swing around your weaker side and the rest hunt chosen prey; the blades of its Dragonborn " +
+                "Half its fast units swing around your weaker side and the rest hunt chosen prey; the blades of its Drakkin " +
                 "charge, its armor leads the remainder, and the whole army focuses its fire.",
                 new RoleRule(UnitKind.Fast, PlanRole.Flank, 0.5f), new RoleRule(UnitKind.Fast, PlanRole.Hunt),
                 new RoleRule(UnitKind.Melee, PlanRole.Advance), new RoleRule(UnitKind.AntiArmor, PlanRole.Hunt),

@@ -150,7 +150,7 @@ namespace Eldoria.Gameplay
             CloseRangeMarkers.RefreshNow();
             foreach (var shader in new[] { "Sprites/Default", "Universal Render Pipeline/Unlit" })
                 Check(Shader.Find(shader) != null, $"shader '{shader}' is in the build");
-            Check(Resources.Load<AudioClip>(CombatAudio.VolleySoundPath) != null, "the gunshot sound is in the build");
+            Check(CombatAudio.SoundsReady, "the gunshot, spell, bell and error sounds are ready");
 
             yield return null;
             Debug.Log(problems == 0 ? "[Eldoria] Smoke test PASSED" : $"[Eldoria] Smoke test found {problems} problem(s)");

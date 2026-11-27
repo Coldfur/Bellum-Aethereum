@@ -17,7 +17,7 @@ namespace Eldoria.Gameplay
     ///   N                   Start (Menu)    end the turn (and confirm it)
     ///   Space               Start (Menu)    skip the AI's turn
     ///   R                   Back (View)     restart after the battle
-    /// (Camera: right stick pans, LB / RB turn, LT / RT zoom out / in: see TacticalCameraController.)
+    /// (Camera: right stick pans, or turns and tilts after clicking it (R3); LB / RB turn, LT / RT zoom out / in: see TacticalCameraController.)
     /// </summary>
     public static class GameInput
     {

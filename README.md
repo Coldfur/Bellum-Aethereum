@@ -100,9 +100,15 @@ Things to check:
 |---|---|
 | W A S D / arrow keys | Pan |
 | Middle mouse drag | Pan |
-| Right mouse drag | Rotate |
+| Right mouse drag | Rotate (sideways) and tilt (up / down) |
 | Q / E | Rotate in steps |
+| Z / X | Tilt up towards the horizon / down towards the ground (hold) |
 | Mouse wheel | Zoom |
+
+Zoom runs from the whole battlefield down to a soldier's eye level. The camera angle follows the zoom (steep from far
+out, lower up close), and your tilt is added on top. Zoom right in and tilt up to look a soldier in the face. Up close, the
+camera looks at head height and follows the ground over hills and high ground. It never goes below the ground or through a
+wall.
 
 **Commanding a unit**
 
@@ -132,6 +138,7 @@ aiming near the centre. The other buttons are shortcuts:
 |---|---|---|
 | Left stick / A | Move the pointer / click (hold A to hold the button) | Mouse |
 | Right stick | Pan the camera (in menus: scroll) | W A S D |
+| Right stick click (R3) | Switch the right stick between panning and turning / tilting the camera | Right mouse drag |
 | LB / RB | Rotate the camera in steps | Q / E |
 | LT / RT | Zoom out / in | Mouse wheel |
 | Y | Select the next unit | Tab |

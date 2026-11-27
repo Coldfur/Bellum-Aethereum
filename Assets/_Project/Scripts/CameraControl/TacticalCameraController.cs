@@ -1,3 +1,4 @@
+using Eldoria.Terrain;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -8,9 +9,15 @@ namespace Eldoria.CameraControl
     /// the Camera should be a child of it.
     ///   WASD / arrows  - pan
     ///   Q / E          - rotate 90° steps (smoothed)
-    ///   Right mouse    - free orbit (drag)
-    ///   Scroll wheel   - zoom
+    ///   Right mouse    - free orbit (drag sideways) and tilt (drag up / down)
+    ///   Z / X          - tilt up towards the horizon / down towards the ground (hold)
+    ///   Scroll wheel   - zoom, from the full battlefield down to eye level with the soldiers
     ///   Middle mouse   - drag pan
+    ///   Gamepad        - right stick pans; click it (R3) to switch it to turning and tilting instead, and back
+    /// The angle follows the zoom (high and steep far out, lower close in) and the player's tilt is added on top of it, so
+    /// zooming right in and tilting up puts the camera at a soldier's eye level, looking them in the face. Close in, the
+    /// point the camera looks at rises from the ground to head height and follows the ground's height (hills, high
+    /// ground), and the camera never goes below the ground or through a wall.
     /// </summary>
     public class TacticalCameraController : MonoBehaviour
     {
@@ -28,16 +35,39 @@ namespace Eldoria.CameraControl
         [SerializeField] private float rotateSmoothing = 10f;
 
         [Header("Zoom")]
+        [Tooltip("Closest zoom of the overhead view; zooming in further goes on down to eye level (EyeLevelDistance).")]
         [SerializeField] private float minDistance = 8f;
         [SerializeField] private float maxDistance = 70f;
         [SerializeField] private float zoomSpeed = 0.02f;
+        [Tooltip("The angle (degrees below the horizon) at minDistance, before the player's tilt.")]
         [SerializeField] private float minPitch = 35f;
+        [Tooltip("The angle at maxDistance, before the player's tilt.")]
         [SerializeField] private float maxPitch = 70f;
+
+        /// <summary>The closest the camera comes to the point it looks at: close enough to look a soldier in the eye.</summary>
+        public const float EyeLevelDistance = 1.5f;
+        /// <summary>The angle at the closest zoom, before the player's tilt.</summary>
+        public const float EyeLevelPitch = 15f;
+        /// <summary>How high above the ground the camera looks at its closest zoom: a human soldier's eye height.</summary>
+        public const float EyeHeight = 1.6f;
+        /// <summary>The camera looks at the ground beyond this distance, rising to EyeHeight as it zooms in to EyeLevelDistance.</summary>
+        public const float LookRiseDistance = 12f;
+        /// <summary>Lowest and highest angle the player can tilt to (degrees below the horizon; negative looks up).</summary>
+        public const float LowestPitch = -25f, HighestPitch = 88f;
+        /// <summary>How close the camera may come to the ground or a wall.</summary>
+        public const float Clearance = 0.3f;
+        /// <summary>Degrees of tilt per second for Z / X and the gamepad's right stick.</summary>
+        public const float TiltRate = 60f;
 
         private float targetYaw;
         private float yaw;
         private float targetDistance = 40f;
         private float distance = 40f;
+        private float targetTilt;
+        private float tilt;
+        private float groundHeight;
+        private bool groundKnown;
+        private bool padLook;
 
         // Smoothly pan to a point (e.g. the AI unit acting); any manual pan cancels it.
         private Vector3? focus;
@@ -46,12 +76,33 @@ namespace Eldoria.CameraControl
         /// <summary>Which way the camera faces (degrees around the vertical).</summary>
         public float Yaw => yaw;
 
+        /// <summary>How far the camera is from the point it looks at, in metres.</summary>
+        public float Distance => distance;
+
+        /// <summary>The camera's angle below the horizon, in degrees (zoom angle plus the player's tilt; negative looks up).</summary>
+        public float Pitch => Mathf.Clamp(BasePitch(distance) + tilt, LowestPitch, HighestPitch);
+
+        /// <summary>True while the gamepad's right stick turns and tilts the camera instead of panning (R3 switches).</summary>
+        public bool GamepadLookMode => padLook;
+
         /// <summary>Puts the camera at <paramref name="position"/>, facing <paramref name="yawDegrees"/> (no glide).</summary>
         public void SetView(Vector3 position, float yawDegrees)
         {
             focus = null;
             transform.position = new Vector3(position.x, transform.position.y, position.z);
             yaw = targetYaw = yawDegrees;
+            groundKnown = false;
+            ApplyCameraTransform();
+        }
+
+        /// <summary>
+        /// Sets the zoom and tilt at once (no glide): <paramref name="newDistance"/> metres from the point looked at (clamped
+        /// to EyeLevelDistance..maxDistance), and <paramref name="newTilt"/> degrees added to the zoom's own angle.
+        /// </summary>
+        public void SetZoomAndTilt(float newDistance, float newTilt)
+        {
+            distance = targetDistance = Mathf.Clamp(newDistance, EyeLevelDistance, maxDistance);
+            tilt = targetTilt = newTilt;
             ApplyCameraTransform();
         }
 
@@ -61,9 +112,22 @@ namespace Eldoria.CameraControl
         /// <summary>How fast the triggers zoom (per second, as a factor of e at full pull).</summary>
         public const float GamepadZoomRate = 1.6f;
 
+        /// <summary>
+        /// The zoom's own angle below the horizon: maxPitch far out, minPitch at minDistance, falling on to EyeLevelPitch at
+        /// the closest zoom.
+        /// </summary>
+        public float BasePitch(float atDistance) => atDistance >= minDistance
+            ? Mathf.Lerp(minPitch, maxPitch, Mathf.InverseLerp(minDistance, maxDistance, atDistance))
+            : Mathf.Lerp(EyeLevelPitch, minPitch, Mathf.InverseLerp(EyeLevelDistance, minDistance, atDistance));
+
+        /// <summary>How high above the ground the camera looks: 0 from LookRiseDistance out, EyeHeight at the closest zoom.</summary>
+        public static float LookHeight(float atDistance) =>
+            Mathf.Lerp(EyeHeight, 0f, Mathf.InverseLerp(EyeLevelDistance, LookRiseDistance, atDistance));
+
         private void Awake()
         {
             if (cam == null) cam = GetComponentInChildren<Camera>();
+            if (cam != null) cam.nearClipPlane = Mathf.Min(cam.nearClipPlane, 0.05f);   // so faces aren't clipped up close
             yaw = targetYaw = transform.eulerAngles.y;
             ApplyCameraTransform();
         }
@@ -85,23 +149,39 @@ namespace Eldoria.CameraControl
 
                 if (kb.qKey.wasPressedThisFrame) targetYaw += rotateStep;
                 if (kb.eKey.wasPressedThisFrame) targetYaw -= rotateStep;
+
+                if (kb.zKey.isPressed) targetTilt -= TiltRate * dt;
+                if (kb.xKey.isPressed) targetTilt += TiltRate * dt;
             }
 
-            // Gamepad: the right stick pans, LB / RB turn (as Q / E), LT / RT zoom out / in.
+            // Gamepad: the right stick pans (or, after clicking it, turns and tilts), LB / RB turn (as Q / E), LT / RT zoom
+            // out / in.
             var pad = UnityEngine.InputSystem.Gamepad.current;
             if (pad != null)
             {
+                if (pad.rightStickButton.wasPressedThisFrame) padLook = !padLook;
                 Vector2 stick = pad.rightStick.ReadValue();
-                if (stick.magnitude > 0.2f) move += stick;
+                if (stick.magnitude > 0.2f)
+                {
+                    if (padLook)
+                    {
+                        targetYaw -= stick.x * 90f * dt;
+                        targetTilt -= stick.y * TiltRate * dt;
+                    }
+                    else move += stick;
+                }
                 if (pad.leftShoulder.wasPressedThisFrame) targetYaw += rotateStep;
                 if (pad.rightShoulder.wasPressedThisFrame) targetYaw -= rotateStep;
                 float zoom = pad.leftTrigger.ReadValue() - pad.rightTrigger.ReadValue();
                 if (Mathf.Abs(zoom) > 0.1f)
-                    targetDistance = Mathf.Clamp(targetDistance * Mathf.Exp(zoom * GamepadZoomRate * dt), minDistance, maxDistance);
+                    targetDistance = Mathf.Clamp(targetDistance * Mathf.Exp(zoom * GamepadZoomRate * dt), EyeLevelDistance, maxDistance);
             }
 
             Quaternion flatRot = Quaternion.Euler(0f, yaw, 0f);
-            float zoomFactor = Mathf.Lerp(0.5f, 1.5f, Mathf.InverseLerp(minDistance, maxDistance, distance));
+            // Pan slower up close: at eye level a few metres a second, not a sprint.
+            float zoomFactor = distance >= minDistance
+                ? Mathf.Lerp(0.5f, 1.5f, Mathf.InverseLerp(minDistance, maxDistance, distance))
+                : Mathf.Lerp(0.2f, 0.5f, Mathf.InverseLerp(EyeLevelDistance, minDistance, distance));
             Vector3 delta = flatRot * new Vector3(move.x, 0f, move.y) * (panSpeed * zoomFactor * dt);
 
             if (mouse != null)
@@ -114,15 +194,21 @@ namespace Eldoria.CameraControl
 
                 if (mouse.rightButton.isPressed)
                 {
-                    targetYaw += mouse.delta.ReadValue().x * orbitSpeed;
+                    Vector2 md = mouse.delta.ReadValue();
+                    targetYaw += md.x * orbitSpeed;
+                    targetTilt -= md.y * orbitSpeed;   // drag up: tilt up towards the horizon
                 }
 
                 float scroll = mouse.scroll.ReadValue().y;
                 if (Mathf.Abs(scroll) > 0.01f)
                 {
-                    targetDistance = Mathf.Clamp(targetDistance - scroll * zoomSpeed * targetDistance, minDistance, maxDistance);
+                    targetDistance = Mathf.Clamp(targetDistance - scroll * zoomSpeed * targetDistance, EyeLevelDistance, maxDistance);
                 }
             }
+
+            // The tilt can't push the angle past the limits (so it doesn't build up unseen while pinned at one).
+            float baseTarget = BasePitch(targetDistance);
+            targetTilt = Mathf.Clamp(targetTilt, LowestPitch - baseTarget, HighestPitch - baseTarget);
 
             Vector3 pos = transform.position + delta;
             if (focus.HasValue)
@@ -138,23 +224,65 @@ namespace Eldoria.CameraControl
             pos.z = Mathf.Clamp(pos.z, boundsMin.y, boundsMax.y);
             transform.position = pos;
 
-            // --- Smooth rotate / zoom ---
+            // --- Smooth rotate / zoom / tilt, and follow the ground's height ---
             float t = 1f - Mathf.Exp(-rotateSmoothing * dt);
             yaw = Mathf.LerpAngle(yaw, targetYaw, t);
             distance = Mathf.Lerp(distance, targetDistance, t);
+            tilt = Mathf.Lerp(tilt, targetTilt, t);
+            if (GroundBelow(pos, out float ground))
+                groundHeight = groundKnown ? Mathf.Lerp(groundHeight, ground, 1f - Mathf.Exp(-6f * dt)) : ground;
+            groundKnown = true;
 
             ApplyCameraTransform();
+        }
+
+        /// <summary>The height of the ground (terrain or the top of a structure) straight below <paramref name="p"/>.</summary>
+        private static bool GroundBelow(Vector3 p, out float height)
+        {
+            height = 0f;
+            if (!Physics.Raycast(new Vector3(p.x, 200f, p.z), Vector3.down, out var hit, 400f, TerrainLayers.TerrainMask,
+                    QueryTriggerInteraction.Ignore))
+                return false;
+            height = hit.point.y;
+            return true;
         }
 
         private void ApplyCameraTransform()
         {
             transform.rotation = Quaternion.Euler(0f, yaw, 0f);
             if (cam == null) return;
+            if (!groundKnown && GroundBelow(transform.position, out float g)) { groundHeight = g; groundKnown = true; }
 
-            float pitch = Mathf.Lerp(minPitch, maxPitch, Mathf.InverseLerp(minDistance, maxDistance, distance));
-            Quaternion camRot = Quaternion.Euler(pitch, 0f, 0f);
-            cam.transform.localRotation = camRot;
-            cam.transform.localPosition = camRot * new Vector3(0f, 0f, -distance);
+            // The point looked at: the ground below the rig far out, rising to eye height close in. (The rig only turns
+            // about the vertical, so its local up is world up.)
+            float lookY = groundHeight + LookHeight(distance);
+            Vector3 lookLocal = Vector3.up * (lookY - transform.position.y);
+            Vector3 lookWorld = transform.position + Vector3.up * (lookY - transform.position.y);
+
+            Quaternion camRot = Quaternion.Euler(Pitch, 0f, 0f);
+            Vector3 offset = camRot * new Vector3(0f, 0f, -distance);
+            Vector3 camWorld = transform.TransformPoint(lookLocal + offset);
+
+            // Never through a wall: stop short of anything between the point looked at and the camera.
+            Vector3 toCam = camWorld - lookWorld;
+            float reach = toCam.magnitude;
+            if (reach > 0.01f && Physics.SphereCast(lookWorld, Clearance * 0.5f, toCam / reach, out var wall, reach,
+                    TerrainLayers.TerrainMask, QueryTriggerInteraction.Ignore))
+                camWorld = lookWorld + toCam / reach * Mathf.Max(0.2f, wall.distance - Clearance * 0.5f);
+
+            // Never below the ground: lift the camera, still looking at the same point.
+            bool lifted = false;
+            if (GroundBelow(camWorld, out float groundAtCam) && camWorld.y < groundAtCam + Clearance)
+            {
+                camWorld.y = groundAtCam + Clearance;
+                lifted = true;
+            }
+
+            cam.transform.position = camWorld;
+            if (lifted && (lookWorld - camWorld).sqrMagnitude > 0.0001f)
+                cam.transform.rotation = Quaternion.LookRotation(lookWorld - camWorld, Vector3.up);
+            else
+                cam.transform.localRotation = camRot;
         }
     }
 }

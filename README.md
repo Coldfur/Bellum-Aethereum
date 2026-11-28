@@ -368,6 +368,12 @@ warrior caste in the combat roles.
 into each soldier. In the full build, soldiers will be **animated models**, and their **equipment will be separate
 models attached at equip points** (so a weapon or kit swap in the army builder changes what the soldier visibly carries).
 
+**Art direction (first priority):** the visual style starts with **reference art** for the **ISF Rifleman**, the
+**Drakkin Footman** and the **Rask Rifleman**, plus the **game logo** and the **studio logo**. All of it is made by a
+**freelance artist**: no art for the game may be AI generated. Once each faction's most basic unit and its equipment are
+firmly established, the rest of the faction is fleshed out in the same design language by artists on longer contracts
+(long-term contractors or hired staff).
+
 ## Audience and business model
 
 Bellum Aethereum is aimed at players aged 16 to 40, mostly male, who play strategy games competitively. The pitch to them:

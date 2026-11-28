@@ -40,6 +40,8 @@ namespace Eldoria.Network
     {
         public int version;
         public string build;
+        /// <summary>This player found the game with Quick Connect (the battle then has a 10-minute turn timer).</summary>
+        public bool quick;
     }
 
     [Serializable]
@@ -138,13 +140,22 @@ namespace Eldoria.Network
         }
     }
 
-    /// <summary>The host starts the battle: map, the shared dice seed, which player deploys south and goes first, and both armies.</summary>
+    /// <summary>
+    /// The host starts the battle: map, the shared dice seed, the turn order roll-off (which player deploys south and goes
+    /// first), the turn timer, and both armies.
+    /// </summary>
     [Serializable]
     public class StartMsg
     {
         public string scene;
         public int seed;
         public bool hostIsSouth;
+        /// <summary>The host's turn order rolls (more than one if it took re-rolls to break a tie).</summary>
+        public int[] hostRolls;
+        /// <summary>The other player's turn order rolls.</summary>
+        public int[] clientRolls;
+        /// <summary>The turn timer for both players, in minutes (0: each player's own turn timer option).</summary>
+        public float turnMinutes;
         public ArmyMsg hostArmy;
         public ArmyMsg clientArmy;
     }

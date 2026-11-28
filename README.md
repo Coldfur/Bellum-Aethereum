@@ -80,6 +80,7 @@ signed in, each on their own computer and Steam account:
 
 - **Quick Connect** joins the best open game (the same version, lowest ping first). If there isn't one, it hosts a
   game and waits, and the next player to press Quick Connect joins it. So two players can both press Quick Connect.
+  Quick Connect battles have a **10-minute turn timer** for both players.
 - **Host on Steam** opens a game that other players see in the server browser, and **Invite a friend** opens the Steam
   overlay to invite a Steam friend.
 - **Server browser** lists the games being hosted, best first, with the host's name, region, an estimated ping and how
@@ -95,9 +96,12 @@ signed in, each on their own computer and Steam account:
 Then, either way:
 
 1. The host chooses the battlefield. Then both players choose a faction and build an army, and the battle starts once
-   both have confirmed. Who deploys at the south edge and moves first is decided at random.
+   both have confirmed. Each player rolls a die: the highest roll deploys at the south edge and moves first for the
+   whole battle (ties roll again).
 4. Both players place their units in their deployment zones at the same time, without seeing each other's armies,
    and press Ready. The battle begins when both are ready.
+
+Your multiplayer wins, losses and draws are kept on your own computer and shown only to you, on the Multiplayer page.
 
 Steam testing: until the game has its own Steam App ID it runs as Valve's public test app, **Spacewar (480)**, set by
 `steam_appid.txt` next to the exe (and in the project folder for the editor). Steam shows players as *playing

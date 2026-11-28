@@ -103,8 +103,8 @@ namespace Eldoria.Gameplay
         /// <summary>Starts the player's turn timer from the full length (if the turn timer is on).</summary>
         public void ResetTurnTimer()
         {
-            timerRunning = TurnTimerSettings.Enabled;
-            turnTimeLeft = TurnTimerSettings.Seconds;
+            timerRunning = TurnTimerSettings.EffectiveEnabled;
+            turnTimeLeft = TurnTimerSettings.EffectiveSeconds;
         }
 
         /// <summary>
@@ -175,6 +175,7 @@ namespace Eldoria.Gameplay
             // Multiplayer: this game's player commands the side the host rolled for them.
             session = MultiplayerSession.Active != null && MultiplayerSession.Active.BattleStarted ? MultiplayerSession.Active : null;
             if (session != null) playerSide = session.LocalSide;
+            else TurnTimerSettings.MatchMinutes = null;   // single player: the player's own turn timer option
             CombatAudio.LocalSide = playerSide;   // the your-turn bell rings on this player's turns
             playerUnits.Clear();
             remoteUnits.Clear();

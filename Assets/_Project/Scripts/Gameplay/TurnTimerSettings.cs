@@ -32,6 +32,18 @@ namespace Eldoria.Gameplay
 
         public static float Seconds => Minutes * 60f;
 
+        /// <summary>
+        /// A turn timer set by the multiplayer battle itself (Quick Connect battles: 10 minutes for both players), in minutes,
+        /// overriding this player's own option while it's set; null for the player's own option.
+        /// </summary>
+        public static float? MatchMinutes { get; set; }
+
+        /// <summary>The turn timer is on for this battle (the battle's own timer, or else the player's option).</summary>
+        public static bool EffectiveEnabled => MatchMinutes.HasValue || Enabled;
+
+        /// <summary>Length of each turn in this battle, in seconds.</summary>
+        public static float EffectiveSeconds => (MatchMinutes ?? Minutes) * 60f;
+
         /// <summary>Back to the defaults (off, 10 minutes).</summary>
         public static void ResetToDefaults()
         {

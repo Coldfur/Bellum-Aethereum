@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Eldoria.Gameplay;
+using Eldoria.Rules;
 using Eldoria.Units;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -20,7 +21,10 @@ namespace Eldoria.Network
     public class MultiplayerSession : MonoBehaviour
     {
         /// <summary>Bumped when the messages change: both games must match.</summary>
-        public const int ProtocolVersion = 2;   // 2: the deployment phase
+        public const int ProtocolVersion = 3;   // 2: the deployment phase; 3: turn order roll-off, Quick Connect turn timer
+
+        /// <summary>The turn timer, in minutes, for a battle where either player came in through Quick Connect.</summary>
+        public const float QuickMatchTurnMinutes = 10f;
 
         /// <summary>The multiplayer game in progress (null in single player).</summary>
         public static MultiplayerSession Active { get; private set; }
@@ -46,6 +50,12 @@ namespace Eldoria.Network
         public ArmyMsg LocalArmy { get; private set; }
         public ArmyMsg RemoteArmy { get; private set; }
         public bool BattleStarted { get; private set; }
+        /// <summary>This player found the game with Quick Connect (set by the menu before connecting).</summary>
+        public bool QuickMatch { get; set; }
+        /// <summary>The other player found the game with Quick Connect.</summary>
+        public bool RemoteQuickMatch { get; private set; }
+        /// <summary>How the turn order roll-off went, from this player's point of view (e.g. "You rolled 5 to 3: you go first.").</summary>
+        public string TurnOrderNote { get; private set; }
 
         // ---- Battle ----
         /// <summary>The side this game's player commands (south = <see cref="Side.Player"/>, moves first).</summary>
@@ -124,6 +134,9 @@ namespace Eldoria.Network
             if (Active == null) return;
             var s = Active;
             Active = null;
+            // Leaving a battle that isn't decided yet is a loss (the other player gets the win).
+            if (s.BattleStarted && !s.IsOffline && !s.Lost) MultiplayerRecord.Finish(MatchResult.Loss);
+            TurnTimerSettings.MatchMinutes = null;
             if (s.connection != null && s.connection.IsConnected) s.connection.Send(NetEnvelope.Pack(MessageTypes.Bye, null));
             s.connection?.Close();
             ArmySelection.LocalSide = Side.Player;
@@ -151,11 +164,29 @@ namespace Eldoria.Network
             if (connection.IsConnected && !helloSent)
             {
                 helloSent = true;
-                Send(MessageTypes.Hello, new HelloMsg { version = ProtocolVersion, build = Application.version });
+                Send(MessageTypes.Hello, new HelloMsg { version = ProtocolVersion, build = Application.version, quick = QuickMatch });
             }
             foreach (var line in connection.Poll()) Handle(line);
             if (connection.Error != null && Error == null) Error = connection.Error;
-            if (connection.Lost && !Lost) Lost = true;
+            if (connection.Lost && !Lost)
+            {
+                Lost = true;
+                // The connection dropped (neither player chose to leave): the battle isn't counted.
+                if (BattleStarted) MultiplayerRecord.Finish(MatchResult.None);
+            }
+        }
+
+        private void OnEnable() => Victory.BattleEnded += OnBattleEnded;
+        private void OnDisable() => Victory.BattleEnded -= OnBattleEnded;
+
+        /// <summary>The battle is decided: count it in this player's record.</summary>
+        private void OnBattleEnded(BattleOutcome outcome)
+        {
+            if (!BattleStarted || IsOffline || Active != this) return;
+            var southWon = outcome == BattleOutcome.PlayerWins;
+            MultiplayerRecord.Finish(outcome == BattleOutcome.Draw ? MatchResult.Draw
+                : outcome == BattleOutcome.InProgress ? MatchResult.None
+                : southWon == (LocalSide == Side.Player) ? MatchResult.Win : MatchResult.Loss);
         }
 
         private void Handle(string line)
@@ -172,7 +203,11 @@ namespace Eldoria.Network
                         connection.Close();
                         Lost = true;
                     }
-                    else remoteHello = true;
+                    else
+                    {
+                        remoteHello = true;
+                        RemoteQuickMatch = hello.quick;
+                    }
                     break;
                 case MessageTypes.Map:
                     MapScene = env.Payload<MapMsg>().scene;
@@ -188,6 +223,8 @@ namespace Eldoria.Network
                     orders.Enqueue(env.Payload<OrderMsg>());
                     break;
                 case MessageTypes.Bye:
+                    // The other player left a battle that wasn't decided yet: a win.
+                    if (BattleStarted && !Lost) MultiplayerRecord.Finish(MatchResult.Win);
                     Lost = true;
                     Error ??= "The other player left.";
                     connection.Close();
@@ -213,21 +250,46 @@ namespace Eldoria.Network
             if (Role == NetRole.Host) TryStart();
         }
 
-        /// <summary>The host: both armies are in and the map is chosen, so roll who goes first and the dice seed, and start.</summary>
+        /// <summary>
+        /// The host: both armies are in and the map is chosen, so roll off for turn order (once, for the whole battle), roll
+        /// the shared dice seed, set the turn timer, and start.
+        /// </summary>
         private void TryStart()
         {
             if (BattleStarted || LocalArmy == null || RemoteArmy == null || string.IsNullOrEmpty(MapScene)) return;
-            var roll = new System.Random();
-            var start = new StartMsg
-            {
-                scene = MapScene,
-                seed = roll.Next(1, int.MaxValue),
-                hostIsSouth = roll.Next(2) == 0,
-                hostArmy = LocalArmy,
-                clientArmy = RemoteArmy,
-            };
+            var start = NewStart(Core.TurnOrder.Roll(2), QuickMatch || RemoteQuickMatch);
+            start.scene = MapScene;
+            start.hostArmy = LocalArmy;
+            start.clientArmy = RemoteArmy;
             Send(MessageTypes.Start, start);
             Begin(start);
+        }
+
+        /// <summary>
+        /// The start of a battle from a turn order roll-off between the host (player 0) and the other player (player 1): the
+        /// winner deploys south and moves first. A Quick Connect battle gets the 10-minute turn timer.
+        /// </summary>
+        public static StartMsg NewStart(Core.TurnOrder.Result order, bool quickMatch) => new StartMsg
+        {
+            seed = Core.TurnOrder.Next(1, int.MaxValue),
+            hostIsSouth = order.First == 0,
+            hostRolls = order.Rolls[0].ToArray(),
+            clientRolls = order.Rolls[1].ToArray(),
+            turnMinutes = quickMatch ? QuickMatchTurnMinutes : 0f,
+        };
+
+        /// <summary>The roll-off as this player sees it: "You rolled 5 to 3: you go first."</summary>
+        public static string DescribeRollOff(StartMsg start, bool localIsHost)
+        {
+            var mine = (localIsHost ? start.hostRolls : start.clientRolls) ?? new int[0];
+            var theirs = (localIsHost ? start.clientRolls : start.hostRolls) ?? new int[0];
+            int n = Math.Min(mine.Length, theirs.Length);
+            if (n == 0) return null;
+            var parts = new List<string>();
+            for (int i = 0; i < n; i++) parts.Add($"{mine[i]} to {theirs[i]}");
+            bool first = localIsHost == start.hostIsSouth;
+            return $"Turn order roll-off: you rolled {string.Join(", then ", parts)}" + (n > 1 ? " (ties are rolled again)" : "") +
+                   (first ? ": you go first." : ": your opponent goes first.");
         }
 
         /// <summary>Both games: set up the armies, the shared dice and this player's side, and load the map.</summary>
@@ -249,6 +311,9 @@ namespace Eldoria.Network
                 ArmySelection.Set(clientArmy, hostArmy, clientFaction, hostFaction, clientLoadouts, hostLoadouts);
             ArmySelection.LocalSide = LocalSide;
             ArmySelection.DeploymentPhase = true;
+            TurnOrderNote = DescribeRollOff(start, localIsHost);
+            TurnTimerSettings.MatchMinutes = start.turnMinutes > 0f ? start.turnMinutes : (float?)null;
+            MultiplayerRecord.BattleStarted();
             Core.GameRandom.Seed(start.seed);
             BattleStarted = true;
             SceneManager.LoadScene(start.scene);

@@ -147,12 +147,12 @@ namespace Eldoria.Gameplay
             {
                 quickTried.Add(game.Lobby);
                 MultiplayerSession.Leave();
-                JoinSteam(game.Lobby, game.Host);
+                JoinSteam(game.Lobby, game.Host).QuickMatch = true;
             }
             else
             {
                 MultiplayerSession.Leave();
-                HostSteam();
+                HostSteam().QuickMatch = true;
             }
         }
 
@@ -186,7 +186,7 @@ namespace Eldoria.Gameplay
                             var g = SteamLobbyBrowser.Ranked(older)[0];
                             quickTried.Add(g.Lobby);
                             MultiplayerSession.Leave();
-                            JoinSteam(g.Lobby, g.Host);
+                            JoinSteam(g.Lobby, g.Host).QuickMatch = true;
                             break;
                         }
                     }
@@ -288,7 +288,7 @@ namespace Eldoria.Gameplay
                     bool steam = SteamService.EnsureStarted();
                     GUI.enabled = steam;
                     if (GUILayout.Button("Quick Connect", buttonStyle, GUILayout.Height(64f))) QuickConnect();
-                    GUILayout.Label("Joins the best open game on Steam, or hosts one for the next player.", text);
+                    GUILayout.Label($"Joins the best open game on Steam, or hosts one for the next player. Quick Connect battles have a {MultiplayerSession.QuickMatchTurnMinutes:0} minute turn timer.", text);
                     GUILayout.Space(8f);
                     GUILayout.BeginHorizontal();
                     if (GUILayout.Button("Host on Steam", buttonStyle, GUILayout.Height(56f))) { quickConnect = false; HostSteam(); }
@@ -307,6 +307,9 @@ namespace Eldoria.Gameplay
                         joinAddress = PlayerPrefs.GetString(JoinAddressPref, "");
                     }
                     GUILayout.EndHorizontal();
+                    GUILayout.Space(18f);
+                    // Only on this computer, and only shown here, to this player.
+                    GUILayout.Label($"Your record: {MultiplayerRecord.Summary()}", text);
                     break;
 
                 case MultiplayerPage.SteamHosting:

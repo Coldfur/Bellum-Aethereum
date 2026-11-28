@@ -56,8 +56,8 @@ namespace Eldoria.Gameplay
             deployUnit = null;
             deployZone = ZoneFor(playerSide);
             foreach (var u in remoteUnits) if (u != null) u.SetHidden(true);
-            deployTimerRunning = TurnTimerSettings.Enabled;
-            deployTimeLeft = TurnTimerSettings.Seconds;
+            deployTimerRunning = TurnTimerSettings.EffectiveEnabled;
+            deployTimeLeft = TurnTimerSettings.EffectiveSeconds;
             ShowZoneOutline();
             ForceFlash("Deployment: click one of your units, then click where in your deployment zone to place it. Press Ready when you're done.");
         }
@@ -342,6 +342,9 @@ namespace Eldoria.Gameplay
         {
             GUILayout.Label("DEPLOYMENT", title);
             DrawFactions(wrap);
+            if (IsMultiplayer && !string.IsNullOrEmpty(session.TurnOrderNote)) GUILayout.Label(session.TurnOrderNote, wrap);
+            if (IsMultiplayer && TurnTimerSettings.MatchMinutes.HasValue)
+                GUILayout.Label($"Quick Connect battle: {TurnTimerSettings.MatchMinutes.Value:0.#} minutes per turn.", wrap);
             if (deployTimerRunning)
             {
                 var timerStyle = new GUIStyle(title);

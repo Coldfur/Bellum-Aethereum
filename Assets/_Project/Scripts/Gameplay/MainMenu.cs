@@ -11,8 +11,11 @@ namespace Eldoria.Gameplay
     /// <summary>
     /// The main menu (Scenes/MainMenu, the first scene the game opens):
     ///   Play - choose a map, then build an army; confirming a valid army starts a game on that map against an AI army.
-    ///   Multiplayer - play another person over the network: one Hosts and tells the other their IP address, the other
-    ///     Joins by typing it in. The host chooses the map, both build an army, and the battle starts when both are ready.
+    ///   Multiplayer - play another person over the network. On Steam: Quick Connect joins the best open game (or hosts
+    ///     one if there's none); or one player Hosts (and can invite a Steam friend) and the other picks it in the server
+    ///     browser or accepts the invite. Or directly: one Hosts and tells the other their IP
+    ///     address, the other Joins by typing it in. The host chooses the map, both build an army, and the battle starts
+    ///     when both are ready.
     ///   Quit - closes the program (in the Unity editor, stops Play mode).
     ///   Turn timer - On/Off (off by default) and its length (10 minutes by default); remembered between sessions.
     /// </summary>
@@ -49,16 +52,18 @@ namespace Eldoria.Gameplay
 
         // ------------------------------------------------------------------ Multiplayer pages
 
-        public enum MultiplayerPage { None, HostOrJoin, Hosting, Joining, Lobby, WaitingForArmies }
+        public enum MultiplayerPage { None, HostOrJoin, Hosting, Joining, SteamHosting, SteamBrowse, SteamJoining, QuickConnect, Lobby, WaitingForArmies }
 
         /// <summary>Which multiplayer page is showing (None: not in the multiplayer menus).</summary>
         public MultiplayerPage Page { get; private set; }
         private string joinAddress;
+        private Vector2 browseScroll;
         private const string JoinAddressPref = "Eldoria.JoinAddress";
 
         public void OpenMultiplayer()
         {
             MultiplayerSession.Leave();
+            quickConnect = false;
             Builder = null;
             ChoosingMap = false;
             Page = MultiplayerPage.HostOrJoin;
@@ -83,10 +88,132 @@ namespace Eldoria.Gameplay
             return session;
         }
 
+        /// <summary>Host on Steam: open a lobby the other player can find in their game list or be invited to.</summary>
+        public MultiplayerSession HostSteam()
+        {
+            var session = MultiplayerSession.HostSteamGame();
+            Page = MultiplayerPage.SteamHosting;
+            return session;
+        }
+
+        /// <summary>The server browser: the games hosted on Steam (refreshed every so often while it's open).</summary>
+        public void BrowseSteam()
+        {
+            MultiplayerSession.Leave();
+            quickConnect = false;
+            steamGames ??= new SteamLobbyBrowser();
+            steamGames.Refresh();
+            Page = MultiplayerPage.SteamBrowse;
+        }
+
+        /// <summary>Join the game hosted in a Steam lobby.</summary>
+        public MultiplayerSession JoinSteam(ulong lobby, string hostName = null)
+        {
+            joiningHost = hostName;
+            joinStarted = Time.realtimeSinceStartup;
+            var session = MultiplayerSession.JoinSteamGame(lobby);
+            Page = MultiplayerPage.SteamJoining;
+            return session;
+        }
+
+        /// <summary>
+        /// Quick Connect: join the best open game on Steam (same version, lowest ping, then waiting longest). If joining it
+        /// fails (someone else got there first), the next is tried; if there are none, this player hosts one and waits, and
+        /// the next player to Quick Connect joins them.
+        /// </summary>
+        public void QuickConnect()
+        {
+            MultiplayerSession.Leave();
+            quickConnect = true;
+            quickTried.Clear();
+            steamGames ??= new SteamLobbyBrowser();
+            steamGames.Refresh();
+            Page = MultiplayerPage.QuickConnect;
+        }
+
+        private SteamLobbyBrowser steamGames;
+        private string joiningHost;
+        private float joinStarted;
+        private bool quickConnect;
+        private readonly HashSet<ulong> quickTried = new HashSet<ulong>();
+        private const float JoinTimeoutSeconds = 20f;
+        /// <summary>How often the server browser (and a Quick Connect host's check for other waiting hosts) refreshes.</summary>
+        private const float BrowserRefreshSeconds = 12f;
+
+        /// <summary>Quick Connect: joins the next best game, or hosts when there's none left to try.</summary>
+        private void QuickConnectNext()
+        {
+            if (steamGames.TryBest(quickTried, out var game))
+            {
+                quickTried.Add(game.Lobby);
+                MultiplayerSession.Leave();
+                JoinSteam(game.Lobby, game.Host);
+            }
+            else
+            {
+                MultiplayerSession.Leave();
+                HostSteam();
+            }
+        }
+
+        /// <summary>Moves Quick Connect along (searching, joining, and hosting while it waits).</summary>
+        private void UpdateQuickConnect()
+        {
+            if (!quickConnect || steamGames == null) return;
+            var session = MultiplayerSession.Active;
+            if (session != null && session.IsConnected) { quickConnect = false; return; }
+            switch (Page)
+            {
+                case MultiplayerPage.QuickConnect:
+                    if (steamGames.Error == null && !steamGames.Searching) QuickConnectNext();
+                    break;
+                case MultiplayerPage.SteamJoining:
+                    // That game filled up, closed or didn't answer: try the next one.
+                    if (session == null || session.Error != null || Time.realtimeSinceStartup > joinStarted + JoinTimeoutSeconds) QuickConnectNext();
+                    break;
+                case MultiplayerPage.SteamHosting:
+                    // Two players who Quick Connect at the same moment would both host and wait for ever: while waiting,
+                    // look again now and then, and if another game is waiting the one with the newer lobby joins the older.
+                    if (!(session?.Link is SteamLink link) || !link.LobbyReady) break;
+                    if (steamGames.Searching) break;
+                    if (Time.realtimeSinceStartup < steamGames.LastRefresh + BrowserRefreshSeconds) break;
+                    if (steamGames.LastRefresh > quickHostChecked)
+                    {
+                        quickHostChecked = steamGames.LastRefresh;
+                        var older = steamGames.Games.Where(g => g.SameVersion && g.Lobby < link.Lobby && !quickTried.Contains(g.Lobby)).ToList();
+                        if (older.Count > 0)
+                        {
+                            var g = SteamLobbyBrowser.Ranked(older)[0];
+                            quickTried.Add(g.Lobby);
+                            MultiplayerSession.Leave();
+                            JoinSteam(g.Lobby, g.Host);
+                            break;
+                        }
+                    }
+                    steamGames.Refresh();
+                    break;
+            }
+        }
+
+        private float quickHostChecked = float.NegativeInfinity;
+
+        /// <summary>Accepting a Steam invite (or "Join Game" on a friend) goes straight into their game.</summary>
+        private void JoinSteamInvite()
+        {
+            if (!SteamService.IsReady) return;
+            var session = MultiplayerSession.Active;
+            if (session != null && session.BattleStarted) return;
+            if (!SteamService.TakePendingInvite(out var lobby)) return;
+            OpenMultiplayer();
+            quickConnect = false;
+            JoinSteam(lobby);
+        }
+
         /// <summary>Leaves the multiplayer menus (and the game with the other player, if any) for the main menu.</summary>
         public void LeaveMultiplayer()
         {
             MultiplayerSession.Leave();
+            quickConnect = false;
             Builder = null;
             ChoosingMap = false;
             Page = MultiplayerPage.None;
@@ -116,7 +243,9 @@ namespace Eldoria.Gameplay
             var session = MultiplayerSession.Active;
             if (Page == MultiplayerPage.None || Page == MultiplayerPage.HostOrJoin || session == null) return;
             if (session.Lost || session.BattleStarted) return;
-            if ((Page == MultiplayerPage.Hosting || Page == MultiplayerPage.Joining) && session.IsConnected)
+            bool connecting = Page == MultiplayerPage.Hosting || Page == MultiplayerPage.Joining ||
+                              Page == MultiplayerPage.SteamHosting || Page == MultiplayerPage.SteamJoining;
+            if (connecting && session.IsConnected)
             {
                 Page = MultiplayerPage.Lobby;
                 // The host picks the battlefield; the other player waits for it.
@@ -156,15 +285,58 @@ namespace Eldoria.Gameplay
             switch (Page)
             {
                 case MultiplayerPage.HostOrJoin:
-                    GUILayout.Label("One player hosts and tells the other their IP address; the other joins by typing it in.", text);
-                    GUILayout.Space(16f);
-                    if (GUILayout.Button("Host", buttonStyle, GUILayout.Height(60f))) Host();
-                    GUILayout.Space(10f);
-                    if (GUILayout.Button("Join", buttonStyle, GUILayout.Height(60f)))
+                    bool steam = SteamService.EnsureStarted();
+                    GUI.enabled = steam;
+                    if (GUILayout.Button("Quick Connect", buttonStyle, GUILayout.Height(64f))) QuickConnect();
+                    GUILayout.Label("Joins the best open game on Steam, or hosts one for the next player.", text);
+                    GUILayout.Space(8f);
+                    GUILayout.BeginHorizontal();
+                    if (GUILayout.Button("Host on Steam", buttonStyle, GUILayout.Height(56f))) { quickConnect = false; HostSteam(); }
+                    if (GUILayout.Button("Server browser", buttonStyle, GUILayout.Height(56f))) BrowseSteam();
+                    GUILayout.EndHorizontal();
+                    GUI.enabled = true;
+                    if (!steam) GUILayout.Label(SteamService.InitError ?? "Steam isn't available.", text);
+                    else GUILayout.Label($"Signed in to Steam as {SteamService.PlayerName}", text);
+                    GUILayout.Space(18f);
+                    GUILayout.Label("Direct: one player hosts and tells the other their IP address; the other types it in.", text);
+                    GUILayout.BeginHorizontal();
+                    if (GUILayout.Button("Host by IP", buttonStyle, GUILayout.Height(56f))) Host();
+                    if (GUILayout.Button("Join by IP", buttonStyle, GUILayout.Height(56f)))
                     {
                         Page = MultiplayerPage.Joining;
                         joinAddress = PlayerPrefs.GetString(JoinAddressPref, "");
                     }
+                    GUILayout.EndHorizontal();
+                    break;
+
+                case MultiplayerPage.SteamHosting:
+                    if (session != null && session.Error != null) { GUILayout.Label(session.Error, text); break; }
+                    var hostLink = session?.Link as SteamLink;
+                    if (hostLink == null || !hostLink.LobbyReady) { GUILayout.Label("Opening a game on Steam…", text); break; }
+                    GUILayout.Label("Waiting for an opponent…", big);
+                    GUILayout.Space(8f);
+                    if (quickConnect) GUILayout.Label("No open games right now, so you're hosting one: the next player to Quick Connect joins you.", text);
+                    GUILayout.Label("Your game is listed in the server browser, or invite a Steam friend:", text);
+                    GUILayout.Space(8f);
+                    if (GUILayout.Button("Invite a friend", buttonStyle, GUILayout.Height(54f))) hostLink.InviteFriend();
+                    GUILayout.Label("(opens the Steam overlay)", text);
+                    break;
+
+                case MultiplayerPage.SteamBrowse:
+                    if (steamGames == null) break;
+                    if (!steamGames.Searching && Time.realtimeSinceStartup > steamGames.LastRefresh + BrowserRefreshSeconds) steamGames.Refresh();
+                    DrawServerBrowser(text, h);
+                    break;
+
+                case MultiplayerPage.QuickConnect:
+                    if (steamGames != null && steamGames.Error != null) GUILayout.Label(steamGames.Error, text);
+                    else GUILayout.Label("Looking for an open game on Steam…", big);
+                    break;
+
+                case MultiplayerPage.SteamJoining:
+                    if (session != null && session.Error != null) GUILayout.Label(session.Error, text);
+                    else GUILayout.Label(string.IsNullOrEmpty(joiningHost) ? "Joining the game on Steam…" : $"Joining {joiningHost}'s game on Steam…", text);
+                    if (quickConnect) GUILayout.Label("(Quick Connect)", text);
                     break;
 
                 case MultiplayerPage.Hosting:
@@ -198,7 +370,8 @@ namespace Eldoria.Gameplay
                     break;
 
                 case MultiplayerPage.Lobby:
-                    GUILayout.Label("Connected!", big);
+                    string opponent = (session?.Link as SteamLink)?.OpponentName;
+                    GUILayout.Label(string.IsNullOrEmpty(opponent) ? "Connected!" : $"Connected to {opponent}!", big);
                     GUILayout.Label("The host is choosing the battlefield…", text);
                     break;
 
@@ -220,6 +393,52 @@ namespace Eldoria.Gameplay
             }
             GUILayout.EndArea();
         }
+
+        /// <summary>The server browser: one row per game hosted on Steam (best first), with Join, Refresh and Host.</summary>
+        private void DrawServerBrowser(GUIStyle text, float h)
+        {
+            var head = new GUIStyle(text) { fontStyle = FontStyle.Bold, alignment = TextAnchor.MiddleLeft };
+            var cell = new GUIStyle(text) { alignment = TextAnchor.MiddleLeft, wordWrap = false, clipping = TextClipping.Clip };
+            const float region = 80f, ping = 90f, waiting = 100f, join = 110f;
+
+            GUILayout.Label("SERVER BROWSER", head);
+            GUILayout.BeginHorizontal();
+            GUILayout.Label("Host", head);
+            GUILayout.Label("Region", head, GUILayout.Width(region));
+            GUILayout.Label("Ping", head, GUILayout.Width(ping));
+            GUILayout.Label("Waiting", head, GUILayout.Width(waiting));
+            GUILayout.Space(join);
+            GUILayout.EndHorizontal();
+
+            browseScroll = GUILayout.BeginScrollView(browseScroll, GUILayout.Height(Mathf.Max(120f, h - 360f)));
+            if (steamGames.Error != null) GUILayout.Label(steamGames.Error, text);
+            else if (steamGames.Games.Count == 0)
+                GUILayout.Label(steamGames.Searching ? "Looking for games on Steam…" : "No games are being hosted. Host one, or refresh.", text);
+            foreach (var game in steamGames.Games)
+            {
+                GUILayout.BeginHorizontal(GUILayout.Height(40f));
+                GUILayout.Label(game.SameVersion ? game.Host : $"{game.Host} (different version)", cell, GUILayout.Height(40f));
+                GUILayout.Label(string.IsNullOrEmpty(game.Country) ? "-" : game.Country, cell, GUILayout.Width(region), GUILayout.Height(40f));
+                GUILayout.Label(game.PingMs < 0 ? "-" : $"{game.PingMs} ms", cell, GUILayout.Width(ping), GUILayout.Height(40f));
+                GUILayout.Label(Waiting(game.WaitingSeconds), cell, GUILayout.Width(waiting), GUILayout.Height(40f));
+                GUI.enabled = game.SameVersion;
+                if (GUILayout.Button("Join", optionStyle, GUILayout.Width(join), GUILayout.Height(40f))) JoinSteam(game.Lobby, game.Host);
+                GUI.enabled = true;
+                GUILayout.EndHorizontal();
+            }
+            GUILayout.EndScrollView();
+
+            GUILayout.Space(8f);
+            GUILayout.BeginHorizontal();
+            GUI.enabled = !steamGames.Searching;
+            if (GUILayout.Button(steamGames.Searching ? "Refreshing…" : "Refresh", buttonStyle, GUILayout.Height(50f))) steamGames.Refresh();
+            GUI.enabled = true;
+            if (GUILayout.Button("Host a game", buttonStyle, GUILayout.Height(50f))) HostSteam();
+            GUILayout.EndHorizontal();
+        }
+
+        private static string Waiting(int seconds) =>
+            seconds < 0 ? "-" : seconds < 60 ? "< 1 min" : $"{seconds / 60} min";
 
         /// <summary>The army builder, while it's open (null on the main menu itself).</summary>
         public ArmyBuilderScreen Builder { get; private set; }
@@ -301,6 +520,8 @@ namespace Eldoria.Gameplay
                     padding = new RectOffset(20, 20, 12, 12) };
             }
 
+            JoinSteamInvite();
+            UpdateQuickConnect();
             UpdateMultiplayer();
             bool multiplayer = Page != MultiplayerPage.None;
             var session = MultiplayerSession.Active;

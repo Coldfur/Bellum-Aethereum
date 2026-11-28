@@ -11,7 +11,7 @@ namespace Eldoria.Network
     public enum NetRole { Host, Client }
 
     /// <summary>
-    /// A two-player game over the network (kept across scenes). The host waits for the other player to join by IP; then
+    /// A two-player game over the network (kept across scenes). The host waits for the other player to join (by IP address, or through Steam); then
     /// the host picks the map and both players build their armies. When both are ready the host starts the battle: it
     /// rolls who deploys south and moves first and a shared dice seed, and both games load the same map with the same
     /// armies. In battle the games stay in step by sending each other the orders of the player whose turn it is
@@ -27,7 +27,9 @@ namespace Eldoria.Network
         public static bool IsMultiplayer => Active != null;
 
         public NetRole Role { get; private set; }
-        private NetConnection connection;
+        private INetLink connection;
+        /// <summary>The connection to the other player (TCP by IP address, or Steam).</summary>
+        public INetLink Link => connection;
         private bool helloSent;
 
         /// <summary>Connected to the other player (and they're running the same version).</summary>
@@ -80,6 +82,22 @@ namespace Eldoria.Network
         {
             var s = Create(NetRole.Client);
             s.connection = NetConnection.Join(address, port);
+            return s;
+        }
+
+        /// <summary>Host a game on Steam: open a lobby the other player can find or be invited to.</summary>
+        public static MultiplayerSession HostSteamGame()
+        {
+            var s = Create(NetRole.Host);
+            s.connection = SteamLink.Host();
+            return s;
+        }
+
+        /// <summary>Join the game hosted in a Steam lobby (from the game list or an invite).</summary>
+        public static MultiplayerSession JoinSteamGame(ulong lobby)
+        {
+            var s = Create(NetRole.Client);
+            s.connection = SteamLink.Join(lobby);
             return s;
         }
 

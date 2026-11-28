@@ -916,9 +916,16 @@ A battle started from the menu (or a multiplayer lobby) begins with a **deployme
 
 Two players can fight each other over the network instead of against the AI.
 
-- **Connecting:** on the main menu, **Multiplayer**, then:
-  - **Host:** the game waits for the other player and shows this computer's IP address(es) and the port (**7777**). Tell the other player the address.
-  - **Join:** type the host's IP address and press **Connect**.
+- **Connecting:** on the main menu, **Multiplayer**, then either:
+  - **On Steam** (needs Steam running and signed in; each player on their own computer and Steam account; the page says why if Steam isn't available, and shows *"Signed in to Steam as …"* when it is):
+    - **Quick Connect:** joins the best open game: the same version, then the lowest estimated ping, then the host waiting longest (*"Looking for an open game on Steam…"*, then *"Joining <name>'s game on Steam…"*). If that game fills up, closes or doesn't answer within 20 seconds, it tries the next. If there's none, it **hosts** a game and waits (*"No open games right now, so you're hosting one: the next player to Quick Connect joins you."*). While waiting it looks again every 12 seconds: if another game is waiting too (two players who pressed Quick Connect at the same moment), the newer of the two joins the older, so they find each other.
+    - **Host on Steam:** opens a game that other players see in the server browser (*"Waiting for an opponent…"*), with **Invite a friend** (the Steam overlay's invite list). Once someone joins, it leaves the list.
+    - **Server browser:** a table of the games being hosted, best first (the Quick Connect order): **Host** (Steam name; *"(different version)"* for a host on another version, which can't be joined), **Region** (the host's country), **Ping** (Steam's estimate of the round trip to the host through its relays; *"-"* until known), **Waiting** (*"< 1 min"*, *"3 min"*), and a **Join** button. It refreshes every 12 seconds while open, or with **Refresh**; **Host a game** hosts from there.
+    - **Invites:** accepting a Steam invite, or **Join Game** on a hosting friend in Steam, joins their game straight away, from the main menu or by starting the game.
+    - Joining your own game is refused (*"That's your own game"*).
+  - **Directly, by IP address:**
+    - **Host by IP:** the game waits for the other player and shows this computer's IP address(es) and the port (**7777**). Tell the other player the address.
+    - **Join by IP:** type the host's IP address and press **Connect**.
 - **Setting up:** the **host chooses the battlefield**. Then **both players choose a faction and build an army** under the usual army list rules (each player sees only their own builder). When both have confirmed, the battle starts.
 - **Sides:** who deploys at the **south** edge and **moves first** is **decided at random** when the battle starts. The other player deploys at the north edge, and their view of the battlefield is turned around so their own army is at the bottom of the screen.
 - **Deployment:** both players deploy at the same time, without seeing each other's armies; the battle begins once both have pressed Ready (see Deployment phase).
@@ -929,7 +936,7 @@ Two players can fight each other over the network instead of against the AI.
 - **Leaving:** if either player leaves or the connection drops, the other player is told (**Opponent disconnected**) and returns to the main menu.
 - Debug orders (kill the squad leader) aren't available in multiplayer.
 
-How it works (for development): both games run the battle themselves. The host rolls the dice seed and who goes south, and both games use that seed. Each player's deployment (every soldier's exact position, sent when they press Ready) and each order the active player gives (select a unit, move, gather, end move, shoot, use an ability, end turn) is sent to the other game, which gives the same order through the same rules and dice. After every order the sending game includes a fingerprint of the battle (turn, every soldier's health and position), and the other game checks its own matches. If they ever disagree, the HUD shows a warning. While a walk animation is playing, the rules (and the fingerprint) use where the soldier's move ends, not how far the animation has got, and every animation ends exactly on that spot, so both games measure from the same place however fast each one draws.
+How it works (for development): the two games are connected either by TCP (by IP address) or through Steam (Steamworks.NET: a lobby to find the host, then a peer-to-peer connection over Steam's relays). Both carry the same messages, reliably and in order. Until the game has its own Steam App ID it runs as Valve's test app (Spacewar, 480). Both games run the battle themselves. The host rolls the dice seed and who goes south, and both games use that seed. Each player's deployment (every soldier's exact position, sent when they press Ready) and each order the active player gives (select a unit, move, gather, end move, shoot, use an ability, end turn) is sent to the other game, which gives the same order through the same rules and dice. After every order the sending game includes a fingerprint of the battle (turn, every soldier's health and position), and the other game checks its own matches. If they ever disagree, the HUD shows a warning. While a walk animation is playing, the rules (and the fingerprint) use where the soldier's move ends, not how far the animation has got, and every animation ends exactly on that spot, so both games measure from the same place however fast each one draws.
 
 ## Transports — *implemented*
 

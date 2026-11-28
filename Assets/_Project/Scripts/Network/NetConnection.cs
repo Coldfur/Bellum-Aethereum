@@ -15,7 +15,7 @@ namespace Eldoria.Network
     /// to the host's IP address). Messages are lines of text (JSON); they're sent from any thread and received on a
     /// background thread, then handed to the game through <see cref="Poll"/> on the main thread.
     /// </summary>
-    public sealed class NetConnection : IDisposable
+    public sealed class NetConnection : INetLink, IDisposable
     {
         public const int DefaultPort = 7777;
 

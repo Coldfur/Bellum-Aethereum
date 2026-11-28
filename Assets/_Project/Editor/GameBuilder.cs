@@ -17,6 +17,7 @@ namespace Eldoria.EditorTools
     {
         public const string OutputDir = "Builds/BellumAethereum";
         public const string ExeName = "BellumAethereum.exe";
+        public const string SteamAppIdFile = "steam_appid.txt";
 
         /// <summary>Shaders the game loads by name at runtime (so the build must keep them).</summary>
         private static readonly string[] RuntimeShaders = { "Sprites/Default", "Universal Render Pipeline/Unlit" };
@@ -51,6 +52,10 @@ namespace Eldoria.EditorTools
             var summary = report.summary;
             if (summary.result != BuildResult.Succeeded)
                 Fail($"Build {summary.result}: {summary.totalErrors} error(s).");
+            // Until the game has its own App ID it runs on Steam as Valve's test app (480, "Spacewar"): Steam reads that
+            // from steam_appid.txt next to the exe. (A game launched through Steam doesn't need the file.)
+            if (!File.Exists(SteamAppIdFile)) Fail($"{SteamAppIdFile} is missing from the project folder.");
+            File.Copy(SteamAppIdFile, Path.Combine(OutputDir, SteamAppIdFile), overwrite: true);
             Debug.Log($"[Eldoria] Built {summary.outputPath} ({summary.totalSize / (1024f * 1024f):0.0} MB) in {summary.totalTime.TotalSeconds:0} s.");
         }
 

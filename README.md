@@ -73,16 +73,38 @@ The frame rate is capped at about 60 fps (vsync waits 1 screen refresh per frame
 
 ### Multiplayer
 
-Two players can play each other over a network. On the main menu, pick **Multiplayer**:
+Two players can play each other over a network. On the main menu, pick **Multiplayer**. There are two ways to connect.
 
-1. One player presses **Host**. The game shows their IP address and the port (**7777**).
-2. The other player presses **Join**, types in the host's IP address, and presses **Connect**.
-3. The host chooses the battlefield. Then both players choose a faction and build an army, and the battle starts once
+**On Steam** (recommended: no IP addresses, port forwarding or firewall rules). Both players need Steam running and
+signed in, each on their own computer and Steam account:
+
+- **Quick Connect** joins the best open game (the same version, lowest ping first). If there isn't one, it hosts a
+  game and waits, and the next player to press Quick Connect joins it. So two players can both press Quick Connect.
+- **Host on Steam** opens a game that other players see in the server browser, and **Invite a friend** opens the Steam
+  overlay to invite a Steam friend.
+- **Server browser** lists the games being hosted, best first, with the host's name, region, an estimated ping and how
+  long they've been waiting, and a **Join** button for each. It refreshes itself every few seconds (or press
+  **Refresh**), and **Host a game** hosts from there.
+- Accepting a Steam invite joins straight away (even if the game wasn't running).
+
+**Direct, by IP address:**
+
+1. One player presses **Host by IP**. The game shows their IP address and the port (**7777**).
+2. The other player presses **Join by IP**, types in the host's IP address, and presses **Connect**.
+
+Then, either way:
+
+1. The host chooses the battlefield. Then both players choose a faction and build an army, and the battle starts once
    both have confirmed. Who deploys at the south edge and moves first is decided at random.
 4. Both players place their units in their deployment zones at the same time, without seeing each other's armies,
    and press Ready. The battle begins when both are ready.
 
-Things to check:
+Steam testing: until the game has its own Steam App ID it runs as Valve's public test app, **Spacewar (480)**, set by
+`steam_appid.txt` next to the exe (and in the project folder for the editor). Steam shows players as *playing
+Spacewar*. Steam allows one signed-in account per computer, so a Steam game needs two computers (a second, free Steam
+account works).
+
+Things to check (direct connection):
 
 - **Firewall:** the first time you host, Windows asks whether to let Bellum Aethereum through the firewall. Allow it, at least on
   private networks.
@@ -313,6 +335,20 @@ BellumAethereum.exe -batchmode -nographics -mpSmoke host -logFile host.log
 ```bash
 BellumAethereum.exe -batchmode -nographics -mpSmoke join -logFile join.log
 ```
+
+To check the Steam side on one computer (Steam running and signed in), run the Steam self-check. It starts Steam as the
+test app, sends 200 orders and a 60 KB message through a Steam connection and checks they arrive in order and
+unchanged, hosts a lobby, finds it in the server browser with a ping and waiting time, checks that Quick Connect would
+pick it, and checks that joining your own game is refused:
+
+```bash
+BellumAethereum.exe -batchmode -nographics -steamCheck -logFile steam.log
+```
+
+A real Steam game needs two computers. To test a bad connection, start either game (or the self-check) with
+`-netlag <ms>` and `-netloss <percent>`: Steam's networking then delays everything that game sends by that much and
+drops that share of its packets, e.g. `BellumAethereum.exe -netlag 150 -netloss 5`. The orders still arrive, late,
+and both games should stay in step.
 
 ## Status
 

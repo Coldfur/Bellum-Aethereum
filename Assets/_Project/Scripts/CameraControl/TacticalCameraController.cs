@@ -229,11 +229,78 @@ namespace Eldoria.CameraControl
             yaw = Mathf.LerpAngle(yaw, targetYaw, t);
             distance = Mathf.Lerp(distance, targetDistance, t);
             tilt = Mathf.Lerp(tilt, targetTilt, t);
-            if (GroundBelow(pos, out float ground))
+            if (FollowHeight(pos, distance, out float ground))
                 groundHeight = groundKnown ? Mathf.Lerp(groundHeight, ground, 1f - Mathf.Exp(-6f * dt)) : ground;
             groundKnown = true;
 
             ApplyCameraTransform();
+        }
+
+        /// <summary>
+        /// Never through a wall. Close in (<paramref name="closeIn"/>: zoomed to minDistance or nearer, where the view is over
+        /// a soldier's shoulder), the camera stops short of anything between the point looked at and it, so a wall never
+        /// hides the soldier. Further out, in the overhead view, it only keeps out of anything it would be inside: a wall, a
+        /// wreck or a thicket next to the point looked at used to pull the whole view down to it as the camera panned past
+        /// (diving in and popping back out), when from high above it only hides a little ground. The check starts a
+        /// little above the point looked at, which far out lies on the ground itself.
+        /// </summary>
+        public static Vector3 KeepOutOfWalls(Vector3 lookWorld, Vector3 camWorld, bool closeIn)
+        {
+            const float radius = Clearance * 0.5f;
+            Vector3 castFrom = lookWorld + Vector3.up * Clearance;
+            Vector3 toCam = camWorld - castFrom;
+            float reach = toCam.magnitude;
+            if (reach < 0.01f) return camWorld;
+            Vector3 dir = toCam / reach;
+            float stop = float.PositiveInfinity;
+            if (closeIn)
+            {
+                if (Physics.SphereCast(castFrom, radius, dir, out var wall, reach, TerrainLayers.TerrainMask, QueryTriggerInteraction.Ignore)
+                    && wall.distance > 0f)
+                    stop = wall.distance;
+            }
+            else
+            {
+                var inside = Physics.OverlapSphere(camWorld, radius, TerrainLayers.TerrainMask, QueryTriggerInteraction.Ignore);
+                if (inside.Length > 0)
+                    foreach (var hit in Physics.SphereCastAll(castFrom, radius, dir, reach, TerrainLayers.TerrainMask, QueryTriggerInteraction.Ignore))
+                        if (hit.distance > 0f && System.Array.IndexOf(inside, hit.collider) >= 0) stop = Mathf.Min(stop, hit.distance);
+            }
+            return float.IsPositiveInfinity(stop) ? camWorld : castFrom + dir * Mathf.Max(0.2f, stop - radius);
+        }
+
+        /// <summary>The widest circle the followed height is taken over (metres), reached about 23 m out.</summary>
+        public const float FollowRadiusFar = 6f;
+
+        /// <summary>How wide the circle the followed height is taken over is, <paramref name="atDistance"/> metres out.</summary>
+        public static float FollowRadius(float atDistance) => Mathf.Clamp((atDistance - 3f) * 0.3f, 0f, FollowRadiusFar);
+
+        /// <summary>
+        /// The height the camera follows with the rig at <paramref name="p"/>. Right up close (3 m or nearer) it's the exact
+        /// height straight below, so the camera looks a soldier on a wall walk in the eye. Further out it's taken from 17
+        /// heights (the centre and two rings, on a circle that widens with the zoom): the highest and lowest quarter are left
+        /// out and the middle half averaged. So panning over something narrow (a wall, a rock, a thicket, a wreck) doesn't
+        /// bob the whole view up and down by its height, and ground that fills more of the circle (a hill, high ground, a
+        /// big building, a dense thicket) raises it gradually rather than in a step.
+        /// </summary>
+        public static bool FollowHeight(Vector3 p, float atDistance, out float height)
+        {
+            float radius = FollowRadius(atDistance);
+            if (!GroundBelow(p, out height)) return false;
+            if (radius < 0.5f) return true;
+            var heights = new System.Collections.Generic.List<float>(17) { height };
+            for (int ring = 1; ring <= 2; ring++)
+                for (int i = 0; i < 8; i++)
+                {
+                    float a = (i + (ring == 1 ? 0.5f : 0f)) * Mathf.PI / 4f;
+                    if (GroundBelow(p + new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a)) * (radius * ring * 0.5f), out float h)) heights.Add(h);
+                }
+            heights.Sort();
+            int drop = heights.Count / 4;
+            float sum = 0f;
+            for (int i = drop; i < heights.Count - drop; i++) sum += heights[i];
+            height = sum / (heights.Count - 2 * drop);
+            return true;
         }
 
         /// <summary>The height of the ground (terrain or the top of a structure) straight below <paramref name="p"/>.</summary>
@@ -251,7 +318,7 @@ namespace Eldoria.CameraControl
         {
             transform.rotation = Quaternion.Euler(0f, yaw, 0f);
             if (cam == null) return;
-            if (!groundKnown && GroundBelow(transform.position, out float g)) { groundHeight = g; groundKnown = true; }
+            if (!groundKnown && FollowHeight(transform.position, distance, out float g)) { groundHeight = g; groundKnown = true; }
 
             // The point looked at: the ground below the rig far out, rising to eye height close in. (The rig only turns
             // about the vertical, so its local up is world up.)
@@ -263,12 +330,7 @@ namespace Eldoria.CameraControl
             Vector3 offset = camRot * new Vector3(0f, 0f, -distance);
             Vector3 camWorld = transform.TransformPoint(lookLocal + offset);
 
-            // Never through a wall: stop short of anything between the point looked at and the camera.
-            Vector3 toCam = camWorld - lookWorld;
-            float reach = toCam.magnitude;
-            if (reach > 0.01f && Physics.SphereCast(lookWorld, Clearance * 0.5f, toCam / reach, out var wall, reach,
-                    TerrainLayers.TerrainMask, QueryTriggerInteraction.Ignore))
-                camWorld = lookWorld + toCam / reach * Mathf.Max(0.2f, wall.distance - Clearance * 0.5f);
+            camWorld = KeepOutOfWalls(lookWorld, camWorld, distance <= minDistance);
 
             // Never below the ground: lift the camera, still looking at the same point.
             bool lifted = false;

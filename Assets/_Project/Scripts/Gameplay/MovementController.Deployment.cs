@@ -86,7 +86,7 @@ namespace Eldoria.Gameplay
             {
                 // Keyboard or gamepad (see GameInput).
                 if (GameInput.ReadyDeployment) { ReadyDeployment(); return; }
-                if (GameInput.Cancel) deployUnit = null;
+                if (GameInput.Cancel) PutDownDeployUnit();
                 if (GameInput.NextUnit && playerUnits.Count > 0)
                 {
                     int i = deployUnit != null ? playerUnits.IndexOf(deployUnit) : -1;
@@ -97,6 +97,8 @@ namespace Eldoria.Gameplay
             {
                 if (hoverSoldier != null && hoverSoldier.Unit != null && playerUnits.Contains(hoverSoldier.Unit) && hoverSoldier.Unit != deployUnit)
                     PickForDeployment(hoverSoldier.Unit);
+                else if (deployUnit != null && hoverSoldier != null && hoverSoldier.Unit == deployUnit)
+                    PutDownDeployUnit();   // clicking the picked unit again puts it down
                 else if (deployUnit != null && hasHover)
                 {
                     if (DeployUnitAt(deployUnit, hoverPoint, out string reason)) Flash($"{deployUnit.DisplayName} deployed. Click another unit, or press Ready.");
@@ -107,8 +109,20 @@ namespace Eldoria.Gameplay
             UpdateDeployPreview();
         }
 
-        private void PickForDeployment(Unit unit)
+        /// <summary>Puts down the unit picked for deployment (Esc, clicking it again, or the HUD's button): it stays where it is.</summary>
+        public void PutDownDeployUnit()
         {
+            if (deployUnit == null) return;
+            var unit = deployUnit;
+            deployUnit = null;
+            HideDeployPreview();
+            Flash($"{unit.DisplayName} put down. Click another unit, or press Ready.");
+        }
+
+        /// <summary>Picks <paramref name="unit"/> to place (a click on it, or Tab).</summary>
+        public void PickForDeployment(Unit unit)
+        {
+            if (unit == null || !playerUnits.Contains(unit)) return;
             deployUnit = unit;
             Flash($"{unit.DisplayName}: click where its leader should stand. Its soldiers form up behind.");
         }
@@ -360,7 +374,8 @@ namespace Eldoria.Gameplay
                 GUILayout.Label("Place your units in your deployment zone (outlined in blue). Click a unit (or press Tab), then " +
                                 "click where its leader should stand; its soldiers form up behind. Your opponent can't see your " +
                                 "units, and you can't see theirs, until the battle begins.", wrap);
-                GUILayout.Label(deployUnit != null ? $"Placing: {deployUnit.DisplayName} (Esc to put it down)" : "No unit picked.", wrap);
+                GUILayout.Label(deployUnit != null ? $"Placing: {deployUnit.DisplayName}" : "No unit picked.", wrap);
+                if (deployUnit != null && GUILayout.Button("Put it down (Esc)")) PutDownDeployUnit();
                 if (GUILayout.Button("Ready (Enter)")) ReadyDeployment();
             }
             if (!string.IsNullOrEmpty(message) && Time.time < messageUntil) GUILayout.Label(message, wrap);

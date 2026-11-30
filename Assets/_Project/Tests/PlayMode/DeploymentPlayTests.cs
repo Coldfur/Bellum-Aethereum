@@ -98,6 +98,25 @@ namespace Eldoria.Tests
         }
 
         [UnityTest]
+        public IEnumerator APickedUnitCanBePutDown()
+        {
+            yield return StartSinglePlayer();
+            var c = Controller;
+            var squad = c.PlayerUnits.First(u => u.Soldiers.Count > 1);
+            var before = squad.Soldiers.Select(s => s.Position).ToList();
+            c.PickForDeployment(squad);
+            Assert.That(c.DeployingUnit, Is.EqualTo(squad));
+            c.PutDownDeployUnit();
+            Assert.That(c.DeployingUnit, Is.Null, "no unit picked any more");
+            Assert.That(squad.Soldiers.Select(s => s.Position), Is.EqualTo(before), "and it stays where it was");
+            Assert.That(c.IsDeploying, Is.True, "still deploying");
+            c.PutDownDeployUnit();   // nothing picked: nothing happens
+            Assert.That(c.DeployingUnit, Is.Null);
+            c.PickForDeployment(Units(u => u.Side == Side.AI).First());
+            Assert.That(c.DeployingUnit, Is.Null, "the enemy's units can't be picked");
+        }
+
+        [UnityTest]
         public IEnumerator UnitsArePlacedOnlyInsideTheDeploymentZone()
         {
             yield return StartSinglePlayer();

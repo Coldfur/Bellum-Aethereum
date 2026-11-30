@@ -133,8 +133,12 @@ Things to check (direct connection):
 
 Zoom runs from the whole battlefield down to a soldier's eye level. The camera angle follows the zoom (steep from far
 out, lower up close), and your tilt is added on top. Zoom right in and tilt up to look a soldier in the face. Up close, the
-camera looks at head height and follows the ground over hills and high ground. It never goes below the ground or through a
-wall.
+camera looks at head height and follows the ground over hills and high ground. Further out it follows the lie of the land
+round the point it looks at, so panning over a wall, rock, wreck or thicket doesn't bob the view. It never goes below the
+ground or inside a wall, and up close (over a soldier's shoulder) it stops in front of any wall between it and the
+soldier.
+
+During deployment, **Esc**, clicking the picked unit again, or **Put it down (Esc)** puts the picked unit down.
 
 **Commanding a unit**
 

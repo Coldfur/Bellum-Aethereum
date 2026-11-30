@@ -71,6 +71,36 @@ namespace Eldoria.Tests
         }
 
         [UnityTest]
+        public IEnumerator PanningOverWallsAndThicketsDoesNotJerkTheView([Values("Countryside", "Desert", "Jungle", "Ship")] string scene)
+        {
+            // Panning in half-metre steps across the map, zoomed out and part way in: the camera's height never jumps by
+            // more than 2 m (the view used to dive down to any wall, wreck or thicket next to the point it looked at), and
+            // it never comes in closer than its zoom says.
+            ArmySelection.Clear();
+            TestArmies.LoadScene(scene);
+            yield return null;
+            yield return null;
+            var rig = Object.FindFirstObjectByType<TacticalCameraController>();
+            var cam = Camera.main;
+            foreach (float zoom in new[] { 40f, 15f })
+                for (float z = -45f; z <= 45f; z += 15f)
+                {
+                    float prevY = float.NaN;
+                    for (float x = -50f; x <= 50f; x += 0.5f)
+                    {
+                        rig.SetView(new Vector3(x, 0f, z), 0f);
+                        rig.SetZoomAndTilt(zoom, 0f);
+                        var c = cam.transform.position;
+                        float reach = Vector3.Distance(new Vector3(c.x, 0f, c.z), new Vector3(x, 0f, z));
+                        Assert.That(reach, Is.GreaterThan(zoom * 0.5f), $"zoom {zoom} at ({x}, {z}): pulled in to {reach:0.0} m");
+                        if (!float.IsNaN(prevY))
+                            Assert.That(Mathf.Abs(c.y - prevY), Is.LessThanOrEqualTo(2f), $"zoom {zoom} at ({x}, {z}): height jumped");
+                        prevY = c.y;
+                    }
+                }
+        }
+
+        [UnityTest]
         public IEnumerator TheCameraNeverGoesBelowTheGround()
         {
             yield return LoadMap();

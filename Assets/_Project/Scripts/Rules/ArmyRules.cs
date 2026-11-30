@@ -7,7 +7,7 @@ namespace Eldoria.Rules
     /// <summary>
     /// Army list building (Docs/Rules.md, Army lists):
     ///   - the player picks a faction first; every unit must be one that faction has access to;
-    ///   - the units' Supply Costs add up to no more than the Supply Cap (<see cref="SupplyCap"/>, 750); there's no
+    ///   - the units' Supply Costs add up to no more than the Supply Cap (<see cref="SupplyCap"/>, 1000); there's no
     ///     limit on how many units;
     ///   - exactly 1 Commander unit (at least one, and no more than one);
     ///   - every other unit (Infantry, Heavy Support and Specialists) can be taken more than once;
@@ -17,7 +17,7 @@ namespace Eldoria.Rules
     public static class ArmyRules
     {
         /// <summary>The most an army's units' Supply Costs can add up to.</summary>
-        public const int SupplyCap = 750;
+        public const int SupplyCap = 1000;
 
         /// <summary>The Supply Cost of an army list.</summary>
         public static int SupplyOf(IEnumerable<UnitTemplate> army) =>

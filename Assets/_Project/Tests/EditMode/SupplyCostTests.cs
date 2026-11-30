@@ -25,7 +25,7 @@ namespace Eldoria.Tests
                 TestContext.Out.WriteLine($"SUPPLY | {FactionOf(u).displayName} | {u.displayName} | {u.role} | {u.Size} | {p.Firepower:0.##} | {p.Durability:0.##} | {p.ActiveAbilities} | {p.PassiveAbilities} | {p.BestArmor} | {p.ArmorTax} | {u.supplyCostAdjustment} | {u.supplyCost} | {(double)u.supplyCost / u.Size:0.#}");
                 Assert.That(u.supplyCost, Is.EqualTo(SupplyCost.Round(p.Total + u.supplyCostAdjustment)), u.displayName);
                 Assert.That(u.supplyCost % 5, Is.EqualTo(0), $"{u.displayName}: a multiple of 5");
-                if (u.displayName != "Rask Reliquary") Assert.That(u.supplyCostAdjustment, Is.EqualTo(0), u.displayName);
+                if (u.displayName != "Rask Reliquary" && u.displayName != "Mortar Team") Assert.That(u.supplyCostAdjustment, Is.EqualTo(0), u.displayName);
                 Assert.That(u.supplyCost, Is.GreaterThan(0), u.displayName);
             }
         }

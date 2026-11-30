@@ -333,8 +333,10 @@ namespace Eldoria.EditorTools
                 u.leader = specialist;
                 u.members = new List<UnitTemplate.Member> { new UnitTemplate.Member { soldier = rifleman, count = 1 } };
                 u.deploymentSpacing = 2f;
+                u.supplyCostAdjustment = MortarTeamSurcharge;
             }, u =>
             {
+                u.supplyCostAdjustment = MortarTeamSurcharge;
                 // Older assets: the team's rifleman was the Rifle Squad's (with the 10 m grenade).
                 foreach (var m in u.members) if (m.soldier == squadRifleman) m.soldier = rifleman;
                 u.description = u.description.Replace("Both soldiers carry Assault Rifles (4 damage, penetration 1, 20 m), and the ISF Rifleman can throw a Frag Grenade as the team's action.", "Both soldiers carry Assault Rifles (4 damage, penetration 1, 20 m), and the ISF Rifleman can lob a Frag Grenade up to 50 m (a 2.5 m blast, 5 damage, penetration 0) as the team's action.");
@@ -3203,6 +3205,9 @@ namespace Eldoria.EditorTools
             go.transform.localScale = scale;
             go.GetComponent<Renderer>().sharedMaterial = mat;
         }
+
+        /// <summary>The Mortar Team's surcharge on top of the Supply Cost formula (a design decision: +50).</summary>
+        public const int MortarTeamSurcharge = 50;
 
         /// <summary>What the Mortar Team calls its long-range Frag Grenade.</summary>
         public const string AntiInfantryMortar = "Anti-infantry Mortar";

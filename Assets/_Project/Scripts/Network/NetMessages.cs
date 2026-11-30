@@ -197,8 +197,10 @@ namespace Eldoria.Network
         public string ability = "";
         public bool hasPoint;
         public int px, py, pz;
-        /// <summary>A deployment: for each soldier, five numbers: unit id, index in the unit, and x, y, z as exact float bits.</summary>
+        /// <summary>A deployment: for each soldier, six numbers: unit id, index in the unit, then x, y, z and the unit's facing (yaw in degrees) as exact float bits.</summary>
         public List<int> placements = new List<int>();
+        /// <summary>How many numbers each soldier takes in <see cref="placements"/>.</summary>
+        public const int PlacementStride = 6;
         public long checksum;
 
         public Vector3 Point

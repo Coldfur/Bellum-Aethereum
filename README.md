@@ -33,7 +33,7 @@ After **Play**, you'll:
 
 1. **Choose a battlefield:** the Boxed in, the Open Season, the Siege of Ft Solstice, Polar Nonsense, Leisure Cruise, Desert Surprise or Untamed.
 2. **Choose your faction**, which decides which units and commanders you can take.
-3. **Build your army:** units whose Supply Costs add up to no more than 750, with exactly 1 Commander (any other unit can be taken more than once). Units whose soldiers
+3. **Build your army:** units whose Supply Costs add up to no more than 1000, with exactly 1 Commander (any other unit can be taken more than once). Units whose soldiers
    have weapon or equipment options can be customized. Then press **Confirm army**. **Save army** keeps the list (units
    and loadouts) in a file under a name of your choice; **Load army** (also on the faction choice) brings a saved one
    back. Army files live in `%USERPROFILE%\AppData\LocalLow\Bellum Aethereum\Bellum Aethereum\Armies` (**Open folder**
@@ -138,7 +138,8 @@ round the point it looks at, so panning over a wall, rock, wreck or thicket does
 ground or inside a wall, and up close (over a soldier's shoulder) it stops in front of any wall between it and the
 soldier.
 
-During deployment, **Esc**, clicking the picked unit again, or **Put it down (Esc)** puts the picked unit down.
+During deployment, **Esc**, clicking the picked unit again, or **Put it down (Esc)** puts the picked unit down, and
+**R** / **Shift+R** (gamepad: D-pad up / down, or the HUD's **Turn right** / **Turn left**) turns it 45° where it stands.
 
 **Commanding a unit**
 
@@ -230,7 +231,7 @@ threads to the brain caste's eye).
 | **Field Commander** | International Space Force of Humanity | Commander | Field Commander (Health 10, Armor 2, Pistol, Lead from the front; can take a Target Designator: Target Designation marks an enemy unit in sight at any range, +25% accuracy for friendly units firing at it until the Commander's next turn) |
 | **Marshal Command Tank** | International Space Force of Humanity | Commander | Marshal Command Tank (the Sagittarius MBT's stats plus Officer: Health 20, Armor 4, Move 30; 100mm Cannon; Frag Grenade every turn, thrown up to 50 m; Large; the Sagittarius model with antennae and a satellite dish) |
 | **Master Sergeant Jakoby** | International Space Force of Humanity | Commander | Master Sergeant Jakoby (Unique; the Field Commander's stats without Lead from the front; Shotgun; two Frag Grenades as standard; wears a beret) |
-| **Mortar Team** | International Space Force of Humanity | Heavy Support | ISF Mortar Specialist (Mortar Launcher, Assault Rifle) + ISF Rifleman (Assault Rifle; Anti-infantry Mortar: the Frag Grenade fired up to 50 m); Armor 2 |
+| **Mortar Team** | International Space Force of Humanity | Heavy Support | ISF Mortar Specialist (Mortar Launcher, Assault Rifle) + ISF Rifleman (Assault Rifle; Anti-infantry Mortar: the Frag Grenade fired up to 50 m); Armor 2; Supply Cost 105, the formula + 50 |
 | **Sagittarius MBT** | International Space Force of Humanity | Heavy Support | Sagittarius MBT (Health 20, Armor 4, 100mm Cannon; Frag Grenade every turn, thrown up to 50 m; Large) |
 | **Olympian Mech** | International Space Force of Humanity | Heavy Support | Olympian Mech (Health 15, Armor 3, Machine Gun, Iron Claw, Stabilizers) |
 | **Workhorse Transport** | International Space Force of Humanity | Transport | Workhorse Transport (a six-wheeled armored truck: Health 10, Armor 3, Move 40; Transport: carries one unit of Biological soldiers; Mechanical; Stabilizers; Machine Gun) |

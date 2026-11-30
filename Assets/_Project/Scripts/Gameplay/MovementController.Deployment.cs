@@ -30,6 +30,10 @@ namespace Eldoria.Gameplay
         private DeploymentZone deployZone;
         private readonly List<RangeRing> zoneOutlines = new List<RangeRing>();
         private readonly List<RangeRing> deployRings = new List<RangeRing>();
+        private readonly Dictionary<Unit, float> deployYaw = new Dictionary<Unit, float>();
+
+        /// <summary>How far one press of R (or Shift+R) turns the picked unit, in degrees.</summary>
+        public const float DeployRotateStep = 45f;
 
         /// <summary>The battle hasn't begun yet: the players are placing their units.</summary>
         public bool IsDeploying => deploying;
@@ -54,6 +58,7 @@ namespace Eldoria.Gameplay
             deployReady = false;
             remoteDeployment = null;
             deployUnit = null;
+            deployYaw.Clear();
             deployZone = ZoneFor(playerSide);
             foreach (var u in remoteUnits) if (u != null) u.SetHidden(true);
             deployTimerRunning = TurnTimerSettings.EffectiveEnabled;
@@ -87,6 +92,8 @@ namespace Eldoria.Gameplay
                 // Keyboard or gamepad (see GameInput).
                 if (GameInput.ReadyDeployment) { ReadyDeployment(); return; }
                 if (GameInput.Cancel) PutDownDeployUnit();
+                if (GameInput.RotateClockwise) RotateDeployUnit(DeployRotateStep);
+                if (GameInput.RotateAnticlockwise) RotateDeployUnit(-DeployRotateStep);
                 if (GameInput.NextUnit && playerUnits.Count > 0)
                 {
                     int i = deployUnit != null ? playerUnits.IndexOf(deployUnit) : -1;
@@ -124,7 +131,40 @@ namespace Eldoria.Gameplay
         {
             if (unit == null || !playerUnits.Contains(unit)) return;
             deployUnit = unit;
-            Flash($"{unit.DisplayName}: click where its leader should stand. Its soldiers form up behind.");
+            Flash($"{unit.DisplayName}: click where its leader should stand. Its soldiers form up behind. R / Shift+R turns it.");
+        }
+
+        /// <summary>The way a unit faces (its yaw in degrees): towards the enemy unless the player has turned it.</summary>
+        public float DeployYawOf(Unit unit) =>
+            unit != null && deployYaw.TryGetValue(unit, out float yaw) ? yaw : DefaultYaw(unit != null ? unit.Side : Side.Player);
+
+        private static float DefaultYaw(Side side) => side == Side.Player ? 0f : 180f;
+
+        /// <summary>
+        /// Turns the unit picked for deployment by <paramref name="degrees"/> (clockwise from above; R, Shift+R or the HUD's
+        /// buttons): it re-forms around its leader where it stands, facing the new way. If there's no room for that there,
+        /// it keeps the new facing for wherever it's placed next.
+        /// </summary>
+        public void RotateDeployUnit(float degrees)
+        {
+            var unit = deployUnit;
+            if (unit == null || !deploying || deployReady) return;
+            deployYaw[unit] = Mathf.Repeat(Mathf.Round(DeployYawOf(unit) + degrees), 360f);
+            string facing = DescribeDeployFacing(unit);
+            if (unit.Leader != null && DeployUnitAt(unit, unit.Leader.Position, out _))
+                Flash($"{unit.DisplayName} turned: {facing}.");
+            else
+                Flash($"{unit.DisplayName} will face this way when placed ({facing}); there's no room to turn it where it stands.");
+        }
+
+        /// <summary>The unit's facing in words, against the way to the enemy: "facing the enemy", "turned 45° right of the enemy", ….</summary>
+        public string DescribeDeployFacing(Unit unit)
+        {
+            if (unit == null) return "";
+            int turn = Mathf.RoundToInt(Mathf.DeltaAngle(DefaultYaw(unit.Side), DeployYawOf(unit)));
+            if (turn == 0) return "facing the enemy";
+            if (Mathf.Abs(turn) == 180) return "facing away from the enemy";
+            return $"turned {Mathf.Abs(turn)}° {(turn > 0 ? "right" : "left")} of the enemy";
         }
 
         /// <summary>Where each living soldier of <paramref name="unit"/> would stand with its leader at <paramref name="leaderPoint"/>: the leader there, the rest in ranks behind, facing the enemy.</summary>
@@ -133,11 +173,11 @@ namespace Eldoria.Gameplay
             var soldiers = unit.LivingSoldiers.OrderBy(s => s == unit.Leader ? 0 : 1).ToList();
             float spacing = unit.Template != null ? unit.Template.deploymentSpacing : 2f;
             var slots = UnitFactory.FormationSlots(soldiers.Count, spacing);
-            var facing = Facing(unit.Side);
+            var facing = Facing(unit);
             return soldiers.Select((s, i) => (s, leaderPoint + facing * slots[i])).ToList();
         }
 
-        private static Quaternion Facing(Side side) => Quaternion.Euler(0f, side == Side.Player ? 0f : 180f, 0f);
+        private Quaternion Facing(Unit unit) => Quaternion.Euler(0f, DeployYawOf(unit), 0f);
 
         /// <summary>
         /// Checks a unit could deploy with its leader at the point: every soldier on ground they can stand on, inside this
@@ -181,7 +221,7 @@ namespace Eldoria.Gameplay
         public bool DeployUnitAt(Unit unit, Vector3 leaderPoint, out string reason)
         {
             if (!CanDeployAt(unit, leaderPoint, out var placed, out reason)) return false;
-            var facing = Facing(unit.Side);
+            var facing = Facing(unit);
             foreach (var (s, p) in placed) s.transform.SetPositionAndRotation(p, facing);
             NearbyKeywords.RefreshAll();
             return true;
@@ -211,7 +251,7 @@ namespace Eldoria.Gameplay
             FinishDeployment();
         }
 
-        /// <summary>This player's deployment: every one of their soldiers' exact positions.</summary>
+        /// <summary>This player's deployment: every one of their soldiers' exact positions and the way their unit faces.</summary>
         private OrderMsg DeploymentOrder()
         {
             var order = new OrderMsg { kind = OrderKinds.Deploy };
@@ -222,7 +262,8 @@ namespace Eldoria.Gameplay
                     if (s == null) continue;
                     var p = s.transform.position;
                     order.placements.AddRange(new[] { u.NetId, i,
-                        System.BitConverter.SingleToInt32Bits(p.x), System.BitConverter.SingleToInt32Bits(p.y), System.BitConverter.SingleToInt32Bits(p.z) });
+                        System.BitConverter.SingleToInt32Bits(p.x), System.BitConverter.SingleToInt32Bits(p.y), System.BitConverter.SingleToInt32Bits(p.z),
+                        System.BitConverter.SingleToInt32Bits(DeployYawOf(u)) });
                 }
             return order;
         }
@@ -240,11 +281,11 @@ namespace Eldoria.Gameplay
             return true;
         }
 
-        /// <summary>Moves the other player's units to where they deployed them.</summary>
+        /// <summary>Moves the other player's units to where they deployed them, facing the way they turned them.</summary>
         private void ApplyDeployment(OrderMsg order)
         {
             var list = order.placements;
-            for (int i = 0; i + 4 < list.Count; i += 5)
+            for (int i = 0; i + OrderMsg.PlacementStride - 1 < list.Count; i += OrderMsg.PlacementStride)
             {
                 var unit = UnitById(list[i]);
                 if (unit == null || unit.Side == playerSide) continue;   // only the other player's own units
@@ -252,7 +293,9 @@ namespace Eldoria.Gameplay
                 if (s == null) continue;
                 var p = new Vector3(System.BitConverter.Int32BitsToSingle(list[i + 2]), System.BitConverter.Int32BitsToSingle(list[i + 3]),
                     System.BitConverter.Int32BitsToSingle(list[i + 4]));
-                s.transform.SetPositionAndRotation(p, Facing(unit.Side));
+                float yaw = System.BitConverter.Int32BitsToSingle(list[i + 5]);
+                if (float.IsNaN(yaw) || float.IsInfinity(yaw)) yaw = DefaultYaw(unit.Side);
+                s.transform.SetPositionAndRotation(p, Quaternion.Euler(0f, yaw, 0f));
             }
         }
 
@@ -372,10 +415,17 @@ namespace Eldoria.Gameplay
             else
             {
                 GUILayout.Label("Place your units in your deployment zone (outlined in blue). Click a unit (or press Tab), then " +
-                                "click where its leader should stand; its soldiers form up behind. Your opponent can't see your " +
+                                "click where its leader should stand; its soldiers form up behind. R and Shift+R turn the picked unit. Your opponent can't see your " +
                                 "units, and you can't see theirs, until the battle begins.", wrap);
-                GUILayout.Label(deployUnit != null ? $"Placing: {deployUnit.DisplayName}" : "No unit picked.", wrap);
-                if (deployUnit != null && GUILayout.Button("Put it down (Esc)")) PutDownDeployUnit();
+                GUILayout.Label(deployUnit != null ? $"Placing: {deployUnit.DisplayName} ({DescribeDeployFacing(deployUnit)})" : "No unit picked.", wrap);
+                if (deployUnit != null)
+                {
+                    GUILayout.BeginHorizontal();
+                    if (GUILayout.Button("Turn left (Shift+R)")) RotateDeployUnit(-DeployRotateStep);
+                    if (GUILayout.Button("Turn right (R)")) RotateDeployUnit(DeployRotateStep);
+                    GUILayout.EndHorizontal();
+                    if (GUILayout.Button("Put it down (Esc)")) PutDownDeployUnit();
+                }
                 if (GUILayout.Button("Ready (Enter)")) ReadyDeployment();
             }
             if (!string.IsNullOrEmpty(message) && Time.time < messageUntil) GUILayout.Label(message, wrap);

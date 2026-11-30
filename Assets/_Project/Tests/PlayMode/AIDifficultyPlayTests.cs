@@ -93,7 +93,7 @@ namespace Eldoria.Tests
             score.Add(worseWins);
         }
 
-        [UnityTest]
+        [UnityTest, Timeout(480000)]   // bigger armies since the 1000 Supply Cap: longer battles
         public IEnumerator BattlesPlayOutAtEveryDifficulty()
         {
             // Hard against Easy, then Normal against Easy (Rask and Sphinxian, each from both sides): every battle runs to a

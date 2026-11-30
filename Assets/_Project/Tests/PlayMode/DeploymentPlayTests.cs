@@ -117,6 +117,43 @@ namespace Eldoria.Tests
         }
 
         [UnityTest]
+        public IEnumerator APickedUnitCanBeTurned()
+        {
+            yield return StartSinglePlayer();
+            var c = Controller;
+            var squad = c.PlayerUnits.First(u => u.Soldiers.Count > 1);
+            var spot = c.DeploymentArea.transform.position + new Vector3(25f, 0f, 1f);
+            Assert.That(c.DeployUnitAt(squad, spot, out string why), Is.True, why);
+            Assert.That(c.DescribeDeployFacing(squad), Is.EqualTo("facing the enemy"));
+
+            c.RotateDeployUnit(90f);   // nothing picked: nothing happens
+            Assert.That(c.DeployYawOf(squad), Is.EqualTo(0f));
+
+            c.PickForDeployment(squad);
+            var leaderAt = squad.Leader.Position;
+            c.RotateDeployUnit(MovementController.DeployRotateStep);
+            c.RotateDeployUnit(MovementController.DeployRotateStep);
+            Assert.That(c.DeployYawOf(squad), Is.EqualTo(90f));
+            Assert.That(c.DescribeDeployFacing(squad), Is.EqualTo("turned 90° right of the enemy"));
+            Assert.That(Measure.Horizontal(squad.Leader.Position, leaderAt), Is.LessThan(0.01f), "it turns where it stands");
+            foreach (var s in squad.Soldiers)
+                Assert.That(Mathf.DeltaAngle(s.transform.eulerAngles.y, 90f), Is.EqualTo(0f).Within(0.5f), s.name + " faces the new way");
+            // The ranks form up behind the leader, now to its west (facing east).
+            foreach (var s in squad.Soldiers.Where(s => s != squad.Leader))
+                Assert.That(s.Position.x, Is.LessThan(leaderAt.x + 0.01f), s.name);
+
+            c.RotateDeployUnit(-3f * MovementController.DeployRotateStep);
+            Assert.That(c.DescribeDeployFacing(squad), Is.EqualTo("turned 45° left of the enemy"));
+            c.RotateDeployUnit(-3f * MovementController.DeployRotateStep);
+            Assert.That(c.DescribeDeployFacing(squad), Is.EqualTo("facing away from the enemy"));
+
+            // Placed somewhere else: it keeps its new facing.
+            var elsewhere = spot + new Vector3(-8f, 0f, 0f);
+            Assert.That(c.DeployUnitAt(squad, elsewhere, out why), Is.True, why);
+            Assert.That(Mathf.DeltaAngle(squad.Leader.transform.eulerAngles.y, 180f), Is.EqualTo(0f).Within(0.5f));
+        }
+
+        [UnityTest]
         public IEnumerator UnitsArePlacedOnlyInsideTheDeploymentZone()
         {
             yield return StartSinglePlayer();
@@ -177,7 +214,7 @@ namespace Eldoria.Tests
             Assert.That((c.IsDeploying, c.DeploymentReady), Is.EqualTo((true, true)), "waiting for the opponent");
             var sent = session.Sent.Last();
             Assert.That(sent.kind, Is.EqualTo(OrderKinds.Deploy));
-            Assert.That(sent.placements.Count, Is.EqualTo(5 * c.PlayerUnits.Sum(u => u.Soldiers.Count)), "every soldier's position");
+            Assert.That(sent.placements.Count, Is.EqualTo(OrderMsg.PlacementStride * c.PlayerUnits.Sum(u => u.Soldiers.Count)), "every soldier's position");
             Assert.That(theirs.All(u => u.Hidden), Is.True, "still hidden while waiting");
 
             // The opponent deployed 2 m further back than their default slots.
@@ -187,7 +224,7 @@ namespace Eldoria.Tests
                 {
                     var p = u.Soldiers[i].Position + new Vector3(0f, 0f, 2f);
                     order.placements.AddRange(new[] { u.NetId, i, System.BitConverter.SingleToInt32Bits(p.x),
-                        System.BitConverter.SingleToInt32Bits(p.y), System.BitConverter.SingleToInt32Bits(p.z) });
+                        System.BitConverter.SingleToInt32Bits(p.y), System.BitConverter.SingleToInt32Bits(p.z), System.BitConverter.SingleToInt32Bits(180f) });
                 }
             var expected = theirs.SelectMany(u => u.Soldiers).ToDictionary(s => s, s => s.Position + new Vector3(0f, 0f, 2f));
             session.Inject(order);

@@ -16,6 +16,7 @@ namespace Eldoria.Gameplay
     ///   Backspace           D-pad left      reset the move
     ///   N                   Start (Menu)    end the turn (and confirm it)
     ///   Space               Start (Menu)    skip the AI's turn
+    ///   R / Shift+R         D-pad up / down deploying: turn the picked unit right / left
     ///   R                   Back (View)     restart after the battle
     /// (Camera: right stick pans, or turns and tilts after clicking it (R3); LB / RB turn, LT / RT zoom out / in: see TacticalCameraController.)
     /// </summary>
@@ -39,6 +40,11 @@ namespace Eldoria.Gameplay
         public static bool ConfirmEndTurn => EndTurn || EndMove;
         public static bool SkipAITurn => Key(k => k.spaceKey) || Pad(p => p.startButton);
         public static bool Restart => Key(k => k.rKey) || Pad(p => p.selectButton);
+        private static bool Shift => Keyboard.current != null && Keyboard.current.shiftKey.isPressed;
+        /// <summary>Deploying: turn the picked unit clockwise (R, or D-pad up).</summary>
+        public static bool RotateClockwise => (Key(k => k.rKey) && !Shift) || Pad(p => p.dpad.up);
+        /// <summary>Deploying: turn the picked unit anticlockwise (Shift+R, or D-pad down).</summary>
+        public static bool RotateAnticlockwise => (Key(k => k.rKey) && Shift) || Pad(p => p.dpad.down);
         /// <summary>Deploying: ready (Enter, or Start or D-pad right).</summary>
         public static bool ReadyDeployment => EndMove || Pad(p => p.startButton);
     }

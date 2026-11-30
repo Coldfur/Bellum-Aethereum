@@ -119,5 +119,14 @@ namespace Eldoria.Tests
                 Object.DestroyImmediate(enemyUnit.gameObject);
             }
         }
+
+        [Test]
+        public void ItsSupplyCostIsTheFormulaPlus50()
+        {
+            var p = SupplyCost.Breakdown(Team, Isf);
+            Assert.That(Team.supplyCostAdjustment, Is.EqualTo(50));
+            Assert.That(Team.supplyCost, Is.EqualTo(SupplyCost.Round(p.Total + 50)));
+            Assert.That(Team.supplyCost, Is.EqualTo(105), "55 from the formula, plus 50");
+        }
     }
 }

@@ -10,7 +10,7 @@ namespace Eldoria.AI
     /// How the AI picks its army before a battle, for its plan (<see cref="AIPlans"/>: one per faction and difficulty).
     ///  - Easy plans: a random valid army (<see cref="ArmyRules.RandomArmy"/>).
     ///  - Normal and Hard plans: an army built for the plan's army style, under
-    ///    the same rules as the player's (one Commander, only units it unlocks, the 750 Supply Cap): units that suit the
+    ///    the same rules as the player's (one Commander, only units it unlocks, the 1000 Supply Cap): units that suit the
     ///    plan score higher, it makes sure it has something that can hurt tanks and something that cuts down infantry, and
     ///    it avoids taking too many of one unit. A little randomness keeps armies from being identical every time.
     /// </summary>

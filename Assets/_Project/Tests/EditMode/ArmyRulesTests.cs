@@ -352,14 +352,14 @@ namespace Eldoria.Tests
             UnitTemplate Real(string name) => catalog.Available.Single(u => u.displayName == name);
             var ultima = Real("Rask Ultima");
             var rifles = Real("Rask Rifle Team");      // 250
-            Assert.That(ArmyRules.SupplyCap, Is.EqualTo(750));
-            var army = new List<UnitTemplate> { ultima, rifles, rifles };
-            Assert.That(ArmyRules.SupplyOf(army), Is.EqualTo(ultima.supplyCost + 2 * rifles.supplyCost));
+            Assert.That(ArmyRules.SupplyCap, Is.EqualTo(1000));
+            var army = new List<UnitTemplate> { ultima, rifles, rifles, rifles };
+            Assert.That(ArmyRules.SupplyOf(army), Is.EqualTo(ultima.supplyCost + 3 * rifles.supplyCost));
             Assert.That(ArmyRules.IsValid(army), Is.True, "under the cap");
             Assert.That(ArmyRules.WhyCannotAdd(army, rifles), Does.Contain("Over the Supply Cap"));
             Assert.That(ArmyRules.WhyCannotAdd(army, ultima), Does.Contain("Commander"), "and still one Commander");
             army.Add(rifles);
-            Assert.That(ArmyRules.Problems(army).Single(), Does.Contain($"Over the Supply Cap: {ultima.supplyCost + 3 * rifles.supplyCost} of 750"));
+            Assert.That(ArmyRules.Problems(army).Single(), Does.Contain($"Over the Supply Cap: {ultima.supplyCost + 4 * rifles.supplyCost} of 1000"));
         }
 
         [Test]
@@ -370,7 +370,7 @@ namespace Eldoria.Tests
             var ranger = catalog.Available.Single(u => u.displayName == "ISF Ranger");
             var army = new List<UnitTemplate> { commander };
             while (ArmyRules.WhyCannotAdd(army, ranger) == null) army.Add(ranger);
-            Assert.That(army.Count, Is.EqualTo(1 + (750 - commander.supplyCost) / ranger.supplyCost), "as many as the Supply Cap allows");
+            Assert.That(army.Count, Is.EqualTo(1 + (1000 - commander.supplyCost) / ranger.supplyCost), "as many as the Supply Cap allows");
             Assert.That(army.Count, Is.GreaterThan(6));
             Assert.That(ArmyRules.IsValid(army), Is.True);
         }

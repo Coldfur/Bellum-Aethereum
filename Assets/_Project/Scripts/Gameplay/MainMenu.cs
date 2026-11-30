@@ -327,7 +327,7 @@ namespace Eldoria.Gameplay
 
                 case MultiplayerPage.SteamBrowse:
                     if (steamGames == null) break;
-                    if (!steamGames.Searching && Time.realtimeSinceStartup > steamGames.LastRefresh + BrowserRefreshSeconds) steamGames.Refresh();
+                    if (steamGames.RefreshDue(BrowserRefreshSeconds)) steamGames.Refresh();
                     DrawServerBrowser(text, h);
                     break;
 

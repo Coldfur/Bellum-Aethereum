@@ -104,6 +104,20 @@ namespace Eldoria.Network
                 }
                 Check(browser.Error == null, browser.Error ?? $"game list answered ({browser.Games.Count} game(s))");
                 var mine = browser.Games.FirstOrDefault(g => g.Lobby == host.Lobby);
+                // A game opened moments ago is often listed before Steam has its location: the browser asks for it.
+                // As the server browser does: fetch the list again soon while the ping is missing.
+                int listedPing = mine.PingMs, fetches = 1;
+                float giveUp = Time.realtimeSinceStartup + 20f;
+                while (found && mine.PingMs < 0 && Time.realtimeSinceStartup < giveUp)
+                {
+                    yield return null;
+                    if (!browser.RefreshDue(SteamLobbyBrowser.QuickRefreshSeconds * 10f)) { mine = browser.Games.FirstOrDefault(g => g.Lobby == host.Lobby); continue; }
+                    browser.Refresh();
+                    fetches++;
+                    yield return Until(() => !browser.Searching, 20f);
+                    mine = browser.Games.FirstOrDefault(g => g.Lobby == host.Lobby);
+                }
+                if (listedPing < 0 && mine.PingMs >= 0) Debug.Log($"[Eldoria] Steam check: the ping wasn't in the first list yet; it came after {fetches} fetches.");
                 Check(found, "the hosted game is in the list");
                 Check(found && mine.SameVersion && mine.Host == SteamService.PlayerName, "listed with this version and the host's name");
                 Check(found && mine.PingMs >= 0, $"the server browser shows a ping ({mine.PingMs} ms to this computer)");

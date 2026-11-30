@@ -287,7 +287,27 @@ namespace Eldoria.Network
         }
 
         private CallResult<LobbyMatchList_t> listed;
+        private Callback<LobbyDataUpdate_t> dataUpdated;
+        /// <summary>How many times each listed game's missing details have been asked for since the last refresh.</summary>
+        private readonly Dictionary<ulong, int> detailRequests = new Dictionary<ulong, int>();
+        private const int MaxDetailRequests = 3;
+        /// <summary>How soon the list is fetched again while a game's ping is missing (a few times, then the usual pace).</summary>
+        public const float QuickRefreshSeconds = 3f;
+        private const int MaxQuickRefreshes = 4;
+        private int quickRefreshes;
         public bool Searching { get; private set; }
+
+        /// <summary>
+        /// Time to fetch the list again: every <paramref name="normalSeconds"/>, or sooner (every QuickRefreshSeconds, a few
+        /// times) while a listed game has no ping yet. A game opened moments ago is often listed before Steam has its
+        /// host's network location; asking again a few seconds later gets it.
+        /// </summary>
+        public bool RefreshDue(float normalSeconds)
+        {
+            if (Searching) return false;
+            bool quick = quickRefreshes < MaxQuickRefreshes && Games.Any(g => g.PingMs < 0);
+            return Time.realtimeSinceStartup > LastRefresh + (quick ? QuickRefreshSeconds : normalSeconds);
+        }
         public string Error { get; private set; }
         public List<Game> Games { get; } = new List<Game>();
         /// <summary>When the list last came back (Time.realtimeSinceStartup; for refreshing it every so often).</summary>
@@ -299,6 +319,7 @@ namespace Eldoria.Network
             Error = null;
             if (!SteamService.EnsureStarted()) { Error = SteamService.InitError; return; }
             listed ??= CallResult<LobbyMatchList_t>.Create(OnListed);
+            dataUpdated ??= Callback<LobbyDataUpdate_t>.Create(OnLobbyData);
             SteamMatchmaking.AddRequestLobbyListStringFilter(SteamService.LobbyGameKey, SteamService.LobbyGameValue, ELobbyComparison.k_ELobbyComparisonEqual);
             SteamMatchmaking.AddRequestLobbyListDistanceFilter(ELobbyDistanceFilter.k_ELobbyDistanceFilterWorldwide);
             SteamMatchmaking.AddRequestLobbyListFilterSlotsAvailable(1);
@@ -312,33 +333,72 @@ namespace Eldoria.Network
             Searching = false;
             Games.Clear();
             if (ioFailure) { Error = "Couldn't reach Steam's game list."; return; }
-            string version = MultiplayerSession.ProtocolVersion.ToString();
-            uint now = SteamUtils.GetServerRealTime();
+            detailRequests.Clear();
             var found = new List<Game>();
             for (int i = 0; i < result.m_nLobbiesMatching; i++)
             {
                 var lobby = SteamMatchmaking.GetLobbyByIndex(i);
-                string host = SteamMatchmaking.GetLobbyData(lobby, SteamService.LobbyHostKey);
-                int ping = -1;
-                string loc = SteamMatchmaking.GetLobbyData(lobby, SteamService.LobbyLocationKey);
-                if (!string.IsNullOrEmpty(loc) && SteamNetworkingUtils.ParsePingLocationString(loc, out var there))
-                    ping = SteamNetworkingUtils.EstimatePingTimeFromLocalHost(ref there);
-                int waiting = uint.TryParse(SteamMatchmaking.GetLobbyData(lobby, SteamService.LobbySinceKey), out var since) && since <= now
-                    ? (int)(now - since) : -1;
-                found.Add(new Game
-                {
-                    Lobby = lobby.m_SteamID,
-                    Host = string.IsNullOrEmpty(host) ? "Someone" : host,
-                    SameVersion = SteamMatchmaking.GetLobbyData(lobby, SteamService.LobbyVersionKey) == version,
-                    PingMs = ping < 0 ? -1 : ping,
-                    Country = SteamMatchmaking.GetLobbyData(lobby, SteamService.LobbyCountryKey) ?? "",
-                    WaitingSeconds = waiting,
-                });
+                var game = Read(lobby);
+                found.Add(game);
+                // A game opened moments ago is often listed before Steam has its host's network location (so no ping
+                // yet): ask for its details now rather than waiting for the next refresh.
+                if (game.PingMs < 0) RequestDetails(lobby);
             }
             Games.AddRange(Ranked(found));
             LastRefresh = Time.realtimeSinceStartup;
+            quickRefreshes = found.Any(g => g.PingMs < 0) ? quickRefreshes + 1 : 0;
         }
 
-        public void Dispose() => listed?.Dispose();
+        /// <summary>A listed game's details, as Steam has them now.</summary>
+        private static Game Read(CSteamID lobby)
+        {
+            string version = MultiplayerSession.ProtocolVersion.ToString();
+            uint now = SteamUtils.GetServerRealTime();
+            string host = SteamMatchmaking.GetLobbyData(lobby, SteamService.LobbyHostKey);
+            int ping = -1;
+            string loc = SteamMatchmaking.GetLobbyData(lobby, SteamService.LobbyLocationKey);
+            if (!string.IsNullOrEmpty(loc) && SteamNetworkingUtils.ParsePingLocationString(loc, out var there))
+                ping = SteamNetworkingUtils.EstimatePingTimeFromLocalHost(ref there);
+            int waiting = uint.TryParse(SteamMatchmaking.GetLobbyData(lobby, SteamService.LobbySinceKey), out var since) && since <= now
+                ? (int)(now - since) : -1;
+            return new Game
+            {
+                Lobby = lobby.m_SteamID,
+                Host = string.IsNullOrEmpty(host) ? "Someone" : host,
+                SameVersion = SteamMatchmaking.GetLobbyData(lobby, SteamService.LobbyVersionKey) == version,
+                PingMs = ping < 0 ? -1 : ping,
+                Country = SteamMatchmaking.GetLobbyData(lobby, SteamService.LobbyCountryKey) ?? "",
+                WaitingSeconds = waiting,
+            };
+        }
+
+        private void RequestDetails(CSteamID lobby)
+        {
+            detailRequests.TryGetValue(lobby.m_SteamID, out int asked);
+            if (asked >= MaxDetailRequests) return;
+            detailRequests[lobby.m_SteamID] = asked + 1;
+            SteamMatchmaking.RequestLobbyData(lobby);
+        }
+
+        /// <summary>Steam sent a listed game's details: update it (its ping, most often) and the order.</summary>
+        private void OnLobbyData(LobbyDataUpdate_t update)
+        {
+            if (update.m_ulSteamIDLobby != update.m_ulSteamIDMember) return;   // a player's details, not the game's
+            int i = Games.FindIndex(g => g.Lobby == update.m_ulSteamIDLobby);
+            if (i < 0) return;
+            if (update.m_bSuccess == 0) { Games.RemoveAt(i); return; }        // the game has closed
+            var lobby = new CSteamID(update.m_ulSteamIDLobby);
+            Games[i] = Read(lobby);
+            if (Games[i].PingMs < 0) RequestDetails(lobby);                    // still not there: ask again (a few times)
+            var ranked = Ranked(Games);
+            Games.Clear();
+            Games.AddRange(ranked);
+        }
+
+        public void Dispose()
+        {
+            listed?.Dispose();
+            dataUpdated?.Dispose();
+        }
     }
 }

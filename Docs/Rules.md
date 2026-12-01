@@ -176,9 +176,11 @@ Units are listed **by faction**, and within each faction **in the army builder's
 
 | Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon | Abilities |
 |---|---|---|---|---|---|---|---|
-| Marshal Command Tank | 20 | 4 | 75% | 30 m (can't sprint) | Mechanical, Tank, Unstable, Officer, Large | 100mm Cannon | Frag Grenade (every turn, 50 m) |
+| Marshal Command Tank | 20 | 4 | 75% | 30 m (can't sprint) | Mechanical, Tank, Unstable, Officer, Large | 100mm Cannon, Machine Gun (you pick) | Frag Grenade (every turn, 50 m), Stabilizers (passive) |
 
 - **100mm Cannon:** Damage 10, Shots 1, Penetration 4, Range 50 m; Manual Load.
+- **Machine Gun:** Damage 5, Shots 5, Penetration 1, Range 20 m; Deployed, but its **Stabilizers** (passive) nullify Deployed, so it fires after moving.
+- **Picking the weapon:** each volley it fires **either** the 100mm Cannon **or** the Machine Gun. It fires the Cannon until you switch: press **V** (gamepad: click the left stick) or the HUD's weapon button before shooting. The pick stays until you change it; the range ring and the targets it can reach follow it. If the picked weapon can't fire (the Cannon already fired this turn), it fires the other. The AI picks whichever it expects to do more damage to its target.
 - Like the Sagittarius: **Mechanical** (can't sprint, never in close range), **Unstable** (a 10% chance to explode when destroyed), **Large** (shelters friendly Biological soldiers within 5 m), radius 1.8 m, and a **Frag Grenade thrown up to 50 m** every turn.
 - The ISF's third Commander: an ISF army takes one of the Field Commander, Master Sergeant Jakoby or the Marshal Command Tank.
 
@@ -260,9 +262,12 @@ Units are listed **by faction**, and within each faction **in the army builder's
 
 | Soldier | Health | Armor | Accuracy | Move | Keywords | Weapon | Ability |
 |---|---|---|---|---|---|---|---|
-| Sagittarius MBT | 20 | 4 | 75% | 30 m (can't sprint) | Mechanical, Tank, Unstable, Large | 100mm Cannon | Frag Grenade (every turn, 50 m) |
+| Sagittarius MBT | 20 | 4 | 75% | 30 m (can't sprint) | Mechanical, Tank, Unstable, Large | 100mm Cannon, Machine Gun (you pick) | Frag Grenade (every turn, 50 m), Stabilizers (passive) |
 
 - **100mm Cannon:** Damage 10, Shots 1, Penetration 4, Range 50 m, **Manual Load** (fires once a turn).
+- **Machine Gun:** Damage 5, Shots 5, Penetration 1, Range 20 m; Deployed, but its **Stabilizers** (passive) nullify Deployed, so it fires after moving.
+- **Picking the weapon:** each volley it fires **either** the 100mm Cannon **or** the Machine Gun. It fires the Cannon until you switch: press **V** (gamepad: click the left stick) or the HUD's weapon button before shooting. The pick stays until you change it; the range ring and the targets it can reach follow it. If the picked weapon can't fire (the Cannon already fired this turn), it fires the other. The AI picks whichever it expects to do more damage to its target.
+- **Supply Cost 220** (was 170 before the Machine Gun and Stabilizers; the formula counts both). The Marshal Command Tank: the same.
 - **Mechanical:** can't sprint and is never in close range. **Unstable:** when destroyed, a 10% chance to explode (5 damage to every soldier within 5 m).
 - **Frag Grenade:** the Rifle Squad's grenade (2.5 m blast, 5 damage, penetration 0), but thrown **up to 50 m** (the Rifle Squad's: 10 m); once a turn, no limit per battle.
 - **Large:** friendly Biological soldiers within 5 m of it can shelter behind it (half-cover; see Keywords).
@@ -1189,6 +1194,7 @@ Details:
 - **On death:** whenever a soldier is killed — by shooting, a grenade, an explosion or anything else — their "on death" triggers are checked at once. Anyone killed by them (e.g. by an explosion) is removed afterwards, and their own on-death triggers are checked too (chain reactions).
 - **Shooting is the unit's action** and ends its turn. A unit may shoot without moving (its leader then counts as holding position).
 - **Primary weapon:** every soldier template designates one weapon as its **primary weapon**, used to shoot under normal conditions (e.g. a trooper's Assault Rifle). Circumstances can make a soldier use an alternative weapon: so far, **close range** (a Melee weapon, else a Pistol, if it carries one: other weapons take −50% accuracy there).
+- **Picked weapon:** a few soldiers let the player pick which weapon they fire each volley (so far the Sagittarius MBT and the Marshal Command Tank: 100mm Cannon or Machine Gun; `SoldierTemplate.playerPicksWeapon`). The picked weapon counts as their primary weapon until changed (**V**, the left stick click, or the HUD's button). In multiplayer the pick is sent with the shot.
 - **The dead:** a soldier killed during a round of shooting (one attacking unit's volley) stays on the battlefield **until that round of shooting ends** — so soldiers of that unit who already picked them still shoot at them (step 12). When the round ends, the dead are **removed from their unit and the battlefield**: a **second attacking unit can't target them**, even in the same turn. A soldier killed outside shooting is removed at once.
 - **"When targeted"** means *when targeted*: a soldier's "when targeted" triggers fire when they are picked in step 6, **even if no attack follows** (e.g. step 7 sends the shooter on to another target). They fire **only once per volley** — one attacking unit's sequence of shooting — however many soldiers from that unit pick them. A **different attacking unit's volley** in the same turn can trigger them again.
 

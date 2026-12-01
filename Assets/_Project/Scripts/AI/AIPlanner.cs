@@ -80,6 +80,28 @@ namespace Eldoria.AI
         /// its soldiers (up to 6, scaled up for the rest), the best of up to 3 of the enemy's soldiers it could shoot (the
         /// closest): hit chance × damage after armor (no more than the target's health) × shots. 0 if it can't shoot them.
         /// </summary>
+        /// <summary>
+        /// For soldiers who pick their weapon (e.g. a tank: 100mm Cannon or Machine Gun): picks, for each, the weapon whose
+        /// volley at <paramref name="defenders"/> is expected to do the most damage, and returns that volley's expected damage.
+        /// </summary>
+        public static float PickWeapons(Unit attackers, Unit defenders)
+        {
+            if (attackers == null || defenders == null || attackers.IsDestroyed || defenders.IsDestroyed) return 0f;
+            foreach (var s in attackers.LivingSoldiers.Where(s => s.PicksWeapon).ToList())
+            {
+                Weapon best = s.SelectedWeapon;
+                float bestDamage = -1f;
+                foreach (var w in s.Weapons.ToList())
+                {
+                    s.ChooseWeapon(w);
+                    float dmg = ExpectedVolley(attackers, defenders);
+                    if (dmg > bestDamage + 0.001f) { bestDamage = dmg; best = w; }
+                }
+                s.ChooseWeapon(best);
+            }
+            return ExpectedVolley(attackers, defenders);
+        }
+
         public static float ExpectedVolley(Unit attackers, Unit defenders)
         {
             if (attackers == null || defenders == null || attackers.IsDestroyed || defenders.IsDestroyed) return 0f;
@@ -617,7 +639,7 @@ namespace Eldoria.AI
             foreach (var enemy in Object.FindObjectsByType<Unit>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
             {
                 if (enemy.Side == unit.Side || enemy.IsDestroyed) continue;
-                float dmg = ExpectedVolley(unit, enemy);
+                float dmg = PickWeapons(unit, enemy);
                 if (dmg <= 0f) continue;
                 float left = Mathf.Max(1f, enemy.LivingSoldiers.Sum(s => s.Health));
                 float score = dmg + 6f * Mathf.Min(1f, dmg / left) + (enemy.Template != null ? enemy.Template.supplyCost / 100f : 0f);

@@ -49,6 +49,9 @@ namespace Eldoria.Units
         [Tooltip("The weapon used to shoot under normal conditions. Must be one of the weapons above; if empty, the first is used.")]
         public WeaponTemplate primaryWeapon;
 
+        [Tooltip("The player picks which of this soldier's weapons it fires each volley (e.g. a tank's 100mm Cannon or Machine Gun). Otherwise it fires its primary weapon.")]
+        public bool playerPicksWeapon;
+
         /// <summary>The primary weapon, or the first weapon if none (or an invalid one) is set.</summary>
         public WeaponTemplate PrimaryWeapon =>
             primaryWeapon != null && weapons.Contains(primaryWeapon) ? primaryWeapon : weapons.Find(w => w != null);

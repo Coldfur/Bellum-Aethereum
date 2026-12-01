@@ -152,6 +152,7 @@ During deployment, **Esc**, clicking the picked unit again, or **Put it down (Es
 | Enter | End the move |
 | Backspace | Undo the move |
 | F | Shoot: then click an enemy soldier |
+| V | Switch weapon (units that pick theirs, e.g. the Sagittarius MBT: Cannon or Machine Gun) |
 | Esc | Back out: stop aiming, or deselect a unit that hasn't moved |
 | N | End your turn |
 | Space | Skip ahead while the AI is playing |
@@ -174,6 +175,7 @@ aiming near the centre. The other buttons are shortcuts:
 | LT / RT | Zoom out / in | Mouse wheel |
 | Y | Select the next unit | Tab |
 | X | Shoot | F |
+| Left stick click (L3) | Switch weapon | V |
 | B | Back out | Esc |
 | D-pad up / down | Hold / Gather | H / G |
 | D-pad right | End the move (deploying: ready; confirms ending the turn) | Enter |
@@ -229,10 +231,10 @@ threads to the brain caste's eye).
 | Unit | Faction | Role | Made of |
 |---|---|---|---|
 | **Field Commander** | International Space Force of Humanity | Commander | Field Commander (Health 10, Armor 2, Pistol, Lead from the front; can take a Target Designator: Target Designation marks an enemy unit in sight at any range, +25% accuracy for friendly units firing at it until the Commander's next turn) |
-| **Marshal Command Tank** | International Space Force of Humanity | Commander | Marshal Command Tank (the Sagittarius MBT's stats plus Officer: Health 20, Armor 4, Move 30; 100mm Cannon; Frag Grenade every turn, thrown up to 50 m; Large; the Sagittarius model with antennae and a satellite dish) |
+| **Marshal Command Tank** | International Space Force of Humanity | Commander | Marshal Command Tank (the Sagittarius MBT's stats plus Officer: Health 20, Armor 4, Move 30; 100mm Cannon or Machine Gun, you pick each volley; Stabilizers; Frag Grenade every turn, thrown up to 50 m; Large; the Sagittarius model with antennae and a satellite dish) |
 | **Master Sergeant Jakoby** | International Space Force of Humanity | Commander | Master Sergeant Jakoby (Unique; the Field Commander's stats without Lead from the front; Shotgun; two Frag Grenades as standard; wears a beret) |
 | **Mortar Team** | International Space Force of Humanity | Heavy Support | ISF Mortar Specialist (Mortar Launcher, Assault Rifle) + ISF Rifleman (Assault Rifle; Anti-infantry Mortar: the Frag Grenade fired up to 50 m); Armor 2; Supply Cost 105, the formula + 50 |
-| **Sagittarius MBT** | International Space Force of Humanity | Heavy Support | Sagittarius MBT (Health 20, Armor 4, 100mm Cannon; Frag Grenade every turn, thrown up to 50 m; Large) |
+| **Sagittarius MBT** | International Space Force of Humanity | Heavy Support | Sagittarius MBT (Health 20, Armor 4, 100mm Cannon or Machine Gun, you pick each volley; Stabilizers; Frag Grenade every turn, thrown up to 50 m; Large; Supply Cost 220) |
 | **Olympian Mech** | International Space Force of Humanity | Heavy Support | Olympian Mech (Health 15, Armor 3, Machine Gun, Iron Claw, Stabilizers) |
 | **Workhorse Transport** | International Space Force of Humanity | Transport | Workhorse Transport (a six-wheeled armored truck: Health 10, Armor 3, Move 40; Transport: carries one unit of Biological soldiers; Mechanical; Stabilizers; Machine Gun) |
 | **ISF Boarding Team** | International Space Force of Humanity | Specialist | Boarding Sergeant + 4 Boarding Specialists (the ISF Rifleman's stats; Shotgun; a Combat Shield carried as standard, so Armor 3) |

@@ -39,8 +39,11 @@ namespace Eldoria.Tests
             Assert.That(f.accuracy, Is.EqualTo(125));
             Assert.That(mbt.accuracy, Is.EqualTo(75), "the Sagittarius is unchanged");
             Assert.That(f.keywords.Select(k => k.displayName), Is.EqualTo(mbt.keywords.Select(k => k.displayName).Concat(new[] { "Unique" })));
-            Assert.That(f.weapons, Is.EqualTo(mbt.weapons));
-            Assert.That(f.abilities, Is.EqualTo(mbt.abilities), "the 50 m Frag Grenade every turn");
+            // The Sagittarius' 100mm Cannon and 50 m Frag Grenade (the Machine Gun and Stabilizers went on the Sagittarius and
+            // the Marshal only).
+            Assert.That(f.weapons, Is.EqualTo(mbt.weapons.Take(1)));
+            Assert.That(f.abilities, Is.EqualTo(mbt.abilities.Take(1)), "the 50 m Frag Grenade every turn");
+            Assert.That(f.playerPicksWeapon, Is.False);
             Assert.That(mbt.keywords.Any(k => k.displayName == "Unique"), Is.False);
         }
 

@@ -801,6 +801,7 @@ namespace Eldoria.Gameplay
                 if (cancel && activation != null && activation.Phase == MovePhase.MoveFollowers) selected = null;
                 if (kb != null && kb.kKey.wasPressedThisFrame) DebugKillLeader();
                 if (GameInput.ShootMode) ToggleShootMode();
+                if (GameInput.SwitchWeapon) SwitchWeapon();
                 if (GameInput.NextUnit && CanSwitchUnit) SelectNextUnit();
                 if (cancel)
                 {
@@ -1369,6 +1370,14 @@ namespace Eldoria.Gameplay
                     break;
             }
 
+            if (!actionTaken && squad != null)
+                foreach (var picker in squad.LivingSoldiers.Where(s => s.PicksWeapon))
+                {
+                    var w = picker.SelectedWeapon;
+                    if (GUILayout.Button($"{picker.name}: firing {w.Name} ({w.BaseDamage} dmg, {w.Shots} shot{(w.Shots == 1 ? "" : "s")}, pen {w.Penetration}, {w.Range:0} m) - switch (V)"))
+                        SwitchWeapon(picker);
+                }
+
             if (CanUseAbilities)
             {
                 // One button per ability, however many of the unit's soldiers have it (e.g. Frag Grenade).
@@ -1655,6 +1664,56 @@ namespace Eldoria.Gameplay
             return lastShooting;
         }
 
+        /// <summary>
+        /// Switches the weapon a soldier of the active unit fires (V, or the HUD's button): the next of their weapons. Only
+        /// soldiers who pick their weapon (e.g. the Sagittarius MBT: 100mm Cannon or Machine Gun); with no soldier given, every
+        /// such soldier of the active unit. Not after the unit has acted.
+        /// </summary>
+        public void SwitchWeapon(Soldier soldier = null)
+        {
+            if (NotYourTurn || squad == null || actionTaken) return;
+            var pickers = soldier != null ? new[] { soldier }.Where(s => s.Unit == squad && s.PicksWeapon).ToList()
+                : squad.LivingSoldiers.Where(s => s.PicksWeapon).ToList();
+            if (pickers.Count == 0) return;
+            foreach (var s in pickers)
+            {
+                var list = s.Weapons;
+                int i = 0;
+                for (int k = 0; k < list.Count; k++) if (list[k] == s.SelectedWeapon) i = k;
+                s.ChooseWeapon(list[(i + 1) % list.Count]);
+            }
+            hasTargetsUntil = 0f;   // the targets it can reach change with the weapon
+            Flash(string.Join(" ", pickers.Select(s => $"{s.name} will fire the {s.SelectedWeapon.Name}.")));
+        }
+
+        /// <summary>The weapon each soldier of the unit has picked, for a shoot order (index in their weapons; -1: their primary weapon).</summary>
+        private static List<int> WeaponChoices(Unit unit)
+        {
+            var list = new List<int>();
+            if (unit == null) return list;
+            foreach (var s in unit.Soldiers)
+            {
+                var chosen = s != null ? s.ChosenWeapon : null;
+                int index = -1;
+                if (chosen != null)
+                    for (int k = 0; k < s.Weapons.Count; k++) if (s.Weapons[k] == chosen) index = k;
+                list.Add(index);
+            }
+            return list;
+        }
+
+        /// <summary>The other player's weapon choices for their shot (see <see cref="WeaponChoices"/>).</summary>
+        private static void ApplyWeaponChoices(Unit unit, List<int> choices)
+        {
+            if (unit == null || choices == null) return;
+            for (int i = 0; i < unit.Soldiers.Count && i < choices.Count; i++)
+            {
+                var s = unit.Soldiers[i];
+                if (s == null) continue;
+                s.ChooseWeapon(choices[i] >= 0 && choices[i] < s.Weapons.Count ? s.Weapons[choices[i]] : null);
+            }
+        }
+
         // ------------------------------------------------------------------ Multiplayer orders
 
         /// <summary>Sends an order this player just gave (with the state after it) to the other player's game.</summary>
@@ -1672,6 +1731,7 @@ namespace Eldoria.Gameplay
                 ability = ability ?? "",
             };
             if (point.HasValue) order.Point = point.Value;
+            if (kind == OrderKinds.Shoot) order.weapons = WeaponChoices(squad);
             order.checksum = StateChecksum();
             session.SendOrder(order);
         }
@@ -1720,7 +1780,10 @@ namespace Eldoria.Gameplay
                     case OrderKinds.Gather: OrderGather(); break;
                     case OrderKinds.EndMove: ok = OrderEndMove(); break;
                     case OrderKinds.Reset: OrderReset(); break;
-                    case OrderKinds.Shoot: ok = OrderShoot(target, SoldierAt(target, order.targetSoldier)) != null; break;
+                    case OrderKinds.Shoot:
+                        ApplyWeaponChoices(squad, order.weapons);
+                        ok = OrderShoot(target, SoldierAt(target, order.targetSoldier)) != null;
+                        break;
                     case OrderKinds.Ability:
                         var user = SoldierAt(squad, order.soldier);
                         var ability = ActiveAbilities.UnitAbilities(squad).Where(p => p.user == user && p.ability.name == order.ability)

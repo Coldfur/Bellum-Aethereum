@@ -95,6 +95,7 @@ namespace Eldoria.Gameplay
                 {
                     case AIActionKind.Shoot:
                         Status = $"{unit.DisplayName} shoots at {action.ShootAt.DisplayName}.";
+                        AIPlanner.PickWeapons(unit, action.ShootAt);   // e.g. a tank: Cannon or Machine Gun, whichever does more
                         var shooting = UnitShooting.Resolve(unit, action.ShootAt, activation.LeaderMove == MoveKind.Sprint, GameRandom.Shared,
                             action.ShootAtSoldier);
                         view.PresentShooting(unit, action.ShootAt, shooting);

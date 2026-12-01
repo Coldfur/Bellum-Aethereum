@@ -17,6 +17,7 @@ namespace Eldoria.Gameplay
     ///   N                   Start (Menu)    end the turn (and confirm it)
     ///   Space               Start (Menu)    skip the AI's turn
     ///   R / Shift+R         D-pad up / down deploying: turn the picked unit right / left
+    ///   V                   Left stick (L3) switch weapon (a unit that picks its weapon, e.g. a tank)
     ///   R                   Back (View)     restart after the battle
     /// (Camera: right stick pans, or turns and tilts after clicking it (R3); LB / RB turn, LT / RT zoom out / in: see TacticalCameraController.)
     /// </summary>
@@ -45,6 +46,8 @@ namespace Eldoria.Gameplay
         public static bool RotateClockwise => (Key(k => k.rKey) && !Shift) || Pad(p => p.dpad.up);
         /// <summary>Deploying: turn the picked unit anticlockwise (Shift+R, or D-pad down).</summary>
         public static bool RotateAnticlockwise => (Key(k => k.rKey) && Shift) || Pad(p => p.dpad.down);
+        /// <summary>Switch the active unit's weapon (V, or clicking the left stick): for soldiers who pick their weapon.</summary>
+        public static bool SwitchWeapon => Key(k => k.vKey) || Pad(p => p.leftStickButton);
         /// <summary>Deploying: ready (Enter, or Start or D-pad right).</summary>
         public static bool ReadyDeployment => EndMove || Pad(p => p.startButton);
     }

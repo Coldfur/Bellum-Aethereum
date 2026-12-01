@@ -86,12 +86,13 @@ namespace Eldoria.Tests
         [Test]
         public void TheSagittariusMbt()
         {
-            // 100mm Cannon: 10 × 75% × 1.4 (Penetration 4) = 10.5; 20 health × 2 (Armor 4) = 40; Frag Grenade; tax 100.
-            // 31.5 + 20 + 20 + 100 = 171.5 → 170.
+            // 100mm Cannon: 10 × 75% × 1.4 (Penetration 4) = 10.5; Machine Gun: 5 × 5 shots × 75% × 0.7 (Penetration 1) = 13.125;
+            // 20 health × 2 (Armor 4) = 40; Frag Grenade (active); Stabilizers (passive); tax 100.
+            // 70.875 + 20 + 20 + 10 + 100 = 220.875 → 220.
             var p = Parts("Sagittarius MBT");
-            Assert.That(p.Firepower, Is.EqualTo(10.5).Within(1e-6));
+            Assert.That(p.Firepower, Is.EqualTo(23.625).Within(1e-6));
             Assert.That(p.Durability, Is.EqualTo(40).Within(1e-6));
-            Assert.That((p.ActiveAbilities, p.ArmorTax, p.Total), Is.EqualTo((1, 100, 170)));
+            Assert.That((p.ActiveAbilities, p.PassiveAbilities, p.ArmorTax, p.Total), Is.EqualTo((1, 1, 100, 220)));
         }
 
         [Test]

@@ -478,6 +478,8 @@ namespace Eldoria.EditorTools
                 u.members = new List<UnitTemplate.Member>();
                 u.deploymentSpacing = 2f;
             });
+            GiveTankMachineGun(tank);
+            DescribeTankMachineGun(unit, "It can also throw a Frag Grenade every turn, up to 50 m.");
             if (!faction.units.Contains(unit))
             {
                 faction.units.Add(unit);
@@ -2746,6 +2748,8 @@ namespace Eldoria.EditorTools
                 u.members = new List<UnitTemplate.Member>();
                 u.deploymentSpacing = 2f;
             });
+            GiveTankMachineGun(tank);
+            DescribeTankMachineGun(unit, "and a Frag Grenade every turn, thrown up to 50 m.");
             if (!faction.units.Contains(unit))
             {
                 faction.units.Add(unit);
@@ -3204,6 +3208,32 @@ namespace Eldoria.EditorTools
             if (rotation.HasValue) go.transform.localEulerAngles = rotation.Value;
             go.transform.localScale = scale;
             go.GetComponent<Renderer>().sharedMaterial = mat;
+        }
+
+        /// <summary>
+        /// The Sagittarius MBT and the Marshal Command Tank carry a Machine Gun as well as the 100mm Cannon, and the player
+        /// picks which one fires each volley. Stabilizers (passive: nullifies Deployed) let the Machine Gun fire after the tank
+        /// moves. Applied to new and existing assets.
+        /// </summary>
+        private static void GiveTankMachineGun(SoldierTemplate tank)
+        {
+            var mg = AssetDatabase.LoadAssetAtPath<WeaponTemplate>($"{DataDir}/Weapons/MachineGun.asset");
+            var stabilizers = AssetDatabase.LoadAssetAtPath<Ability>($"{DataDir}/Abilities/Stabilizers.asset");
+            if (mg != null && !tank.weapons.Contains(mg)) tank.weapons.Add(mg);
+            if (stabilizers != null && !tank.abilities.Contains(stabilizers)) tank.abilities.Add(stabilizers);
+            tank.playerPicksWeapon = true;
+            EditorUtility.SetDirty(tank);
+        }
+
+        /// <summary>Puts the tanks' Machine Gun into a unit description, once.</summary>
+        private static void DescribeTankMachineGun(UnitTemplate unit, string after)
+        {
+            const string mgText = " It also carries a Machine Gun (5 damage, 5 shots, penetration 1, 20 m); you pick which weapon fires each volley, and its Stabilizers let the Machine Gun fire after moving.";
+            if (unit.description.Contains("It also carries a Machine Gun")) return;
+            int i = unit.description.IndexOf(after, System.StringComparison.Ordinal);
+            if (i < 0) return;
+            unit.description = unit.description.Insert(i + after.Length, mgText);
+            EditorUtility.SetDirty(unit);
         }
 
         /// <summary>The Mortar Team's surcharge on top of the Supply Cost formula (a design decision: +50).</summary>

@@ -257,6 +257,23 @@ namespace Eldoria.Units
             }
         }
 
+        [System.NonSerialized] private Weapon chosenWeapon;
+
+        /// <summary>The player picks which weapon this soldier fires each volley (its template says so, and it has more than one).</summary>
+        public bool PicksWeapon => template != null && template.playerPicksWeapon && Weapons.Count > 1;
+
+        /// <summary>The weapon picked for this soldier's volleys (null: its primary weapon). It stays picked until changed.</summary>
+        public Weapon ChosenWeapon => chosenWeapon != null && Weapons.Contains(chosenWeapon) ? chosenWeapon : null;
+
+        /// <summary>Picks the weapon this soldier fires (one of its own; null or any other: back to its primary weapon). Only for soldiers who pick (<see cref="PicksWeapon"/>).</summary>
+        public void ChooseWeapon(Weapon weapon)
+        {
+            chosenWeapon = PicksWeapon && weapon != null && Weapons.Contains(weapon) && weapon != PrimaryWeapon ? weapon : null;
+        }
+
+        /// <summary>The weapon this soldier fires when nothing stops it: the picked one, or the primary weapon.</summary>
+        public Weapon SelectedWeapon => ChosenWeapon ?? PrimaryWeapon;
+
         /// <summary>
         /// The weapon to shoot <paramref name="target"/> with. Normally the primary weapon; if it can't be used right now
         /// (see <see cref="Rules.WeaponUse"/>: close range, Deployed after moving), another weapon the soldier can use;
@@ -265,8 +282,9 @@ namespace Eldoria.Units
         public Weapon WeaponFor(Soldier target)
         {
             // The primary weapon if it can be used right now; otherwise the first other weapon that can (e.g. a pistol in
-            // close range, or anything but a Deployed weapon after moving); otherwise none.
-            var primary = PrimaryWeapon;
+            // close range, or anything but a Deployed weapon after moving); otherwise none. A soldier who picks their weapon
+            // (e.g. a tank: 100mm Cannon or Machine Gun) treats the picked one as their primary weapon.
+            var primary = SelectedWeapon;
             // In close range, a Melee weapon is used rather than a pistol (e.g. the Drakkin Exemplar's Ceremonial Blade
             // rather than its Raptor Pistol).
             // Otherwise a pistol: other weapons take −50% accuracy there.

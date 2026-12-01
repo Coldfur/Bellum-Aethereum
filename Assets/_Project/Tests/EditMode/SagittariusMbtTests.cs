@@ -40,9 +40,11 @@ namespace Eldoria.Tests
             Assert.That((t.health, t.armorLevel, t.accuracy, t.movementRange), Is.EqualTo((20, 4, 75, 30f)));
             Assert.That(t.keywords.Select(k => k.displayName), Is.EqualTo(new[] { "Mechanical", "Tank", "Unstable", "Large" }));
             Assert.That(t.HasKeyword("Biological"), Is.False, "a machine");
-            Assert.That(t.abilities.Select(a => a.displayName), Is.EqualTo(new[] { "Frag Grenade" }));
-            Assert.That(t.abilities.Single().usesPerBattle, Is.EqualTo(0), "no once-per-battle limit");
-            var cannon = t.weapons.Single();
+            Assert.That(t.abilities.Select(a => a.displayName), Is.EqualTo(new[] { "Frag Grenade", "Stabilizers" }));
+            Assert.That(t.abilities.First().usesPerBattle, Is.EqualTo(0), "no once-per-battle limit");
+            Assert.That(t.weapons.Select(w => w.displayName), Is.EqualTo(new[] { "100mm Cannon", "Machine Gun" }));
+            Assert.That(t.playerPicksWeapon, Is.True, "the player picks Cannon or Machine Gun");
+            var cannon = t.weapons.First();
             Assert.That(t.PrimaryWeapon, Is.SameAs(cannon));
             Assert.That(cannon.displayName, Is.EqualTo("100mm Cannon"));
             Assert.That((cannon.baseDamage, cannon.shots, cannon.PenetrationValue, cannon.range), Is.EqualTo((10, 1, (int?)4, 50f)));
@@ -50,7 +52,7 @@ namespace Eldoria.Tests
             Assert.That((t.radius, t.height), Is.EqualTo((1.8f, 2.3f)), "a wide hull");
             Assert.That(t.prefab, Is.Not.Null, "the old Medium Tank model");
             Assert.That(UnitInfo.SoldierLines(Mbt).Single(),
-                Is.EqualTo("Sagittarius MBT \u2014 Health 20 \u00b7 Armor 4 \u00b7 Accuracy 75% \u00b7 Move 30 m (can't sprint) \u00b7 100mm Cannon"));
+                Is.EqualTo("Sagittarius MBT \u2014 Health 20 \u00b7 Armor 4 \u00b7 Accuracy 75% \u00b7 Move 30 m (can't sprint) \u00b7 100mm Cannon, Machine Gun"));
         }
 
         [Test]

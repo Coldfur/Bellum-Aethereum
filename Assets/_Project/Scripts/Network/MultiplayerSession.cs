@@ -21,7 +21,7 @@ namespace Eldoria.Network
     public class MultiplayerSession : MonoBehaviour
     {
         /// <summary>Bumped when the messages change: both games must match.</summary>
-        public const int ProtocolVersion = 4;   // 2: the deployment phase; 3: turn order roll-off, Quick Connect turn timer; 4: deployment facing
+        public const int ProtocolVersion = 5;   // 2: the deployment phase; 3: turn order roll-off, Quick Connect turn timer; 4: deployment facing; 5: picked weapons
 
         /// <summary>The turn timer, in minutes, for a battle where either player came in through Quick Connect.</summary>
         public const float QuickMatchTurnMinutes = 10f;

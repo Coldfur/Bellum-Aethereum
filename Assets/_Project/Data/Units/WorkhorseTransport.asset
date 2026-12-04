@@ -19,13 +19,13 @@ MonoBehaviour:
     the battlefield. Embark takes a friendly unit within 2.5 m aboard, safe from
     fire; Disembark puts it out at once to make its move. It drives 40 m (it can''t
     sprint, being Mechanical), and with 10 health and Armor Level 3 it shrugs off
-    rifles and pistols. A roof-mounted Machine Gun (5 shots, 5 damage, penetration
+    rifles and pistols. A roof-mounted Machine Gun (10 shots, 5 damage, penetration
     1, 20 m) can fire on the move thanks to its Stabilizers. A unit aboard is lost
     if it''s destroyed. A Transport: you can field more than one.'
   leader: {fileID: 11400000, guid: b19b1ea0b1e4dfe4e876aeca444de0c9, type: 2}
   members: []
   equipmentSwapsForWholeUnit: 0
-  supplyCost: 150
+  supplyCost: 190
   supplyCostAdjustment: 0
   onlyWithCommanders: []
   deploymentSpacing: 2

@@ -16,14 +16,14 @@ MonoBehaviour:
   role: 2
   description: 'The ISF''s walking war machine: a humanoid mech twice a soldier''s
     height, with 15 health and Armor Level 3 that rifles, pistols and grenades can''t
-    dent. Its Stabilizers let its Machine Gun (5 shots) fire even after moving, and
-    when an enemy is within 2 m it can strike with its Iron Claw instead (Damage
+    dent. Its Stabilizers let its Machine Gun (10 shots) fire even after moving,
+    and when an enemy is within 2 m it can strike with its Iron Claw instead (Damage
     10, +25% accuracy). Mechanical: it moves 15 m but can''t sprint. Rockets and
     tank cannons are its bane. Heavy Support, so you can field more than one.'
   leader: {fileID: 11400000, guid: 8f9b4502164796b48b296336e360e852, type: 2}
   members: []
   equipmentSwapsForWholeUnit: 0
-  supplyCost: 145
+  supplyCost: 185
   supplyCostAdjustment: 0
   onlyWithCommanders: []
   deploymentSpacing: 2

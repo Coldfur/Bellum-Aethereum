@@ -27,7 +27,6 @@ MonoBehaviour:
   weapons:
   - {fileID: 11400000, guid: 91a661bd5ba10cb459f504ddde841782, type: 2}
   primaryWeapon: {fileID: 11400000, guid: 91a661bd5ba10cb459f504ddde841782, type: 2}
-  playerPicksWeapon: 0
   radius: 0.35
   height: 1.8
   equipment: []

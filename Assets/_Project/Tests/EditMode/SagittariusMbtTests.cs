@@ -43,7 +43,6 @@ namespace Eldoria.Tests
             Assert.That(t.abilities.Select(a => a.displayName), Is.EqualTo(new[] { "Frag Grenade", "Stabilizers" }));
             Assert.That(t.abilities.First().usesPerBattle, Is.EqualTo(0), "no once-per-battle limit");
             Assert.That(t.weapons.Select(w => w.displayName), Is.EqualTo(new[] { "100mm Cannon", "Machine Gun" }));
-            Assert.That(t.playerPicksWeapon, Is.True, "the player picks Cannon or Machine Gun");
             var cannon = t.weapons.First();
             Assert.That(t.PrimaryWeapon, Is.SameAs(cannon));
             Assert.That(cannon.displayName, Is.EqualTo("100mm Cannon"));

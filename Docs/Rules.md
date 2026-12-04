@@ -179,8 +179,8 @@ Units are listed **by faction**, and within each faction **in the army builder's
 | Marshal Command Tank | 20 | 4 | 75% | 30 m (can't sprint) | Mechanical, Tank, Unstable, Officer, Large | 100mm Cannon, Machine Gun (you pick) | Frag Grenade (every turn, 50 m), Stabilizers (passive) |
 
 - **100mm Cannon:** Damage 10, Shots 1, Penetration 4, Range 50 m; Manual Load.
-- **Machine Gun:** Damage 5, Shots 5, Penetration 1, Range 20 m; Deployed, but its **Stabilizers** (passive) nullify Deployed, so it fires after moving.
-- **Picking the weapon:** each volley it fires **either** the 100mm Cannon **or** the Machine Gun. It fires the Cannon until you switch: press **V** (gamepad: click the left stick) or the HUD's weapon button before shooting. The pick stays until you change it; the range ring and the targets it can reach follow it. If the picked weapon can't fire (the Cannon already fired this turn), it fires the other. The AI picks whichever it expects to do more damage to its target.
+- **Machine Gun:** Damage 5, Shots 10, Penetration 1, Range 20 m; Deployed, but its **Stabilizers** (passive) nullify Deployed, so it fires after moving.
+- **Picking the weapon:** like every unit, it picks one weapon per volley (see *Picking a weapon*): the **100mm Cannon** (**1**) or the **Machine Gun** (**2**). The Cannon can't be picked again once it has fired that turn.
 - Like the Sagittarius: **Mechanical** (can't sprint, never in close range), **Unstable** (a 10% chance to explode when destroyed), **Large** (shelters friendly Biological soldiers within 5 m), radius 1.8 m, and a **Frag Grenade thrown up to 50 m** every turn.
 - The ISF's third Commander: an ISF army takes one of the Field Commander, Master Sergeant Jakoby or the Marshal Command Tank.
 
@@ -219,14 +219,14 @@ Units are listed **by faction**, and within each faction **in the army builder's
 | ISF Rifleman (×3) | 5 | 2 | 75% | 10 m | Assault Rifle (primary), Pistol |
 | ISF Heavy Weapons | 5 | 2 | 75% | 10 m | Machine Gun, *or* Rocket Launcher, *or* Flamethrower |
 
-- **Machine Gun:** Damage 5, Shots 5, Penetration 1, Range 20 m, **Deployed** (can't fire after moving that turn).
+- **Machine Gun:** Damage 5, Shots 10, Penetration 1, Range 20 m, **Deployed** (can't fire after moving that turn).
 - **Weapon options:** in the army builder (**Customize**), the ISF Heavy Weapons can swap the Machine Gun for either:
   - a **Rocket Launcher**: Damage 5, Shots 1, Penetration 5, Range 50 m, **Manual Load** (fires once a turn);
   - a **Flamethrower**: Damage 10, Shots 3, no penetration value (always full damage), Range 10 m, **Incendiary** (only harms Biological targets) and **Unstable** (when its carrier dies: 10% chance to explode, 5 damage to every soldier within 5 m).
 
   The chosen weapon replaces the Machine Gun as the soldier's primary weapon. Each Heavy Weapons Team in an army has its own choice.
+- **Picking a weapon** (see *Picking a weapon*): each volley the team fires **one** of its weapons, and **only the soldiers carrying it fire**. **Machine Gun** (or the Rocket Launcher or Flamethrower that replaced it): only the ISF Heavy Weapons fires. **Assault Rifle:** the three Riflemen. **Pistol:** the Sergeant and the Riflemen. So the heavy weapon and the rifles no longer fire together.
 - **Assault Rifle:** Damage 4, Shots 1, Penetration 1, Range 20 m.
-- **Supply Cost 105:** the formula gives 55, plus a **+50 surcharge** set on this unit.
 - Heavy Support, so an army can take more than one.
 
 #### Mortar Team
@@ -241,6 +241,7 @@ Units are listed **by faction**, and within each faction **in the army builder's
 - **Mortar Launcher:** Damage 5, Shots 1, Penetration 3, +0% accuracy, Range 50 m; **Deployed** (can't fire after moving that turn), **Manual Load** (fires once a turn), **Explosive**. It fires at one soldier, like a rifle (no blast).
 - After the Specialist moves, the mortar can't fire, so they shoot with the **Assault Rifle** instead.
 - The ISF Rifleman has the ISF Rifle Squad's Rifleman's stats, but the team's Frag Grenade, which the team calls the **Anti-infantry Mortar**, can be fired **up to 50 m** (the Rifle Squad's Frag Grenade: 10 m); otherwise the same grenade (2.5 m blast, 5 damage, penetration 0). It can be swapped for a Medkit or a Repair Kit in the same way.
+- **Supply Cost 105:** the formula gives 55, plus a **+50 surcharge** set on this unit.
 - Heavy Support, so an army can take more than one.
 
 #### Olympian Mech
@@ -251,7 +252,7 @@ Units are listed **by faction**, and within each faction **in the army builder's
 |---|---|---|---|---|---|---|---|
 | Olympian Mech | 15 | 3 | 75% | 15 m (can't sprint) | Solo, Mechanical | Machine Gun (primary), Iron Claw | Iron Claw, Stabilizers |
 
-- **Machine Gun:** Damage 5, Shots 5, Penetration 1, Range 20 m, Deployed, but **Stabilizers** (passive) nullify Deployed, so it can fire after moving.
+- **Machine Gun:** Damage 5, Shots 10, Penetration 1, Range 20 m, Deployed, but **Stabilizers** (passive) nullify Deployed, so it can fire after moving.
 - **Iron Claw** (active): an aimed strike at one enemy within 2 m: Damage 10, Penetration 0, +25% accuracy (Melee, so it works in close range). Using it is the unit's action.
 - **Wide body:** it stands on a circle of 0.7 m radius.
 - Heavy Support, so an army can take more than one.
@@ -265,9 +266,9 @@ Units are listed **by faction**, and within each faction **in the army builder's
 | Sagittarius MBT | 20 | 4 | 75% | 30 m (can't sprint) | Mechanical, Tank, Unstable, Large | 100mm Cannon, Machine Gun (you pick) | Frag Grenade (every turn, 50 m), Stabilizers (passive) |
 
 - **100mm Cannon:** Damage 10, Shots 1, Penetration 4, Range 50 m, **Manual Load** (fires once a turn).
-- **Machine Gun:** Damage 5, Shots 5, Penetration 1, Range 20 m; Deployed, but its **Stabilizers** (passive) nullify Deployed, so it fires after moving.
-- **Picking the weapon:** each volley it fires **either** the 100mm Cannon **or** the Machine Gun. It fires the Cannon until you switch: press **V** (gamepad: click the left stick) or the HUD's weapon button before shooting. The pick stays until you change it; the range ring and the targets it can reach follow it. If the picked weapon can't fire (the Cannon already fired this turn), it fires the other. The AI picks whichever it expects to do more damage to its target.
-- **Supply Cost 220** (was 170 before the Machine Gun and Stabilizers; the formula counts both). The Marshal Command Tank: the same.
+- **Machine Gun:** Damage 5, Shots 10, Penetration 1, Range 20 m; Deployed, but its **Stabilizers** (passive) nullify Deployed, so it fires after moving.
+- **Picking the weapon:** like every unit, it picks one weapon per volley (see *Picking a weapon*): the **100mm Cannon** (**1**) or the **Machine Gun** (**2**). The Cannon can't be picked again once it has fired that turn.
+- **Supply Cost 260** (170 before the Machine Gun and Stabilizers, 220 while the Machine Gun fired 5 shots; the formula counts both). The Marshal Command Tank: the same.
 - **Mechanical:** can't sprint and is never in close range. **Unstable:** when destroyed, a 10% chance to explode (5 damage to every soldier within 5 m).
 - **Frag Grenade:** the Rifle Squad's grenade (2.5 m blast, 5 damage, penetration 0), but thrown **up to 50 m** (the Rifle Squad's: 10 m); once a turn, no limit per battle.
 - **Large:** friendly Biological soldiers within 5 m of it can shelter behind it (half-cover; see Keywords).
@@ -349,7 +350,7 @@ Units are listed **by faction**, and within each faction **in the army builder's
 | Workhorse Transport | 10 | 3 | 75% | 40 m (can't sprint) | Transport, Mechanical | Machine Gun | Embark, Disembark (from Transport), Stabilizers (passive) |
 
 - **Transport:** carries **one unit of Biological soldiers**, however many (see Transports): **Embark** takes a friendly unit within 2.5 m of the truck aboard; **Disembark** puts it out at once to make its move. A unit aboard is lost if the truck is destroyed.
-- **Machine Gun:** Damage 5, Shots 5, Penetration 1, Range 20 m; Deployed, but **Stabilizers** nullify Deployed, so it fires after moving.
+- **Machine Gun:** Damage 5, Shots 10, Penetration 1, Range 20 m; Deployed, but **Stabilizers** nullify Deployed, so it fires after moving.
 - **Mechanical:** can't sprint and is never in close range. Radius 1.6 m.
 
 ### Imperial Army of The Draconis Imperialis
@@ -1165,7 +1166,7 @@ Under normal circumstances, shooting follows this order:
 
 1. The player **selects a unit** (click one of your units, or Tab). Each unit acts once per turn; you can switch units before the current one starts moving, or after it has finished.
 2. The player **may move** the unit.
-3. The player **declares** the unit will shoot.
+3. The player **picks a weapon** for the volley (see *Picking a weapon*): only the unit's soldiers carrying it will shoot.
 4. The player **selects an enemy unit**.
 5. **Line of sight:** the attacking unit must be able to see the defending unit (at least one attacking soldier can see at least one defending soldier). Any **objects in the lines of sight** are noted.
    **No wasted volleys:** if none of the unit's soldiers could hurt any soldier of the enemy unit (e.g. damage reduction would soak every shot; armor alone can't, since a blocked attack still does at least 1), the order is refused with a message (*"…'s armor would stop every shot … can make"*) and the unit's action isn't spent. The AI doesn't pick such targets either.
@@ -1175,7 +1176,7 @@ Under normal circumstances, shooting follows this order:
 - **Spreading fire** (step 6) counts only the soldiers aiming in the current round.
 - A soldier killed during the volley (e.g. by an explosion) doesn't take any more shots.
 - "When targeted" triggers still fire **only once per volley**, however many shots pick the soldier.
-- Every weapon has **Shots 1**, except the **Flamethrower (3)** and the **Machine Gun (5)**.
+- Every weapon has **Shots 1**, except the **Flamethrower (3)** and the **Machine Gun (10)**.
 6. **Targets:** the attacking soldiers pick one at a time, and **spread their fire**: each picks a valid target (one they can target) that **no other soldier of their unit is aiming at yet**. If every valid target is already taken, they pick one that **only 1** soldier is aiming at; if there's none, one with **2**, and so on. Among equally-aimed-at targets they pick the **closest**. So several soldiers only share a target once every valid target has someone on it. If the target has keywords **triggered by being targeted**, shooting pauses, the trigger is resolved, and shooting resumes (so its effects apply to that attack).
 7. **Prevented?** If keywords prevent the attack (e.g. a **Toxic** weapon against a target without **Biological**), or **the attack would do no damage at all** (e.g. damage reduction soaking it; armor alone never stops an attack completely: see Penetration vs armor), the soldier **goes back to step 6** with the next soldier in that order, and repeats steps 6–7 through **every enemy soldier** it can shoot until it finds a valid target. If there is none, it **doesn't shoot this turn**. The target picked at the end of step 7 is final.
 8. **Damage** is calculated: Base Damage − keyword penalties (not below 0) + keyword bonuses.
@@ -1193,8 +1194,14 @@ Details:
 - **Keyword triggers** (on keyword assets): *when Targeted / when Damaged / when Killed → Self / Attacker gains / loses keyword X* (optionally until the next turn), or *→ explode* (an area attack centred on the soldier). A trigger can have a **chance** (e.g. 10%), rolled each time. The keywords checked are the soldier's own **and those of the weapons they carry**. Coded abilities can hook the same moments.
 - **On death:** whenever a soldier is killed — by shooting, a grenade, an explosion or anything else — their "on death" triggers are checked at once. Anyone killed by them (e.g. by an explosion) is removed afterwards, and their own on-death triggers are checked too (chain reactions).
 - **Shooting is the unit's action** and ends its turn. A unit may shoot without moving (its leader then counts as holding position).
-- **Primary weapon:** every soldier template designates one weapon as its **primary weapon**, used to shoot under normal conditions (e.g. a trooper's Assault Rifle). Circumstances can make a soldier use an alternative weapon: so far, **close range** (a Melee weapon, else a Pistol, if it carries one: other weapons take −50% accuracy there).
-- **Picked weapon:** a few soldiers let the player pick which weapon they fire each volley (so far the Sagittarius MBT and the Marshal Command Tank: 100mm Cannon or Machine Gun; `SoldierTemplate.playerPicksWeapon`). The picked weapon counts as their primary weapon until changed (**V**, the left stick click, or the HUD's button). In multiplayer the pick is sent with the shot.
+- **Picking a weapon:** there's no single Shoot button. The HUD shows **one button per weapon the unit's soldiers carry** (each weapon once, the leader's first), with its damage, shots, penetration, range and how many of the unit fire it, e.g. *"2. Assault Rifle (4 dmg x1, pen 1, 20 m; 3 of 5 fire)"*. A unit with one weapon has one button, named for it.
+  - Pick one (click it, press its number **1–9**, or **F** / gamepad **X** for the first one that can fire; F again moves on to the next, and after the last stops aiming), then click an enemy soldier.
+  - **Only the soldiers carrying the picked weapon fire**, with that weapon. Everyone else in the unit holds fire.
+  - A weapon is greyed out, with the reason, when none of its carriers can fire it now (**Deployed** after moving, **Manual Load** already fired this turn) or it has nothing to shoot at.
+  - **Close range** doesn't switch weapons: a picked weapon that isn't a **Pistol** or **Melee** weapon takes the **−50%** accuracy penalty there.
+  - The range ring shows the picked weapon's range. Weapons used through abilities (a Rocket Launcher ability, grenades, the Anti-infantry Mortar) aren't in the list: they keep their ability buttons.
+  - The **AI** picks the same way: for its target, the weapon it expects to do the most damage. In multiplayer the pick is sent with the shot.
+- **Primary weapon:** every soldier template designates one weapon as its **primary weapon**: the weapon listed first among the unit's weapons when it's the leader's, and the one the AI assumes a soldier fires when weighing where to move.
 - **The dead:** a soldier killed during a round of shooting (one attacking unit's volley) stays on the battlefield **until that round of shooting ends** — so soldiers of that unit who already picked them still shoot at them (step 12). When the round ends, the dead are **removed from their unit and the battlefield**: a **second attacking unit can't target them**, even in the same turn. A soldier killed outside shooting is removed at once.
 - **"When targeted"** means *when targeted*: a soldier's "when targeted" triggers fire when they are picked in step 6, **even if no attack follows** (e.g. step 7 sends the shooter on to another target). They fire **only once per volley** — one attacking unit's sequence of shooting — however many soldiers from that unit pick them. A **different attacking unit's volley** in the same turn can trigger them again.
 

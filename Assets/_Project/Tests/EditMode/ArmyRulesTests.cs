@@ -212,7 +212,7 @@ namespace Eldoria.Tests
                 "3\u00d7 ISF Rifleman \u2014 Health 5 \u00b7 Armor 2 \u00b7 Accuracy 75% \u00b7 Move 10 m (sprint 20 m) \u00b7 Assault Rifle, Pistol",
                 "ISF Heavy Weapons \u2014 Health 5 \u00b7 Armor 2 \u00b7 Accuracy 75% \u00b7 Move 10 m (sprint 20 m) \u00b7 Machine Gun",
             }));
-            Assert.That(UnitInfo.WeaponLines(team).Last(), Is.EqualTo("Machine Gun \u2014 Damage 5 \u00b7 Shots 5 \u00b7 Penetration 1 \u00b7 Range 20 m \u00b7 Deployed"));
+            Assert.That(UnitInfo.WeaponLines(team).Last(), Is.EqualTo("Machine Gun \u2014 Damage 5 \u00b7 Shots 10 \u00b7 Penetration 1 \u00b7 Range 20 m \u00b7 Deployed"));
             foreach (var s in team.Roster().Distinct())
             {
                 Assert.That(s.HasKeyword("Biological"), Is.True, s.displayName);
@@ -399,7 +399,8 @@ namespace Eldoria.Tests
         [Test]
         public void InfantryAndHeavySupportCanBeTakenMoreThanOnce()
         {
-            Assert.That(ArmyRules.IsValid(List(Commander, Infantry, Infantry, Infantry, MG, MG)), Is.True);
+            // Duplicates are fine (the Supply Cap is tested on its own: four 10-shot Machine Guns make this team dear).
+            Assert.That(ArmyRules.Problems(List(Commander, Infantry, Infantry, Infantry, MG, MG)).Where(p => !p.Contains("Supply Cap")), Is.Empty);
         }
 
         [Test]
@@ -477,7 +478,7 @@ namespace Eldoria.Tests
             }));
             Assert.That(UnitInfo.WeaponLines(Sniper).Single(), Is.EqualTo("Sniper Rifle — Damage 10 · Shots 1 · Penetration 1 · +50% accuracy · Range 50 m"));
             Assert.That(UnitInfo.WeaponLines(MG).Select(l => l.Split(' ')[0]), Is.EqualTo(new[] { "Pistol", "Machine" }));
-            Assert.That(UnitInfo.WeaponLines(MG).Last(), Is.EqualTo("Machine Gun — Damage 5 · Shots 5 · Penetration 1 · Range 20 m · Deployed"));
+            Assert.That(UnitInfo.WeaponLines(MG).Last(), Is.EqualTo("Machine Gun — Damage 5 · Shots 10 · Penetration 1 · Range 20 m · Deployed"));
         }
 
         [Test]

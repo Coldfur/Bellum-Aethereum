@@ -76,36 +76,40 @@ namespace Eldoria.AI
             && x.ability.grantsKeyword != null && x.ability.attackWeapon == null && x.ability.affects == AuraAffects.Enemies);
 
         /// <summary>
+        /// The weapon the unit should pick to shoot at <paramref name="defenders"/>: of the weapons it carries, the one whose
+        /// volley (only its carriers fire) is expected to do the most damage. Null if none would do any. Leaves the unit's
+        /// pick as it was.
+        /// </summary>
+        public static WeaponTemplate BestWeapon(Unit attackers, Unit defenders, out float expected)
+        {
+            expected = 0f;
+            if (attackers == null || defenders == null || attackers.IsDestroyed || defenders.IsDestroyed) return null;
+            var before = attackers.PickedWeapon;
+            WeaponTemplate best = null;
+            try
+            {
+                foreach (var w in attackers.CarriedWeapons)
+                {
+                    attackers.PickedWeapon = w;
+                    float dmg = ExpectedVolley(attackers, defenders);
+                    if (dmg > expected + 0.001f) { expected = dmg; best = w; }
+                }
+            }
+            finally { attackers.PickedWeapon = before; }
+            return best;
+        }
+
+        /// <summary>
         /// Roughly how much damage the unit's volley would do to the enemy unit from where everyone stands now: for each of
         /// its soldiers (up to 6, scaled up for the rest), the best of up to 3 of the enemy's soldiers it could shoot (the
         /// closest): hit chance × damage after armor (no more than the target's health) × shots. 0 if it can't shoot them.
         /// </summary>
-        /// <summary>
-        /// For soldiers who pick their weapon (e.g. a tank: 100mm Cannon or Machine Gun): picks, for each, the weapon whose
-        /// volley at <paramref name="defenders"/> is expected to do the most damage, and returns that volley's expected damage.
-        /// </summary>
-        public static float PickWeapons(Unit attackers, Unit defenders)
-        {
-            if (attackers == null || defenders == null || attackers.IsDestroyed || defenders.IsDestroyed) return 0f;
-            foreach (var s in attackers.LivingSoldiers.Where(s => s.PicksWeapon).ToList())
-            {
-                Weapon best = s.SelectedWeapon;
-                float bestDamage = -1f;
-                foreach (var w in s.Weapons.ToList())
-                {
-                    s.ChooseWeapon(w);
-                    float dmg = ExpectedVolley(attackers, defenders);
-                    if (dmg > bestDamage + 0.001f) { bestDamage = dmg; best = w; }
-                }
-                s.ChooseWeapon(best);
-            }
-            return ExpectedVolley(attackers, defenders);
-        }
-
         public static float ExpectedVolley(Unit attackers, Unit defenders)
         {
             if (attackers == null || defenders == null || attackers.IsDestroyed || defenders.IsDestroyed) return 0f;
-            var shooters = attackers.LivingSoldiers.ToList();
+            // Only soldiers who would fire (with a pick, its carriers) count.
+            var shooters = attackers.LivingSoldiers.Where(x => x.WeaponFor(null) != null).ToList();
+            if (shooters.Count == 0) return 0f;
             var sample = shooters.Take(6).ToList();
             var anchor = attackers.Leader != null ? attackers.Leader.Position : sample[0].Position;
             var targets = defenders.LivingSoldiers.OrderBy(t => Measure.Horizontal(t.Position, anchor)).Take(3).ToList();
@@ -639,7 +643,7 @@ namespace Eldoria.AI
             foreach (var enemy in Object.FindObjectsByType<Unit>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
             {
                 if (enemy.Side == unit.Side || enemy.IsDestroyed) continue;
-                float dmg = PickWeapons(unit, enemy);
+                BestWeapon(unit, enemy, out float dmg);
                 if (dmg <= 0f) continue;
                 float left = Mathf.Max(1f, enemy.LivingSoldiers.Sum(s => s.Health));
                 float score = dmg + 6f * Mathf.Min(1f, dmg / left) + (enemy.Template != null ? enemy.Template.supplyCost / 100f : 0f);

@@ -68,7 +68,19 @@ namespace Eldoria.Gameplay
         private Rect hudRect = new Rect(10, 10, 420, 520);
 
         // Shooting (steps 3-4: declare shooting, pick an enemy unit; the rest is UnitShooting).
-        private bool shootMode;
+        private bool shootModeOn;
+        /// <summary>The unit whose weapon pick this controller set (cleared when it stops aiming).</summary>
+        private Unit pickedFor;
+        /// <summary>Aiming a volley with the picked weapon. Leaving it clears the pick.</summary>
+        private bool shootMode
+        {
+            get => shootModeOn;
+            set
+            {
+                shootModeOn = value;
+                if (!value) ClearPick();
+            }
+        }
         private bool actionTaken;
         private ShootingResult lastShooting;
         private readonly List<RangeRing> targetRings = new List<RangeRing>();
@@ -801,7 +813,12 @@ namespace Eldoria.Gameplay
                 if (cancel && activation != null && activation.Phase == MovePhase.MoveFollowers) selected = null;
                 if (kb != null && kb.kKey.wasPressedThisFrame) DebugKillLeader();
                 if (GameInput.ShootMode) ToggleShootMode();
-                if (GameInput.SwitchWeapon) SwitchWeapon();
+                int weaponKey = GameInput.WeaponKey;
+                if (weaponKey >= 0 && squad != null)
+                {
+                    var carried = squad.CarriedWeapons;
+                    if (weaponKey < carried.Count) PickWeapon(carried[weaponKey]);
+                }
                 if (GameInput.NextUnit && CanSwitchUnit) SelectNextUnit();
                 if (cancel)
                 {
@@ -946,10 +963,14 @@ namespace Eldoria.Gameplay
             if (shootMode)
             {
                 foreach (var r in new[] { moveRing, sprintRing, followRing, cursorRing, pathLine }.Concat(cohesionRings)) r.Hide();
-                // The leader's weapon range (each soldier measures from where they stand).
-                var leaderWeapon = activation.Leader != null ? activation.Leader.WeaponFor(null) : null;
-                if (leaderWeapon != null && leaderWeapon.HasRangeLimit)
-                    abilityRing.ShowCircle(activation.Leader.Position, leaderWeapon.Range, WeaponRangeColor);
+                // The picked weapon's range, from the leader if they carry it, else its first carrier (each soldier measures
+                // from where they stand).
+                var ringSoldier = activation.Leader != null && activation.Leader.WeaponFor(null) != null ? activation.Leader
+                    : squad.LivingSoldiers.FirstOrDefault(x => x.WeaponFor(null) != null);
+                var ringWeapon = ringSoldier != null ? ringSoldier.WeaponFor(null) : null;
+                if (ringWeapon != null && ringWeapon.HasRangeLimit)
+                    abilityRing.ShowCircle(ringSoldier.Position, ringWeapon.Range, WeaponRangeColor);
+                else abilityRing.Hide();
                 return;
             }
 
@@ -1329,9 +1350,6 @@ namespace Eldoria.Gameplay
                     GUILayout.Label(HoverReadout(), wrap);
                     GUILayout.BeginHorizontal();
                     if (GUILayout.Button("Hold position (H)")) OrderHold();
-                    GUI.enabled = HasTargets;
-                    if (GUILayout.Button(HasTargets ? "Shoot without moving (F)" : "Shoot — no valid targets")) ToggleShootMode();
-                    GUI.enabled = true;
                     GUILayout.EndHorizontal();
                     GUILayout.BeginHorizontal();
                     if (GUILayout.Button("Deselect (Esc)")) CancelSelection();
@@ -1358,25 +1376,13 @@ namespace Eldoria.Gameplay
                 case MovePhase.Complete:
                     GUILayout.Label(actionTaken ? "Unit has taken its action; its turn is over." : "Unit has finished moving. It may shoot OR use one ability.", wrap);
                     GUILayout.BeginHorizontal();
-                    if (!actionTaken)
-                    {
-                        GUI.enabled = HasTargets;
-                        if (GUILayout.Button(HasTargets ? "Shoot (F)" : "Shoot — no valid targets")) ToggleShootMode();
-                        GUI.enabled = true;
-                    }
                     if (GUILayout.Button("End turn (N)")) RequestEndTurn();
                     if (!IsMultiplayer && GUILayout.Button("Kill leader (K, debug)")) DebugKillLeader();
                     GUILayout.EndHorizontal();
                     break;
             }
 
-            if (!actionTaken && squad != null)
-                foreach (var picker in squad.LivingSoldiers.Where(s => s.PicksWeapon))
-                {
-                    var w = picker.SelectedWeapon;
-                    if (GUILayout.Button($"{picker.name}: firing {w.Name} ({w.BaseDamage} dmg, {w.Shots} shot{(w.Shots == 1 ? "" : "s")}, pen {w.Penetration}, {w.Range:0} m) - switch (V)"))
-                        SwitchWeapon(picker);
-                }
+            if (!actionTaken && squad != null && activation.Phase != MovePhase.MoveFollowers) DrawWeaponButtons(wrap);
 
             if (CanUseAbilities)
             {
@@ -1398,6 +1404,8 @@ namespace Eldoria.Gameplay
                           (abilityMode.unlimitedRange ? (abilityMode.needsLineOfSight ? $" {abilityUser.name} can see" : "") : " within the green ring")) +
                     ". Esc to cancel.", title);
 
+            if (shootMode && squad != null && squad.PickedWeapon != null)
+                GUILayout.Label($"FIRING: {squad.WeaponName(squad.PickedWeapon)} ({FiringCount(squad.PickedWeapon)} of {squad.LivingSoldiers.Count()} soldiers). F: next weapon.", title);
             if (shootMode)
                 GUILayout.Label(AllSniperPrecision(squad)
                     ? "SHOOTING: click the enemy soldier to shoot. Esc to cancel."
@@ -1588,50 +1596,166 @@ namespace Eldoria.Gameplay
             transport.Embark(squad);
         }
 
+        /// <summary>
+        /// F (X): aim with the first of the unit's weapons that can fire at something; while aiming, the next one (after the
+        /// last, stop aiming).
+        /// </summary>
         private void ToggleShootMode()
         {
             abilityMode = null;
-            if (shootMode) { shootMode = false; return; }
-            if (activation == null) return;
-            if (actionTaken) { Flash("This unit has already taken its action this turn."); return; }
-            if (activation.Phase == MovePhase.MoveFollowers) { Flash("Finish the move before shooting."); return; }
-            if (!HasTargets)
+            if (activation == null || squad == null) { shootMode = false; return; }
+            var usable = squad.CarriedWeapons.Where(w => WhyCantFire(w) == null).ToList();
+            if (shootMode)
             {
-                Flash($"{squad.DisplayName} has no valid targets: it can use an ability, or do nothing.");
-                CombatAudio.PlayError();
+                int i = usable.IndexOf(squad.PickedWeapon);
+                if (i >= 0 && i + 1 < usable.Count) PickWeapon(usable[i + 1]);
+                else shootMode = false;
                 return;
             }
-            shootMode = true;
+            if (usable.Count == 0)
+            {
+                if (actionTaken) Flash("This unit has already taken its action this turn.");
+                else if (activation.Phase == MovePhase.MoveFollowers) Flash("Finish the move before shooting.");
+                else { Flash($"{squad.DisplayName} has no valid targets: it can use an ability, or do nothing."); CombatAudio.PlayError(); }
+                return;
+            }
+            PickWeapon(usable[0]);
+        }
+
+        /// <summary>
+        /// Picks the weapon the active unit fires (a weapon button, a number key, or F): only soldiers carrying it fire, and
+        /// the player then clicks an enemy. Refused (with the reason) if it can't fire at anything right now.
+        /// </summary>
+        public bool PickWeapon(WeaponTemplate weapon)
+        {
+            abilityMode = null;
+            if (NotYourTurn || squad == null || activation == null || weapon == null) return false;
+            string why = WhyCantFire(weapon);
+            if (why != null)
+            {
+                Flash($"{squad.WeaponName(weapon)}: {why}.");
+                CombatAudio.PlayError();
+                return false;
+            }
+            SetPick(weapon);
+            shootModeOn = true;
+            return true;
+        }
+
+        private void SetPick(WeaponTemplate weapon)
+        {
+            if (pickedFor != null && pickedFor != squad) pickedFor.PickedWeapon = null;
+            squad.PickedWeapon = weapon;
+            pickedFor = squad;
+        }
+
+        private void ClearPick()
+        {
+            if (pickedFor != null) pickedFor.PickedWeapon = null;
+            pickedFor = null;
+        }
+
+        /// <summary>How many of the active unit's soldiers would fire this weapon right now.</summary>
+        private int FiringCount(WeaponTemplate weapon) => WithPick(weapon, () => squad.LivingSoldiers.Count(x => x.WeaponFor(null) != null));
+
+        /// <summary>Runs <paramref name="f"/> with the active unit's pick set to <paramref name="weapon"/>, then puts the pick back.</summary>
+        private T WithPick<T>(WeaponTemplate weapon, System.Func<T> f)
+        {
+            var before = squad.PickedWeapon;
+            squad.PickedWeapon = weapon;
+            try { return f(); }
+            finally { squad.PickedWeapon = before; }
+        }
+
+        private readonly Dictionary<WeaponTemplate, string> whyCantFireCache = new Dictionary<WeaponTemplate, string>();
+        private Unit whyCantFireUnit;
+        private float whyCantFireUntil;
+
+        /// <summary>
+        /// Why the active unit can't fire this weapon now (null: it can): already acted, still moving soldiers, no carrier
+        /// can use it (Deployed after moving, Manual Load already fired), or nothing to shoot at with it. Checked a few times
+        /// a second for the HUD.
+        /// </summary>
+        private string WhyCantFire(WeaponTemplate weapon)
+        {
+            if (squad == null || activation == null) return "no unit";
+            if (actionTaken) return "already acted this turn";
+            if (activation.Phase == MovePhase.MoveFollowers) return "finish the move first";
+            if (Time.unscaledTime >= whyCantFireUntil || whyCantFireUnit != squad)
+            {
+                whyCantFireCache.Clear();
+                whyCantFireUnit = squad;
+                whyCantFireUntil = Time.unscaledTime + 0.25f;
+            }
+            if (whyCantFireCache.TryGetValue(weapon, out string cached)) return cached;
+            string why = WithPick(weapon, () =>
+            {
+                var carriers = squad.CarriersOf(weapon);
+                if (carriers.Count == 0) return "nobody carries it";
+                if (carriers.All(x => x.WeaponFor(null) == null))
+                {
+                    var w = carriers[0].Weapons.First(x => x.Template == weapon);
+                    return WeaponUse.WhyCannotUse(carriers[0], w);
+                }
+                return UnitShooting.HasAnyTarget(squad) ? null : "no valid targets";
+            });
+            whyCantFireCache[weapon] = why;
+            return why;
+        }
+
+        /// <summary>One button per weapon the unit carries (1 - 9), with what it does and who fires it; greyed if it can't fire.</summary>
+        private void DrawWeaponButtons(GUIStyle wrap)
+        {
+            var carried = squad.CarriedWeapons;
+            if (carried.Count == 0) return;
+            int total = squad.LivingSoldiers.Count();
+            for (int i = 0; i < carried.Count; i++)
+            {
+                var weapon = carried[i];
+                var sample = squad.CarriersOf(weapon).SelectMany(x => x.Weapons).First(x => x.Template == weapon);
+                string pen = sample.PenetrationValue.HasValue ? $"pen {sample.PenetrationValue.Value}" : "no pen";
+                string range = sample.HasRangeLimit ? $"{sample.Range:0} m" : "any range";
+                string why = WhyCantFire(weapon);
+                int carriers = squad.CarriersOf(weapon).Count;
+                string who = carriers == total ? (total == 1 ? "" : "all fire") : $"{carriers} of {total} fire";
+                bool current = shootMode && squad.PickedWeapon == weapon;
+                string label = $"{(current ? "> " : "")}{(i < 9 ? $"{i + 1}. " : "")}{squad.WeaponName(weapon)} ({sample.BaseDamage} dmg x{sample.Shots}, {pen}, {range}" +
+                               (who.Length > 0 ? $"; {who}" : "") + ")" + (why != null ? $" - {why}" : "");
+                GUI.enabled = why == null;
+                if (GUILayout.Button(label)) PickWeapon(weapon);
+                GUI.enabled = true;
+            }
+        }
+
+        /// <summary>
+        /// For an order with no weapon picked (e.g. from a test or an old save): the weapon the most soldiers can fire at
+        /// the enemy (ties: the first carried).
+        /// </summary>
+        private WeaponTemplate DefaultWeapon(Unit enemy, Soldier chosenTarget)
+        {
+            WeaponTemplate best = null;
+            int most = 0;
+            foreach (var w in squad.CarriedWeapons)
+            {
+                int n = WithPick(w, () => UnitShooting.SoldiersAbleToShoot(squad, enemy, chosenTarget));
+                if (n > most) { most = n; best = w; }
+            }
+            return best ?? squad.CarriedWeapons.FirstOrDefault();
         }
 
         /// <summary>Every living soldier of the unit has Sniper Precision: it shoots at a soldier the player picks, never "a unit".</summary>
         private static bool AllSniperPrecision(Unit unit) =>
             unit != null && unit.LivingSoldiers.Any() && unit.LivingSoldiers.All(s => s.HasKeyword(UnitShooting.SniperPrecisionKeyword));
 
-        private bool hasTargetsCache;
-        private float hasTargetsUntil;
-
-        /// <summary>The active unit has at least one valid target anywhere (checked a few times a second for the HUD).</summary>
-        private bool HasTargets
-        {
-            get
-            {
-                if (squad == null) return false;
-                if (Time.unscaledTime >= hasTargetsUntil)
-                {
-                    hasTargetsCache = UnitShooting.HasAnyTarget(squad);
-                    hasTargetsUntil = Time.unscaledTime + 0.25f;
-                }
-                return hasTargetsCache;
-            }
-        }
-
         /// <summary>Steps 3–4 then the shooting sequence: this unit shoots at <paramref name="enemy"/>. Ends the unit's turn.</summary>
         /// <param name="chosenTarget">The enemy soldier clicked: soldiers with Sniper Precision target them.</param>
-        public ShootingResult OrderShoot(Unit enemy, Soldier chosenTarget = null)
+        /// <param name="weapon">The weapon to fire (only its carriers fire). Null: the one picked, or else the one the most soldiers can fire.</param>
+        public ShootingResult OrderShoot(Unit enemy, Soldier chosenTarget = null, WeaponTemplate weapon = null)
         {
             if (NotYourTurn || enemy == null || enemy == squad || actionTaken || activation == null || activation.Phase == MovePhase.MoveFollowers)
                 return null;
+            if (weapon != null) SetPick(weapon);
+            else if (squad.PickedWeapon == null) SetPick(DefaultWeapon(enemy, chosenTarget));
             // Soldiers still walking are put at their spots first, so both multiplayer games measure from the same places.
             StopAllWalking();
             // Nobody can target any of them (out of range or out of sight): refuse, so the action isn't wasted.
@@ -1646,6 +1770,8 @@ namespace Eldoria.Gameplay
                 return null;
             }
             bool sprinted = activation.LeaderMove == MoveKind.Sprint;
+            var fired = squad.PickedWeapon;
+            string firedName = fired != null ? squad.WeaponName(fired) : null;
             lastShooting = UnitShooting.Resolve(squad, enemy, sprinted, GameRandom.Shared, chosenTarget);
             actionTaken = true;
             actedThisTurn.Add(squad);
@@ -1656,69 +1782,19 @@ namespace Eldoria.Gameplay
             selected = null;
             ShowTracers(lastShooting);
             Flash(lastShooting.HasLineOfSight || lastShooting.ShotsTaken > 0
-                ? $"Shot at {enemy.DisplayName}: {lastShooting.Hits}/{lastShooting.ShotsTaken} hits, {lastShooting.Crits} crits, {lastShooting.TotalDamage} damage, {lastShooting.Kills} down."
+                ? $"Shot at {enemy.DisplayName}{(firedName != null ? $" with the {firedName}" : "")}: {lastShooting.Hits}/{lastShooting.ShotsTaken} hits, {lastShooting.Crits} crits, {lastShooting.TotalDamage} damage, {lastShooting.Kills} down."
                 : $"Can't see {enemy.DisplayName}.");
             if (applyingRemote)
                 recentLog.Insert(0, $"{squad.DisplayName} shoots at {enemy.DisplayName}: {lastShooting.Hits}/{lastShooting.ShotsTaken} hits, {lastShooting.TotalDamage} damage, {lastShooting.Kills} down.");
-            Broadcast(OrderKinds.Shoot, targetUnit: enemy, targetSoldier: chosenTarget);
+            Broadcast(OrderKinds.Shoot, targetUnit: enemy, targetSoldier: chosenTarget, weapon: fired);
             return lastShooting;
-        }
-
-        /// <summary>
-        /// Switches the weapon a soldier of the active unit fires (V, or the HUD's button): the next of their weapons. Only
-        /// soldiers who pick their weapon (e.g. the Sagittarius MBT: 100mm Cannon or Machine Gun); with no soldier given, every
-        /// such soldier of the active unit. Not after the unit has acted.
-        /// </summary>
-        public void SwitchWeapon(Soldier soldier = null)
-        {
-            if (NotYourTurn || squad == null || actionTaken) return;
-            var pickers = soldier != null ? new[] { soldier }.Where(s => s.Unit == squad && s.PicksWeapon).ToList()
-                : squad.LivingSoldiers.Where(s => s.PicksWeapon).ToList();
-            if (pickers.Count == 0) return;
-            foreach (var s in pickers)
-            {
-                var list = s.Weapons;
-                int i = 0;
-                for (int k = 0; k < list.Count; k++) if (list[k] == s.SelectedWeapon) i = k;
-                s.ChooseWeapon(list[(i + 1) % list.Count]);
-            }
-            hasTargetsUntil = 0f;   // the targets it can reach change with the weapon
-            Flash(string.Join(" ", pickers.Select(s => $"{s.name} will fire the {s.SelectedWeapon.Name}.")));
-        }
-
-        /// <summary>The weapon each soldier of the unit has picked, for a shoot order (index in their weapons; -1: their primary weapon).</summary>
-        private static List<int> WeaponChoices(Unit unit)
-        {
-            var list = new List<int>();
-            if (unit == null) return list;
-            foreach (var s in unit.Soldiers)
-            {
-                var chosen = s != null ? s.ChosenWeapon : null;
-                int index = -1;
-                if (chosen != null)
-                    for (int k = 0; k < s.Weapons.Count; k++) if (s.Weapons[k] == chosen) index = k;
-                list.Add(index);
-            }
-            return list;
-        }
-
-        /// <summary>The other player's weapon choices for their shot (see <see cref="WeaponChoices"/>).</summary>
-        private static void ApplyWeaponChoices(Unit unit, List<int> choices)
-        {
-            if (unit == null || choices == null) return;
-            for (int i = 0; i < unit.Soldiers.Count && i < choices.Count; i++)
-            {
-                var s = unit.Soldiers[i];
-                if (s == null) continue;
-                s.ChooseWeapon(choices[i] >= 0 && choices[i] < s.Weapons.Count ? s.Weapons[choices[i]] : null);
-            }
         }
 
         // ------------------------------------------------------------------ Multiplayer orders
 
         /// <summary>Sends an order this player just gave (with the state after it) to the other player's game.</summary>
         private void Broadcast(string kind, Unit unit = null, Soldier soldier = null, Unit targetUnit = null, Soldier targetSoldier = null,
-            string ability = null, Vector3? point = null)
+            string ability = null, Vector3? point = null, WeaponTemplate weapon = null)
         {
             if (!IsMultiplayer || applyingRemote) return;
             var order = new OrderMsg
@@ -1731,7 +1807,7 @@ namespace Eldoria.Gameplay
                 ability = ability ?? "",
             };
             if (point.HasValue) order.Point = point.Value;
-            if (kind == OrderKinds.Shoot) order.weapons = WeaponChoices(squad);
+            if (weapon != null) order.weapon = weapon.name;
             order.checksum = StateChecksum();
             session.SendOrder(order);
         }
@@ -1781,8 +1857,9 @@ namespace Eldoria.Gameplay
                     case OrderKinds.EndMove: ok = OrderEndMove(); break;
                     case OrderKinds.Reset: OrderReset(); break;
                     case OrderKinds.Shoot:
-                        ApplyWeaponChoices(squad, order.weapons);
-                        ok = OrderShoot(target, SoldierAt(target, order.targetSoldier)) != null;
+                        var weapon = squad != null && !string.IsNullOrEmpty(order.weapon)
+                            ? squad.CarriedWeapons.FirstOrDefault(w => w.name == order.weapon) : null;
+                        ok = OrderShoot(target, SoldierAt(target, order.targetSoldier), weapon) != null;
                         break;
                     case OrderKinds.Ability:
                         var user = SoldierAt(squad, order.soldier);

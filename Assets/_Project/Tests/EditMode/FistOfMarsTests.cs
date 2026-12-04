@@ -43,7 +43,6 @@ namespace Eldoria.Tests
             // the Marshal only).
             Assert.That(f.weapons, Is.EqualTo(mbt.weapons.Take(1)));
             Assert.That(f.abilities, Is.EqualTo(mbt.abilities.Take(1)), "the 50 m Frag Grenade every turn");
-            Assert.That(f.playerPicksWeapon, Is.False);
             Assert.That(mbt.keywords.Any(k => k.displayName == "Unique"), Is.False);
         }
 

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Eldoria::Eldoria.Units.WeaponTemplate
   displayName: Machine Gun
   baseDamage: 5
-  shots: 5
+  shots: 10
   hasPenetration: 1
   penetration: 1
   range: 20

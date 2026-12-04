@@ -86,13 +86,13 @@ namespace Eldoria.Tests
         [Test]
         public void TheSagittariusMbt()
         {
-            // 100mm Cannon: 10 × 75% × 1.4 (Penetration 4) = 10.5; Machine Gun: 5 × 5 shots × 75% × 0.7 (Penetration 1) = 13.125;
+            // 100mm Cannon: 10 × 75% × 1.4 (Penetration 4) = 10.5; Machine Gun: 5 × 10 shots × 75% × 0.7 (Penetration 1) = 26.25;
             // 20 health × 2 (Armor 4) = 40; Frag Grenade (active); Stabilizers (passive); tax 100.
-            // 70.875 + 20 + 20 + 10 + 100 = 220.875 → 220.
+            // 110.25 + 20 + 20 + 10 + 100 = 260.25 → 260.
             var p = Parts("Sagittarius MBT");
-            Assert.That(p.Firepower, Is.EqualTo(23.625).Within(1e-6));
+            Assert.That(p.Firepower, Is.EqualTo(36.75).Within(1e-6));
             Assert.That(p.Durability, Is.EqualTo(40).Within(1e-6));
-            Assert.That((p.ActiveAbilities, p.PassiveAbilities, p.ArmorTax, p.Total), Is.EqualTo((1, 1, 100, 220)));
+            Assert.That((p.ActiveAbilities, p.PassiveAbilities, p.ArmorTax, p.Total), Is.EqualTo((1, 1, 100, 260)));
         }
 
         [Test]
@@ -118,13 +118,13 @@ namespace Eldoria.Tests
         [Test]
         public void TheHeavyWeaponsTeamCountsItsBestWeaponOption()
         {
-            // The Flamethrower option (10 × 3 shots × 75% × 1 for Penetration X = 22.5) beats the Machine Gun (5 × 5 × 75% ×
-            // 0.7 = 13.125) and the Rocket Launcher (5 × 75% × 1.5 = 5.625). Every weapon carried counts: the Sergeant's
-            // Pistol (2 × 75% × 0.45 = 0.675) and 3 Riflemen with an Assault Rifle (2.1) and a Pistol (0.675) each (8.325):
-            // 31.5. Durability 25 × 1.5 = 37.5. 94.5 + 18.75 = 113.25 → 115.
+            // The Machine Gun (5 × 10 shots × 75% × 0.7 = 26.25) beats the Flamethrower option (10 × 3 shots × 75% × 1 for
+            // Penetration X = 22.5) and the Rocket Launcher (5 × 75% × 1.5 = 5.625). Every weapon carried counts: the
+            // Sergeant's Pistol (2 × 75% × 0.45 = 0.675) and 3 Riflemen with an Assault Rifle (2.1) and a Pistol (0.675) each
+            // (8.325): 35.25. Durability 25 × 1.5 = 37.5. 105.75 + 18.75 = 124.5 → 125.
             var p = Parts("Heavy Weapons Team");
-            Assert.That(p.Firepower, Is.EqualTo(31.5).Within(1e-6));
-            Assert.That(p.Total, Is.EqualTo(115));
+            Assert.That(p.Firepower, Is.EqualTo(35.25).Within(1e-6));
+            Assert.That(p.Total, Is.EqualTo(125));
         }
 
         [Test]

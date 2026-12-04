@@ -49,7 +49,7 @@ namespace Eldoria.Tests
             var mg = UnityEditor.AssetDatabase.LoadAssetAtPath<WeaponTemplate>("Assets/_Project/Data/Weapons/MachineGun.asset");
             Assert.That(twin, Is.Not.SameAs(mg));
             Assert.That(twin.shots, Is.EqualTo(10));
-            Assert.That(mg.shots, Is.EqualTo(5), "the Machine Gun is unchanged");
+            Assert.That(mg.shots, Is.EqualTo(10), "the Machine Gun now fires 10 shots too");
             Assert.That((twin.baseDamage, twin.PenetrationValue, twin.accuracyBonus, twin.range), Is.EqualTo((mg.baseDamage, mg.PenetrationValue, mg.accuracyBonus, mg.range)));
             Assert.That((twin.baseDamage, twin.PenetrationValue, twin.accuracyBonus, twin.range), Is.EqualTo((5, (int?)1, 0, 20f)));
             Assert.That(twin.keywords, Is.EqualTo(mg.keywords), "Deployed, like the Machine Gun");

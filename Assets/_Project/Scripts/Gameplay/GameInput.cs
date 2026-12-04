@@ -17,7 +17,7 @@ namespace Eldoria.Gameplay
     ///   N                   Start (Menu)    end the turn (and confirm it)
     ///   Space               Start (Menu)    skip the AI's turn
     ///   R / Shift+R         D-pad up / down deploying: turn the picked unit right / left
-    ///   V                   Left stick (L3) switch weapon (a unit that picks its weapon, e.g. a tank)
+    ///   1 - 9               -               fire the unit's weapon 1 - 9 (F / X: the first, then the next)
     ///   R                   Back (View)     restart after the battle
     /// (Camera: right stick pans, or turns and tilts after clicking it (R3); LB / RB turn, LT / RT zoom out / in: see TacticalCameraController.)
     /// </summary>
@@ -46,8 +46,18 @@ namespace Eldoria.Gameplay
         public static bool RotateClockwise => (Key(k => k.rKey) && !Shift) || Pad(p => p.dpad.up);
         /// <summary>Deploying: turn the picked unit anticlockwise (Shift+R, or D-pad down).</summary>
         public static bool RotateAnticlockwise => (Key(k => k.rKey) && Shift) || Pad(p => p.dpad.down);
-        /// <summary>Switch the active unit's weapon (V, or clicking the left stick): for soldiers who pick their weapon.</summary>
-        public static bool SwitchWeapon => Key(k => k.vKey) || Pad(p => p.leftStickButton);
+        /// <summary>A number key 1 - 9 pressed this frame: the unit's weapon to fire (0-based), or -1.</summary>
+        public static int WeaponKey
+        {
+            get
+            {
+                var kb = Keyboard.current;
+                if (kb == null) return -1;
+                var keys = new[] { kb.digit1Key, kb.digit2Key, kb.digit3Key, kb.digit4Key, kb.digit5Key, kb.digit6Key, kb.digit7Key, kb.digit8Key, kb.digit9Key };
+                for (int i = 0; i < keys.Length; i++) if (WasPressed(keys[i])) return i;
+                return -1;
+            }
+        }
         /// <summary>Deploying: ready (Enter, or Start or D-pad right).</summary>
         public static bool ReadyDeployment => EndMove || Pad(p => p.startButton);
     }

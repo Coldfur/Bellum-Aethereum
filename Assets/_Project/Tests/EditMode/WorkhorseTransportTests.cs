@@ -47,12 +47,12 @@ namespace Eldoria.Tests
         [Test]
         public void ItsSupplyCost()
         {
-            // Machine Gun: 5 × 5 shots × 75% × 0.7 = 13.125; 10 health × 1.75 (Armor 3) = 17.5; Embark and Disembark (2 active);
-            // Stabilizers (passive); tax 50. 39.375 + 8.75 + 40 + 10 + 50 = 148.125 → 150.
+            // Machine Gun: 5 × 10 shots × 75% × 0.7 = 26.25; 10 health × 1.75 (Armor 3) = 17.5; Embark and Disembark (2 active);
+            // Stabilizers (passive); tax 50. 78.75 + 8.75 + 40 + 10 + 50 = 187.5 → 190.
             var p = SupplyCost.Breakdown(Workhorse, Isf);
-            Assert.That(p.Firepower, Is.EqualTo(13.125).Within(1e-6));
-            Assert.That((p.ActiveAbilities, p.PassiveAbilities, p.ArmorTax, p.Total), Is.EqualTo((2, 1, 50, 150)));
-            Assert.That(Workhorse.supplyCost, Is.EqualTo(150));
+            Assert.That(p.Firepower, Is.EqualTo(26.25).Within(1e-6));
+            Assert.That((p.ActiveAbilities, p.PassiveAbilities, p.ArmorTax, p.Total), Is.EqualTo((2, 1, 50, 190)));
+            Assert.That(Workhorse.supplyCost, Is.EqualTo(190));
         }
 
         [Test]

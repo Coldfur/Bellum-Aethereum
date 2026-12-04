@@ -199,8 +199,8 @@ namespace Eldoria.Network
         public int px, py, pz;
         /// <summary>A deployment: for each soldier, six numbers: unit id, index in the unit, then x, y, z and the unit's facing (yaw in degrees) as exact float bits.</summary>
         public List<int> placements = new List<int>();
-        /// <summary>A shot: the weapon each soldier of the shooting unit fires (index in their weapons; -1: their primary weapon).</summary>
-        public List<int> weapons = new List<int>();
+        /// <summary>A shot: the weapon the shooting unit picked (its asset name; only its carriers fire). Empty: none picked.</summary>
+        public string weapon = "";
         /// <summary>How many numbers each soldier takes in <see cref="placements"/>.</summary>
         public const int PlacementStride = 6;
         public long checksum;

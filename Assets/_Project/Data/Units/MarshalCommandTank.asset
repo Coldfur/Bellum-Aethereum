@@ -18,7 +18,7 @@ MonoBehaviour:
     its turret bristling with antennae and a satellite uplink. It fights like any
     Sagittarius: 20 health and Armor Level 4, a 100mm Cannon (10 damage, penetration
     4, 50 m, once a turn) and a Frag Grenade every turn, thrown up to 50 m. It also
-    carries a Machine Gun (5 damage, 5 shots, penetration 1, 20 m); you pick which
+    carries a Machine Gun (5 damage, 10 shots, penetration 1, 20 m); you pick which
     weapon fires each volley, and its Stabilizers let the Machine Gun fire after
     moving. It moves 30 m but, being Mechanical, can''t sprint, and when destroyed
     it has a 10% chance to explode (Unstable). Large: friendly Biological soldiers
@@ -27,7 +27,7 @@ MonoBehaviour:
   leader: {fileID: 11400000, guid: fb96ab39cfcaaae49ba0d11fb706e19b, type: 2}
   members: []
   equipmentSwapsForWholeUnit: 0
-  supplyCost: 220
+  supplyCost: 260
   supplyCostAdjustment: 0
   onlyWithCommanders: []
   deploymentSpacing: 2

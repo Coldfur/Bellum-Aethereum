@@ -45,7 +45,6 @@ namespace Eldoria.Tests
             Assert.That(m.abilities, Is.EqualTo(t.abilities), "the tank's every-turn Frag Grenade");
             Assert.That(m.weapons.Select(w => w.displayName), Is.EqualTo(new[] { "100mm Cannon", "Machine Gun" }));
             Assert.That(m.abilities.Select(a => a.displayName), Is.EqualTo(new[] { "Frag Grenade", "Stabilizers" }));
-            Assert.That(m.playerPicksWeapon, Is.True);
         }
 
         [Test]

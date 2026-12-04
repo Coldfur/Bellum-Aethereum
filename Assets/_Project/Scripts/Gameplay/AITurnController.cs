@@ -94,10 +94,13 @@ namespace Eldoria.Gameplay
                 switch (action.Kind)
                 {
                     case AIActionKind.Shoot:
-                        Status = $"{unit.DisplayName} shoots at {action.ShootAt.DisplayName}.";
-                        AIPlanner.PickWeapons(unit, action.ShootAt);   // e.g. a tank: Cannon or Machine Gun, whichever does more
+                        // The AI picks a weapon as the player does (only its carriers fire): the one that does the most.
+                        unit.PickedWeapon = AIPlanner.BestWeapon(unit, action.ShootAt, out _) ?? unit.CarriedWeapons.FirstOrDefault();
+                        Status = $"{unit.DisplayName} shoots at {action.ShootAt.DisplayName}" +
+                                 (unit.PickedWeapon != null ? $" with the {unit.WeaponName(unit.PickedWeapon)}." : ".");
                         var shooting = UnitShooting.Resolve(unit, action.ShootAt, activation.LeaderMove == MoveKind.Sprint, GameRandom.Shared,
                             action.ShootAtSoldier);
+                        unit.PickedWeapon = null;
                         view.PresentShooting(unit, action.ShootAt, shooting);
                         break;
                     case AIActionKind.Ability:

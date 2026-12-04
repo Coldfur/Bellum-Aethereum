@@ -122,7 +122,7 @@ namespace Eldoria.EditorTools
 
         /// <summary>
         /// Heavy Weapons Team (Heavy Support, ISF), based on the original Eldoria's Machine Gun Team: 1 ISF Rifleman
-        /// Sergeant (Pistol) + 3 ISF Riflemen (Assault Rifle, Pistol) + 1 ISF Heavy Weapons (Machine Gun: Damage 5, Shots 5,
+        /// Sergeant (Pistol) + 3 ISF Riflemen (Assault Rifle, Pistol) + 1 ISF Heavy Weapons (Machine Gun: Damage 5, Shots 10,
         /// Penetration 1, 20 m, Deployed; can swap it for a Rocket Launcher: Damage 5, Shots 1, Penetration 5, 50 m, Manual
         /// Load; or a Flamethrower: Damage 10, Shots 3, no penetration value, 10 m, Incendiary, Unstable). All Health 5,
         /// Armor 2, Accuracy 75%, Move 10 m, Biological; no Frag Grenade. Existing assets keep their Inspector edits.
@@ -174,7 +174,7 @@ namespace Eldoria.EditorTools
             {
                 u.displayName = "Heavy Weapons Team";
                 u.role = UnitRole.HeavySupport;
-                u.description = "A heavy fire base built around its ISF Heavy Weapons soldier, who carries one of three weapons. The Machine Gun (5 shots a volley, 5 damage, penetration 1, 20 m) can't fire after moving, so set the team up covering a firing lane and let it hold there. A Rocket Launcher (1 shot, 5 damage, penetration 5, 50 m, once a turn) cracks armor at long range. A Flamethrower (3 shots, 10 damage whatever the armor, 10 m) burns out living soldiers up close, but can't harm machines and may explode when its carrier dies. Three ISF Riflemen with Assault Rifles add firepower out to 20 m and protect the gunner; the ISF Rifleman Sergeant carries only a pistol. With five soldiers and no grenade, it's best covering ground rather than leading an assault. Heavy Support can be taken more than once.";
+                u.description = "A heavy fire base built around its ISF Heavy Weapons soldier, who carries one of three weapons. The Machine Gun (10 shots a volley, 5 damage, penetration 1, 20 m) can't fire after moving, so set the team up covering a firing lane and let it hold there. A Rocket Launcher (1 shot, 5 damage, penetration 5, 50 m, once a turn) cracks armor at long range. A Flamethrower (3 shots, 10 damage whatever the armor, 10 m) burns out living soldiers up close, but can't harm machines and may explode when its carrier dies. Three ISF Riflemen with Assault Rifles add firepower out to 20 m and protect the gunner; the ISF Rifleman Sergeant carries only a pistol. With five soldiers and no grenade, it's best covering ground rather than leading an assault. Heavy Support can be taken more than once.";
                 u.leader = sergeant;
                 u.members = new List<UnitTemplate.Member>
                 {
@@ -518,7 +518,7 @@ namespace Eldoria.EditorTools
             {
                 u.displayName = "Olympian Mech";
                 u.role = UnitRole.HeavySupport;
-                u.description = "The ISF's walking war machine: a humanoid mech twice a soldier's height, with 15 health and Armor Level 3 that rifles, pistols and grenades can't dent. Its Stabilizers let its Machine Gun (5 shots) fire even after moving, and when an enemy is within 2 m it can strike with its Iron Claw instead (Damage 10, +25% accuracy). Mechanical: it moves 15 m but can't sprint. Rockets and tank cannons are its bane. Heavy Support, so you can field more than one.";
+                u.description = "The ISF's walking war machine: a humanoid mech twice a soldier's height, with 15 health and Armor Level 3 that rifles, pistols and grenades can't dent. Its Stabilizers let its Machine Gun (10 shots) fire even after moving, and when an enemy is within 2 m it can strike with its Iron Claw instead (Damage 10, +25% accuracy). Mechanical: it moves 15 m but can't sprint. Rockets and tank cannons are its bane. Heavy Support, so you can field more than one.";
                 u.leader = mech;
                 u.members = new List<UnitTemplate.Member>();
                 u.deploymentSpacing = 2f;
@@ -2827,7 +2827,7 @@ namespace Eldoria.EditorTools
             {
                 u.displayName = "Workhorse Transport";
                 u.role = UnitRole.Transport;
-                u.description = "The ISF's armored troop carrier: a six-wheeled truck with an armored cargo body that can carry one unit of Biological soldiers, however many, across the battlefield. Embark takes a friendly unit within 2.5 m aboard, safe from fire; Disembark puts it out at once to make its move. It drives 40 m (it can't sprint, being Mechanical), and with 10 health and Armor Level 3 it shrugs off rifles and pistols. A roof-mounted Machine Gun (5 shots, 5 damage, penetration 1, 20 m) can fire on the move thanks to its Stabilizers. A unit aboard is lost if it's destroyed. A Transport: you can field more than one.";
+                u.description = "The ISF's armored troop carrier: a six-wheeled truck with an armored cargo body that can carry one unit of Biological soldiers, however many, across the battlefield. Embark takes a friendly unit within 2.5 m aboard, safe from fire; Disembark puts it out at once to make its move. It drives 40 m (it can't sprint, being Mechanical), and with 10 health and Armor Level 3 it shrugs off rifles and pistols. A roof-mounted Machine Gun (10 shots, 5 damage, penetration 1, 20 m) can fire on the move thanks to its Stabilizers. A unit aboard is lost if it's destroyed. A Transport: you can field more than one.";
                 u.leader = truck;
                 u.members = new List<UnitTemplate.Member>();
                 u.deploymentSpacing = 2f;
@@ -3211,8 +3211,8 @@ namespace Eldoria.EditorTools
         }
 
         /// <summary>
-        /// The Sagittarius MBT and the Marshal Command Tank carry a Machine Gun as well as the 100mm Cannon, and the player
-        /// picks which one fires each volley. Stabilizers (passive: nullifies Deployed) let the Machine Gun fire after the tank
+        /// The Sagittarius MBT and the Marshal Command Tank carry a Machine Gun as well as the 100mm Cannon (the player picks
+        /// which one fires each volley, as for every unit). Stabilizers (passive: nullifies Deployed) let the Machine Gun fire after the tank
         /// moves. Applied to new and existing assets.
         /// </summary>
         private static void GiveTankMachineGun(SoldierTemplate tank)
@@ -3221,14 +3221,13 @@ namespace Eldoria.EditorTools
             var stabilizers = AssetDatabase.LoadAssetAtPath<Ability>($"{DataDir}/Abilities/Stabilizers.asset");
             if (mg != null && !tank.weapons.Contains(mg)) tank.weapons.Add(mg);
             if (stabilizers != null && !tank.abilities.Contains(stabilizers)) tank.abilities.Add(stabilizers);
-            tank.playerPicksWeapon = true;
             EditorUtility.SetDirty(tank);
         }
 
         /// <summary>Puts the tanks' Machine Gun into a unit description, once.</summary>
         private static void DescribeTankMachineGun(UnitTemplate unit, string after)
         {
-            const string mgText = " It also carries a Machine Gun (5 damage, 5 shots, penetration 1, 20 m); you pick which weapon fires each volley, and its Stabilizers let the Machine Gun fire after moving.";
+            const string mgText = " It also carries a Machine Gun (5 damage, 10 shots, penetration 1, 20 m); you pick which weapon fires each volley, and its Stabilizers let the Machine Gun fire after moving.";
             if (unit.description.Contains("It also carries a Machine Gun")) return;
             int i = unit.description.IndexOf(after, System.StringComparison.Ordinal);
             if (i < 0) return;
@@ -3262,6 +3261,29 @@ namespace Eldoria.EditorTools
                 s.keywords.Add(large);
                 EditorUtility.SetDirty(s);
             }
+        }
+
+        /// <summary>The Machine Gun fires 10 shots a volley (it was 5); the descriptions of the units carrying it say so.</summary>
+        public static void EnsureMachineGunTenShots()
+        {
+            var mg = AssetDatabase.LoadAssetAtPath<WeaponTemplate>($"{DataDir}/Weapons/MachineGun.asset");
+            if (mg != null && mg.shots != 10)
+            {
+                mg.shots = 10;
+                EditorUtility.SetDirty(mg);
+            }
+            void Describe(string file, string from, string to)
+            {
+                var u = AssetDatabase.LoadAssetAtPath<UnitTemplate>($"{DataDir}/Units/{file}.asset");
+                if (u == null || !u.description.Contains(from)) return;
+                u.description = u.description.Replace(from, to);
+                EditorUtility.SetDirty(u);
+            }
+            Describe("HeavyWeaponsTeam", "Machine Gun (" + "5 shots a volley,", "Machine Gun (10 shots a volley,");
+            Describe("OlympianMech", "Machine Gun (" + "5 shots)", "Machine Gun (10 shots)");
+            Describe("WorkhorseTransport", "Machine Gun (" + "5 shots, 5 damage,", "Machine Gun (10 shots, 5 damage,");
+            foreach (var file in new[] { "SagittariusMbt", "MarshalCommandTank" })
+                Describe(file, "Machine Gun (5 damage, " + "5 shots,", "Machine Gun (5 damage, 10 shots,");
         }
 
         /// <summary>The Sagittarius' and Marshal's Frag Grenade (TankFragGrenade) is thrown up to 50 m, not 10 m.</summary>
@@ -4170,6 +4192,7 @@ namespace Eldoria.EditorTools
             EnsureEquipment();
             EnsureLargeMachines(keywords);
             EnsureLongTankGrenade();
+            EnsureMachineGunTenShots();
             EnsureFistOfMars(factions[0], keywords);
             var xtara = EnsureCrownPrincessXtara(factions[1], keywords);
             EnsureHeadtakers(factions[1], keywords, xtara);   // only with X'tara

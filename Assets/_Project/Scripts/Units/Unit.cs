@@ -115,6 +115,44 @@ namespace Eldoria.Units
         public IReadOnlyList<Soldier> Soldiers => soldiers;
         public IEnumerable<Soldier> LivingSoldiers => soldiers.Where(m => m != null && m.IsAlive);
         public Soldier Leader => leader;
+
+        /// <summary>
+        /// The weapon picked for this unit's volley (by the player, or the AI): only soldiers carrying it fire. Null: none
+        /// picked. Set while aiming; cleared once the unit has shot or stops aiming.
+        /// </summary>
+        public WeaponTemplate PickedWeapon { get; set; }
+
+        /// <summary>
+        /// The weapons the unit's living soldiers carry (not those used through abilities), each once: the leader's first,
+        /// and each soldier's primary weapon before their others. These are what the unit can pick to fire.
+        /// </summary>
+        public List<WeaponTemplate> CarriedWeapons
+        {
+            get
+            {
+                var list = new List<WeaponTemplate>();
+                foreach (var s in LivingSoldiers.OrderBy(s => s == leader ? 0 : 1))
+                {
+                    var primary = s.PrimaryWeapon;
+                    foreach (var w in s.Weapons.OrderBy(w => w == primary ? 0 : 1))
+                        if (w != null && w.Template != null && !list.Contains(w.Template)) list.Add(w.Template);
+                }
+                return list;
+            }
+        }
+
+        /// <summary>The living soldiers carrying this weapon.</summary>
+        public List<Soldier> CarriersOf(WeaponTemplate weapon) =>
+            LivingSoldiers.Where(s => s.Weapons.Any(w => w.Template == weapon)).ToList();
+
+        /// <summary>The name this unit's soldiers call the weapon (their faction's name for it).</summary>
+        public string WeaponName(WeaponTemplate weapon)
+        {
+            foreach (var s in LivingSoldiers)
+                foreach (var w in s.Weapons)
+                    if (w.Template == weapon) return w.Name;
+            return weapon != null ? weapon.displayName : "";
+        }
         public bool IsDestroyed => !LivingSoldiers.Any();
 
         // ---- Transports ----

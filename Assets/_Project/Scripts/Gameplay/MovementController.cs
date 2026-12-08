@@ -1064,6 +1064,7 @@ namespace Eldoria.Gameplay
             if (walking.TryGetValue(m, out var running) && running != null) StopCoroutine(running);
             walkTargets[m] = path.Points[path.Points.Count - 1];
             m.WalkingTo = walkTargets[m];
+            m.Animation.SetMoving(true, fast);
             walking[m] = StartCoroutine(WalkRoutine(m, path.Points, fast ? sprintSpeed : walkSpeed));
         }
 
@@ -1091,6 +1092,7 @@ namespace Eldoria.Gameplay
             walking.Remove(m);
             walkTargets.Remove(m);
             m.WalkingTo = null;
+            m.Animation.SetMoving(false);
         }
 
         /// <summary>Stops every walk animation, placing each soldier at the spot their move ends (where the rules have them).</summary>
@@ -1104,6 +1106,7 @@ namespace Eldoria.Gameplay
                 {
                     kv.Key.transform.position = kv.Value;
                     kv.Key.WalkingTo = null;
+                    kv.Key.Animation.SetMoving(false);
                 }
             walkTargets.Clear();
         }
@@ -1138,6 +1141,7 @@ namespace Eldoria.Gameplay
             }
             recentLog.Add($"{unit.DisplayName}: {user.name} uses {ability.displayName}.");
             recentLog.AddRange(r.Log);
+            AnimateAbility(user, ability, r);
             if (r.Point.HasValue && ability.IsAreaAttack)
             {
                 blastRing.ShowCircle(r.Point.Value, ability.areaRadius, BlastColor);
@@ -1551,6 +1555,7 @@ namespace Eldoria.Gameplay
             activation.EndActivation(); // the unit's action ends its turn (no moving afterwards)
             recentLog.Clear();
             recentLog.AddRange(result.Log);
+            AnimateAbility(user, ability, result);
             if (result.Point.HasValue && ability.IsAreaAttack)
             {
                 blastRing.ShowCircle(result.Point.Value, ability.areaRadius, BlastColor);
@@ -1927,8 +1932,23 @@ namespace Eldoria.Gameplay
             }
         }
 
+        /// <summary>A soldier using an attack ability (a weapon attack or a blast) plays the Shooting loop, facing the target.</summary>
+        private static void AnimateAbility(Soldier user, Ability ability, AbilityResult r)
+        {
+            if (user == null || !user.IsAlive || ability == null || !r.Used) return;
+            if (ability.attackWeapon == null && !ability.IsAreaAttack) return;
+            Vector3? at = r.Target != null ? r.Target.transform.position
+                : r.Point ?? (r.TargetUnit != null && r.TargetUnit.Leader != null ? r.TargetUnit.Leader.transform.position : (Vector3?)null);
+            user.Animation.PlayShooting(at);
+        }
+
         private void ShowTracers(ShootingResult r)
         {
+            // Everyone who fired plays the Shooting loop, turned towards their first target.
+            var faced = new HashSet<Soldier>();
+            foreach (var shot in r.Shots)
+                if (shot.Attack != null && shot.Shooter != null && shot.Shooter.IsAlive && shot.Target != null && faced.Add(shot.Shooter))
+                    shot.Shooter.Animation.PlayShooting(shot.Target.transform.position);
             int i = 0;
             foreach (var shot in r.Shots)
             {

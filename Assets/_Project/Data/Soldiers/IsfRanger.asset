@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Eldoria::Eldoria.Units.SoldierTemplate
   displayName: ISF Ranger
   prefab: {fileID: 6053854536986303268, guid: 537640af405c944478d543107031f458, type: 3}
+  animatorController: {fileID: 0}
   health: 5
   armorLevel: 1
   accuracy: 100

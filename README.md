@@ -380,6 +380,40 @@ warrior caste in the combat roles.
 into each soldier. In the full build, soldiers will be **animated models**, and their **equipment will be separate
 models attached at equip points** (so a weapon or kit swap in the army builder changes what the soldier visibly carries).
 
+**Animated models (ready to drop in):** the game is ready for animated soldiers with three looping animations,
+**Standing**, **Moving** and **Shooting**. Every soldier has a `SoldierAnimation` component that does nothing for today's
+placeholder models (they have no Animator) and drives an animated model's Animator when there is one:
+
+- **Moving** plays while the soldier walks or sprints along a move (sprinting plays it faster, through `MoveSpeed`).
+- **Shooting** plays for 1.5 s whenever the soldier fires in a volley or uses an attack ability (a weapon attack or a
+  blast), and the soldier turns to face their target. Only the soldiers who actually fired play it.
+- **Standing** plays otherwise. Moving wins over Shooting.
+- Animation is presentation only: the rules, the AI and multiplayer never read it, and root motion is turned off (the
+  game moves soldiers itself). Off-screen models stop updating their bones, to stay cheap on low-end PCs.
+
+**Animation events:** a clip can call `Footstep` (a foot lands, on the Moving loop), `ShotFired` (the muzzle flash
+frame, on the Shooting loop) or `AnimEvent(string)` (anything else). They are passed on as C# events, per soldier
+(`soldier.Animation.Footstep`, `.ShotFired`, `.AnimationEvent`) and for every soldier (`SoldierAnimation.AnyAnimationEvent`,
+`AnyPoseChanged`), ready for footstep sounds, muzzle flashes and so on.
+
+**Swapping a model in** (menu **Bellum Aethereum > Animation**):
+
+1. `Assets/_Project/Animation/SoldierBase.controller` (made by Rebuild Unit Catalog, or **Create Soldier Base
+   Controller**) has the three states, the parameters the game sets (`Moving`, `Shooting`, `MoveSpeed`, `Shoot`
+   trigger) and placeholder clips that already carry the events (Footstep twice a Moving loop, ShotFired at the start
+   of a Shooting loop).
+2. Put the model (FBX) in `Assets/_Project/Models/Soldiers`. Clips named for a pose (Stand/Idle, Move/Walk/Run,
+   Shoot/Fire) are set to loop and given the default events on import, unless the artist already added events.
+3. Select the model and use **Create Override Controller**: an Animator Override Controller of SoldierBase using the
+   model's clips, saved next to it.
+4. Select the soldier prefab (`Assets/_Project/Prefabs/Units`) and the model together and use **Replace Soldier
+   Model**: the placeholder `Model` child becomes the animated model, with its Animator. The prefab's root (Soldier,
+   collider, size) stays, so nothing about the unit's rules changes. A soldier template can also name an Animator
+   Controller, used if the model's Animator has none.
+5. **Check Soldier Models** lists which soldiers are animated and anything an animated one is missing.
+
+Once a prefab has an Animator, Rebuild Unit Catalog no longer rebuilds it as a placeholder.
+
 **Art direction (first priority):** the visual style starts with **reference art** for the **ISF Rifleman**, the
 **Drakkin Footman** and the **Rask Rifleman**, plus the **game logo** and the **studio logo**. All of it is made by a
 **freelance artist**: no art for the game may be AI generated. Once each faction's most basic unit and its equipment are

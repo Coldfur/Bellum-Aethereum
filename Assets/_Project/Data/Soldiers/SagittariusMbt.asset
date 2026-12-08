@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Eldoria::Eldoria.Units.SoldierTemplate
   displayName: Sagittarius MBT
   prefab: {fileID: 5354333869954642875, guid: 866d85b9e00197e4f9bcd43e905ae481, type: 3}
+  animatorController: {fileID: 0}
   health: 20
   armorLevel: 4
   accuracy: 75

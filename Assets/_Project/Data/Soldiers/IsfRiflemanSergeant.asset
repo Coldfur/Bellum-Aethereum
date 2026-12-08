@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Eldoria::Eldoria.Units.SoldierTemplate
   displayName: ISF Rifleman Sergeant
   prefab: {fileID: 1872981821920494882, guid: 11bd8fa8160064647ba1c29fcc2c496b, type: 3}
+  animatorController: {fileID: 0}
   health: 5
   armorLevel: 2
   accuracy: 75

@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Eldoria::Eldoria.Units.SoldierTemplate
   displayName: Marshal Command Tank
   prefab: {fileID: 6227735093989105836, guid: 0c5129e16ff02e64aafb354cd712c21f, type: 3}
+  animatorController: {fileID: 0}
   health: 20
   armorLevel: 4
   accuracy: 75

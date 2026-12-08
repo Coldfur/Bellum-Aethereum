@@ -14,8 +14,11 @@ namespace Eldoria.Units
     {
         public string displayName = "Soldier";
 
-        [Tooltip("Model spawned for this soldier. Must have a Soldier component on its root.")]
+        [Tooltip("Model spawned for this soldier. Must have a Soldier component on its root; the visible model goes under a child (\"Model\"). An animated model's Animator sits on that child.")]
         public GameObject prefab;
+
+        [Tooltip("Optional: the Animator Controller for this soldier's animated model (e.g. an Animator Override Controller of SoldierBase), used if the model's Animator has none. Placeholder models have no Animator and ignore it.")]
+        public RuntimeAnimatorController animatorController;
 
         [Header("Stats")]
         [Tooltip("Damage the soldier can take before dying.")]

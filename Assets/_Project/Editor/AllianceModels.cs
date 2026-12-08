@@ -66,7 +66,7 @@ namespace Eldoria.EditorTools
         private static GameObject Save(GameObject root, string path)
         {
             Eldoria.Terrain.TerrainLayers.SetLayerRecursively(root, Eldoria.Terrain.TerrainLayers.Soldier);
-            var prefab = PrefabUtility.SaveAsPrefabAsset(root, path);
+            var prefab = SoldierAnimationSetup.SavePlaceholder(root, path);
             Object.DestroyImmediate(root);
             return prefab;
         }

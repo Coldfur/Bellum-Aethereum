@@ -332,6 +332,21 @@ namespace Eldoria.Units
             keywordState.Clear();
             nearbyKeywords.Clear();
             EnsureInitialized();
+            Animation.Rebind();
+        }
+
+        private SoldierAnimation animationDriver;
+
+        /// <summary>Drives the soldier's animated model: Standing, Moving and Shooting (it does nothing for a model with no Animator).</summary>
+        public SoldierAnimation Animation
+        {
+            get
+            {
+                if (animationDriver != null) return animationDriver;
+                animationDriver = GetComponent<SoldierAnimation>();
+                if (animationDriver == null) animationDriver = gameObject.AddComponent<SoldierAnimation>();
+                return animationDriver;
+            }
         }
 
         /// <summary>Fills in health and weapons from the template the first time they're needed.</summary>

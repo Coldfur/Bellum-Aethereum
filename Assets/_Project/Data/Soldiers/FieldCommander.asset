@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Eldoria::Eldoria.Units.SoldierTemplate
   displayName: Field Commander
   prefab: {fileID: 3590320713588048776, guid: 304c80319acb6694e8809a8d58281cc9, type: 3}
+  animatorController: {fileID: 0}
   health: 10
   armorLevel: 2
   accuracy: 75

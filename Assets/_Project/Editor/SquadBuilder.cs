@@ -1073,7 +1073,7 @@ namespace Eldoria.EditorTools
             Part(root, "Tail Tip", PrimitiveType.Capsule, hide, new Vector3(0f, 1.0f, -3.0f), new Vector3(0.25f, 0.6f, 0.25f), new Vector3(-80f, 0f, 0f));
 
             Eldoria.Terrain.TerrainLayers.SetLayerRecursively(root, Eldoria.Terrain.TerrainLayers.Soldier);
-            var prefab = PrefabUtility.SaveAsPrefabAsset(root, $"{Root}/Prefabs/Units/{name}.prefab");
+            var prefab = SoldierAnimationSetup.SavePlaceholder(root, $"{Root}/Prefabs/Units/{name}.prefab");
             Object.DestroyImmediate(root);
             return prefab;
         }
@@ -1352,7 +1352,7 @@ namespace Eldoria.EditorTools
             }
 
             Eldoria.Terrain.TerrainLayers.SetLayerRecursively(root, Eldoria.Terrain.TerrainLayers.Soldier);
-            var prefab = PrefabUtility.SaveAsPrefabAsset(root, $"{Root}/Prefabs/Units/{name}.prefab");
+            var prefab = SoldierAnimationSetup.SavePlaceholder(root, $"{Root}/Prefabs/Units/{name}.prefab");
             Object.DestroyImmediate(root);
             return prefab;
         }
@@ -1766,7 +1766,7 @@ namespace Eldoria.EditorTools
             }
 
             Eldoria.Terrain.TerrainLayers.SetLayerRecursively(root, Eldoria.Terrain.TerrainLayers.Soldier);
-            var prefab = PrefabUtility.SaveAsPrefabAsset(root, $"{Root}/Prefabs/Units/{name}.prefab");
+            var prefab = SoldierAnimationSetup.SavePlaceholder(root, $"{Root}/Prefabs/Units/{name}.prefab");
             Object.DestroyImmediate(root);
             return prefab;
         }
@@ -1893,7 +1893,7 @@ namespace Eldoria.EditorTools
             }
 
             Eldoria.Terrain.TerrainLayers.SetLayerRecursively(root, Eldoria.Terrain.TerrainLayers.Soldier);
-            var prefab = PrefabUtility.SaveAsPrefabAsset(root, $"{Root}/Prefabs/Units/{name}.prefab");
+            var prefab = SoldierAnimationSetup.SavePlaceholder(root, $"{Root}/Prefabs/Units/{name}.prefab");
             Object.DestroyImmediate(root);
             return prefab;
         }
@@ -2218,7 +2218,7 @@ namespace Eldoria.EditorTools
             }
 
             Eldoria.Terrain.TerrainLayers.SetLayerRecursively(root, Eldoria.Terrain.TerrainLayers.Soldier);
-            var prefab = PrefabUtility.SaveAsPrefabAsset(root, $"{Root}/Prefabs/Units/{name}.prefab");
+            var prefab = SoldierAnimationSetup.SavePlaceholder(root, $"{Root}/Prefabs/Units/{name}.prefab");
             Object.DestroyImmediate(root);
             return prefab;
         }
@@ -2393,7 +2393,7 @@ namespace Eldoria.EditorTools
             Part(model, "Muzzle", PrimitiveType.Cylinder, plasma, new Vector3(0f, 3.8f, 0.55f), new Vector3(0.4f, 0.06f, 0.4f), new Vector3(45f, 0f, 0f));
 
             Eldoria.Terrain.TerrainLayers.SetLayerRecursively(root, Eldoria.Terrain.TerrainLayers.Soldier);
-            var prefab = PrefabUtility.SaveAsPrefabAsset(root, $"{Root}/Prefabs/Units/{name}.prefab");
+            var prefab = SoldierAnimationSetup.SavePlaceholder(root, $"{Root}/Prefabs/Units/{name}.prefab");
             Object.DestroyImmediate(root);
             return prefab;
         }
@@ -2532,7 +2532,7 @@ namespace Eldoria.EditorTools
             }
 
             Eldoria.Terrain.TerrainLayers.SetLayerRecursively(root, Eldoria.Terrain.TerrainLayers.Soldier);
-            var prefab = PrefabUtility.SaveAsPrefabAsset(root, $"{Root}/Prefabs/Units/{name}.prefab");
+            var prefab = SoldierAnimationSetup.SavePlaceholder(root, $"{Root}/Prefabs/Units/{name}.prefab");
             Object.DestroyImmediate(root);
             return prefab;
         }
@@ -2619,7 +2619,7 @@ namespace Eldoria.EditorTools
             Part(root, "Shield Stripe", PrimitiveType.Cube, armor, new Vector3(-0.37f, 1.05f, 0.25f), new Vector3(0.02f, 0.9f, 0.12f), new Vector3(0f, -15f, 0f));
             Part(root, "Shield Slit", PrimitiveType.Cube, metal, new Vector3(-0.36f, 1.4f, 0.25f), new Vector3(0.03f, 0.04f, 0.3f), new Vector3(0f, -15f, 0f));
 
-            var prefab = PrefabUtility.SaveAsPrefabAsset(root, $"{Root}/Prefabs/Units/{name}.prefab");
+            var prefab = SoldierAnimationSetup.SavePlaceholder(root, $"{Root}/Prefabs/Units/{name}.prefab");
             Object.DestroyImmediate(root);
             return prefab;
         }
@@ -2706,7 +2706,7 @@ namespace Eldoria.EditorTools
             foreach (float x in new[] { -0.12f, 0.02f })
                 Part(root, "Frag Grenade", PrimitiveType.Sphere, olive, new Vector3(x, 0.9f, 0.22f), Vector3.one * 0.09f);
 
-            var prefab = PrefabUtility.SaveAsPrefabAsset(root, $"{Root}/Prefabs/Units/{name}.prefab");
+            var prefab = SoldierAnimationSetup.SavePlaceholder(root, $"{Root}/Prefabs/Units/{name}.prefab");
             Object.DestroyImmediate(root);
             return prefab;
         }
@@ -2790,7 +2790,7 @@ namespace Eldoria.EditorTools
             Part(root, "Satellite Dish", PrimitiveType.Sphere, dish, new Vector3(0.5f, 2.72f, -0.66f), new Vector3(0.75f, 0.12f, 0.75f), new Vector3(-40f, 0f, 0f));
             Part(root, "Dish Feed", PrimitiveType.Cylinder, metal, new Vector3(0.5f, 2.9f, -0.45f), new Vector3(0.03f, 0.16f, 0.03f), new Vector3(-40f, 0f, 0f));
 
-            var prefab = PrefabUtility.SaveAsPrefabAsset(root, $"{Root}/Prefabs/Units/{name}.prefab");
+            var prefab = SoldierAnimationSetup.SavePlaceholder(root, $"{Root}/Prefabs/Units/{name}.prefab");
             Object.DestroyImmediate(root);
             return prefab;
         }
@@ -2915,7 +2915,7 @@ namespace Eldoria.EditorTools
             Part(model, "Gun Shield", PrimitiveType.Cube, hull, new Vector3(0f, 2.62f, 2.3f), new Vector3(0.6f, 0.36f, 0.05f));
 
             Eldoria.Terrain.TerrainLayers.SetLayerRecursively(root, Eldoria.Terrain.TerrainLayers.Soldier);
-            var prefab = PrefabUtility.SaveAsPrefabAsset(root, $"{Root}/Prefabs/Units/{name}.prefab");
+            var prefab = SoldierAnimationSetup.SavePlaceholder(root, $"{Root}/Prefabs/Units/{name}.prefab");
             Object.DestroyImmediate(root);
             return prefab;
         }
@@ -3047,7 +3047,7 @@ namespace Eldoria.EditorTools
             }
 
             Eldoria.Terrain.TerrainLayers.SetLayerRecursively(root, Eldoria.Terrain.TerrainLayers.Soldier);
-            var prefab = PrefabUtility.SaveAsPrefabAsset(root, $"{Root}/Prefabs/Units/{name}.prefab");
+            var prefab = SoldierAnimationSetup.SavePlaceholder(root, $"{Root}/Prefabs/Units/{name}.prefab");
             Object.DestroyImmediate(root);
             return prefab;
         }
@@ -3437,7 +3437,7 @@ namespace Eldoria.EditorTools
                 Part(root, "Mars Arrowhead", PrimitiveType.Cube, red, head + new Vector3(0f, -r * 0.3f, 0f), new Vector3(0.012f, r * 0.75f, w));
             }
 
-            var prefab = PrefabUtility.SaveAsPrefabAsset(root, $"{Root}/Prefabs/Units/{name}.prefab");
+            var prefab = SoldierAnimationSetup.SavePlaceholder(root, $"{Root}/Prefabs/Units/{name}.prefab");
             Object.DestroyImmediate(root);
             return prefab;
         }
@@ -3608,7 +3608,7 @@ namespace Eldoria.EditorTools
             }
 
             Eldoria.Terrain.TerrainLayers.SetLayerRecursively(root, Eldoria.Terrain.TerrainLayers.Soldier);
-            var prefab = PrefabUtility.SaveAsPrefabAsset(root, $"{Root}/Prefabs/Units/{name}.prefab");
+            var prefab = SoldierAnimationSetup.SavePlaceholder(root, $"{Root}/Prefabs/Units/{name}.prefab");
             Object.DestroyImmediate(root);
             return prefab;
         }
@@ -4104,7 +4104,7 @@ namespace Eldoria.EditorTools
                     Part(model, "Psionic Blade", PrimitiveType.Cube, psionic, new Vector3(side * 0.17f, 1.08f, 0.52f), new Vector3(0.018f, 0.07f, 0.5f));
             }
 
-            var prefab = PrefabUtility.SaveAsPrefabAsset(root, $"{Root}/Prefabs/Units/{name}.prefab");
+            var prefab = SoldierAnimationSetup.SavePlaceholder(root, $"{Root}/Prefabs/Units/{name}.prefab");
             Object.DestroyImmediate(root);
             return prefab;
         }
@@ -4147,7 +4147,7 @@ namespace Eldoria.EditorTools
                 foreach (float side in new[] { -1f, 1f })
                     Part(model, "Pauldron Trim", PrimitiveType.Cube, gold, new Vector3(side * 0.22f, 1.52f, 0f), new Vector3(0.17f, 0.02f, 0.17f));
             }
-            var prefab = PrefabUtility.SaveAsPrefabAsset(root, $"{Root}/Prefabs/Units/{name}.prefab");
+            var prefab = SoldierAnimationSetup.SavePlaceholder(root, $"{Root}/Prefabs/Units/{name}.prefab");
             Object.DestroyImmediate(root);
             return prefab;
         }
@@ -4193,6 +4193,7 @@ namespace Eldoria.EditorTools
             EnsureLargeMachines(keywords);
             EnsureLongTankGrenade();
             EnsureMachineGunTenShots();
+            SoldierAnimationSetup.EnsureBaseController();   // the Standing/Moving/Shooting controller animated models use
             EnsureFistOfMars(factions[0], keywords);
             var xtara = EnsureCrownPrincessXtara(factions[1], keywords);
             EnsureHeadtakers(factions[1], keywords, xtara);   // only with X'tara
